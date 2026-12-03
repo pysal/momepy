@@ -1,4 +1,5 @@
 import math
+import warnings
 
 import numpy as np
 import pandas as pd
@@ -419,6 +420,12 @@ def street_profile(
     -------
     DataFrame
 
+    Notes
+    -----
+    ``distance`` and ``tick_length`` are in the units of the CRS of ``streets``,
+    so both inputs should be in the same projected CRS. A ``UserWarning`` is
+    raised if ``streets`` is in a geographic CRS.
+
     Examples
     --------
     >>> path = momepy.datasets.get_path("bubenec")
@@ -457,6 +464,16 @@ def street_profile(
     3  50.000000  1.000000              NaN        NaN               NaN       NaN
     4  50.000000  1.000000              NaN        NaN               NaN       NaN
     """
+
+    if streets.crs is not None and streets.crs.is_geographic:
+        warnings.warn(
+            "The streets GeoDataFrame is in a geographic CRS, so `distance` and "
+            "`tick_length` are treated as degrees and the results are likely "
+            "incorrect. Use 'GeoDataFrame.to_crs()' to re-project to a projected "
+            "CRS before calling street_profile.",
+            UserWarning,
+            stacklevel=2,
+        )
 
     # filter relevant buildings and streets
     inp, res = shapely.STRtree(streets.geometry).query(
