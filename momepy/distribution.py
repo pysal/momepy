@@ -64,19 +64,28 @@ def orientation(geometry: GeoDataFrame | GeoSeries) -> Series:
 
     if poly_mask.any():
         bboxes = shapely.minimum_rotated_rectangle(geometry.geometry.loc[poly_mask])
-        coords = shapely.get_coordinates(bboxes)
+        # empty and degenerate geometries do not yield a 5-vertex rectangle
+        valid = shapely.get_num_coordinates(bboxes) == 5
+        coords = shapely.get_coordinates(np.asarray(bboxes)[valid])
         pt0 = coords[::5]
         pt1 = coords[1::5]
         angle = np.arctan2(pt1[:, 0] - pt0[:, 0], pt1[:, 1] - pt0[:, 1])
-        result[poly_mask] = np.degrees(angle)
+        poly_result = np.full(len(bboxes), np.nan)
+        poly_result[valid] = np.degrees(angle)
+        result[poly_mask] = poly_result
 
     if line_mask.any():
-        first = shapely.get_point(geometry.geometry, 0)
-        last = shapely.get_point(geometry.geometry, -1)
-        pt0 = shapely.get_coordinates(first)
-        pt1 = shapely.get_coordinates(last)
+        lines = geometry.geometry.loc[line_mask]
+        first = np.asarray(shapely.get_point(lines, 0))
+        last = np.asarray(shapely.get_point(lines, -1))
+        # empty lines have no first and last point
+        valid = ~shapely.is_missing(first)
+        pt0 = shapely.get_coordinates(first[valid])
+        pt1 = shapely.get_coordinates(last[valid])
         angle = np.arctan2(pt1[:, 0] - pt0[:, 0], pt1[:, 1] - pt0[:, 1])
-        result[line_mask] = np.degrees(angle)
+        line_result = np.full(len(first), np.nan)
+        line_result[valid] = np.degrees(angle)
+        result[line_mask] = line_result
 
     return Series(
         np.abs((result + 45) % 90 - 45),

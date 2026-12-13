@@ -192,6 +192,24 @@ class TestShape:
         r = mm.elongation(self.df_buildings)
         assert_result(r, expected, self.df_buildings, rel=1e-3)
 
+    def test_elongation_empty_and_missing(self):
+        geometry = gpd.GeoSeries(
+            [
+                shapely.box(0, 0, 4, 2),
+                None,
+                shapely.Polygon(),
+                shapely.Polygon([(0, 0), (1, 0), (2, 0), (0, 0)]),
+                shapely.box(0, 0, 10, 1),
+            ],
+            index=[10, 11, 12, 13, 14],
+        )
+        expected = pd.Series(
+            [0.5, np.nan, np.nan, np.nan, 0.1],
+            index=geometry.index,
+            name="elongation",
+        )
+        assert_series_equal(mm.elongation(geometry), expected)
+
     def test_centroid_corner_distance(self):
         expected = pd.DataFrame(
             {

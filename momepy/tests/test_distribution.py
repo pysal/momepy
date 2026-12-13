@@ -1,4 +1,7 @@
 import geopandas as gpd
+import numpy as np
+import pandas as pd
+import shapely
 from libpysal.graph import Graph
 from pandas.testing import assert_series_equal
 
@@ -36,6 +39,25 @@ class TestDistribution:
         }
         r = mm.orientation(self.df_streets)
         assert_result(r, expected, self.df_streets)
+
+    def test_orientation_empty_and_missing(self):
+        geometry = gpd.GeoSeries(
+            [
+                shapely.box(0, 0, 2, 1),
+                None,
+                shapely.Polygon(),
+                shapely.LineString(),
+                shapely.LineString([(0, 0), (1, 1)]),
+                shapely.LineString([(0, 0), (1, 0.2)]),
+            ],
+            index=[10, 11, 12, 13, 14, 15],
+        )
+        expected = pd.Series(
+            [0.0, np.nan, np.nan, np.nan, 45.0, np.degrees(np.arctan2(1, 5))],
+            index=geometry.index,
+            name="orientation",
+        )
+        assert_series_equal(mm.orientation(geometry), expected)
 
     def test_shared_walls(self):
         expected = {

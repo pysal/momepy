@@ -685,13 +685,16 @@ def elongation(geometry: GeoDataFrame | GeoSeries) -> Series:
     Name: elongation, Length: 144, dtype: float64
     """
     bbox = shapely.minimum_rotated_rectangle(geometry.geometry.array)
-    coords = shapely.get_coordinates(bbox)
+    # missing, empty and degenerate geometries do not yield a 5-vertex rectangle
+    valid = shapely.get_num_coordinates(bbox) == 5
+    coords = shapely.get_coordinates(bbox[valid])
 
     # d1, d2 represent distance of two sides of bbox
     d1 = np.linalg.norm(coords[1::5] - coords[0::5], axis=1)
     d2 = np.linalg.norm(coords[2::5] - coords[1::5], axis=1)
 
-    res = np.minimum(d1, d2) / np.maximum(d1, d2)
+    res = np.full(len(geometry), np.nan)
+    res[valid] = np.minimum(d1, d2) / np.maximum(d1, d2)
 
     return Series(res, index=geometry.index, name="elongation")
 
