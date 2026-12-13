@@ -42,7 +42,7 @@
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
-        <link rel="stylesheet" type="text/css" href="../_static/sphinx_immaterial_theme.74c816e3f9967dd6e.min.css?v=6cfe2491" />
+        <link rel="stylesheet" type="text/css" href="../_static/sphinx_immaterial_theme.6efbe22605a23fcd6.min.css?v=b2ceb110" />
         <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
         <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
         <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d127c87d" />
@@ -1924,7 +1924,7 @@
 
 
   
-    <a href="https://github.com/pysal/momepy/blob/main/docs/api/momepy.COINS.rst" title="Edit this page" class="md-content__button md-icon">
+    <a href="https://github.com/pysal/momepy/blob/main/docs/source/api/momepy.COINS.rst" title="Edit this page" class="md-content__button md-icon">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 9h5.5L13 3.5zM6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.11.89-2 2-2m.12 13.5 3.74 3.74 1.42-1.41-2.33-2.33 2.33-2.33-1.42-1.41zm11.16 0-3.74-3.74-1.42 1.41 2.33 2.33-2.33 2.33 1.42 1.41z"/></svg>
     </a>
@@ -1934,7 +1934,7 @@
 <h1 id="momepy-coins">momepy.COINS<a class="headerlink" href="#momepy-coins" title="Link to this heading">¶</a></h1>
 <dl class="py class objdesc">
 <dt class="sig sig-object highlight py" id="momepy.COINS">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">momepy.</span></span><span class="sig-name descname"><span class="pre">COINS</span></span><span class="sig-paren">(</span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#momepy.COINS.__init__.edge_gdf" title="momepy.COINS.__init__.edge_gdf (Python parameter) — A GeoDataFrame containing edge geometry of a street network. edge_gdf cannot contain identical or overlapping LineStrings. edge_gdf should ideally not contain MultiLineStrings."><span class="n"><span class="pre">edge_gdf</span></span></a></em>, </span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#momepy.COINS.__init__.angle_threshold" title="momepy.COINS.__init__.angle_threshold (Python parameter) — The threshold for the interior angle within the COINS algorithm. Possible values: 0 &lt;= angle_threshold &lt; 180, in degrees. Segments will only be considered part of the same stroke group if the interior angle between them is above the threshold."><span class="n"><span class="pre">angle_threshold</span></span></a><span class="o"><span class="pre">=</span></span><code class="code python default_value docutils literal highlight highlight-python"><span class="mi">0</span></code></em>, </span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#momepy.COINS.__init__.flow_mode" title="momepy.COINS.__init__.flow_mode (Python parameter) — Continuity can be derived based on either visibility (flow_mode=False) or flow (flow_mode=True)."><span class="n"><span class="pre">flow_mode</span></span></a><span class="o"><span class="pre">=</span></span><code class="code python default_value docutils literal highlight highlight-python"><span class="kc">False</span></code></em></span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pysal/momepy/blob/main/momepy/coins.py#L23-L398"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#momepy.COINS" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">momepy.</span></span><span class="sig-name descname"><span class="pre">COINS</span></span><span class="sig-paren">(</span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#momepy.COINS.__init__.edge_gdf" title="momepy.COINS.__init__.edge_gdf (Python parameter) — A GeoDataFrame containing edge geometry of a street network. edge_gdf cannot contain identical or overlapping LineStrings. edge_gdf should ideally not contain MultiLineStrings."><span class="n"><span class="pre">edge_gdf</span></span></a></em>, </span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#momepy.COINS.__init__.angle_threshold" title="momepy.COINS.__init__.angle_threshold (Python parameter) — The threshold for the interior angle within the COINS algorithm. Possible values: 0 &lt;= angle_threshold &lt; 180, in degrees. Segments will only be considered part of the same stroke group if the interior angle between them is above the threshold."><span class="n"><span class="pre">angle_threshold</span></span></a><span class="o"><span class="pre">=</span></span><code class="code python default_value docutils literal highlight highlight-python"><span class="mi">0</span></code></em>, </span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#momepy.COINS.__init__.flow_mode" title="momepy.COINS.__init__.flow_mode (Python parameter) — Continuity can be derived based on either visibility (flow_mode=False) or flow (flow_mode=True)."><span class="n"><span class="pre">flow_mode</span></span></a><span class="o"><span class="pre">=</span></span><code class="code python default_value docutils literal highlight highlight-python"><span class="kc">False</span></code></em></span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pysal/momepy/blob/main/momepy/coins.py#L23-L398"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#momepy.COINS" title="Link to this definition">¶</a></dt>
 <dd><p>Calculates natural continuity and hierarchy of street networks in a given
 GeoDataFrame using the COINS algorithm.</p>
 <p>For details on the algorithms refer to the original paper <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../references.html#id18" title="Pratyush Tripathy, Pooja Rao, Krishnachandran Balakrishnan, and Teja Malladi. An open-source tool to extract natural continuity and hierarchy of urban street networks. Environment and Planning B: Urban Analytics and City Science, 48(8):2188–2205, 2020. doi:10.1177/2399808320967680.">Tripathy <em>et al.</em>, 2020</a>]</span>.</p>
@@ -1950,12 +1950,12 @@ Series encoding stroke groups onto the original input geometry
 <code class="docutils literal notranslate"><span class="pre">edge_gdf</span></code> cannot contain identical or overlapping LineStrings.
 <code class="docutils literal notranslate"><span class="pre">edge_gdf</span></code> should ideally not contain MultiLineStrings.</p>
 </dd>
-<dt id="momepy.COINS.__init__.angle_threshold"><span class="sig-name descname">angle_threshold</span><span class="p"> : </span><span class="desctype"><span class="desctype"><a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)">int</a>, <a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a> (default 0), units: degrees</span></span><a class="headerlink" href="#momepy.COINS.__init__.angle_threshold" title="Permalink to this definition">¶</a></dt><dd><p>The threshold for the interior angle within the COINS algorithm.
+<dt id="momepy.COINS.__init__.angle_threshold"><span class="sig-name descname">angle_threshold</span><span class="p"> : </span><span class="desctype"><span class="desctype"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a> (default 0), units: degrees</span></span><a class="headerlink" href="#momepy.COINS.__init__.angle_threshold" title="Permalink to this definition">¶</a></dt><dd><p>The threshold for the interior angle within the COINS algorithm.
 Possible values: <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;=</span> <span class="pre">angle_threshold</span> <span class="pre">&lt;</span> <span class="pre">180</span></code>, in degrees.
 Segments will only be considered part of the same stroke group
 if the interior angle between them is above the threshold.</p>
 </dd>
-<dt id="momepy.COINS.__init__.flow_mode"><span class="sig-name descname">flow_mode</span><span class="p"> : </span><span class="desctype"><span class="desctype"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)">bool</a>, default False</span></span><a class="headerlink" href="#momepy.COINS.__init__.flow_mode" title="Permalink to this definition">¶</a></dt><dd><p>Continuity can be derived based on either visibility (<code class="docutils literal notranslate"><span class="pre">flow_mode=False</span></code>) or
+<dt id="momepy.COINS.__init__.flow_mode"><span class="sig-name descname">flow_mode</span><span class="p"> : </span><span class="desctype"><span class="desctype"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)">bool</a>, default False</span></span><a class="headerlink" href="#momepy.COINS.__init__.flow_mode" title="Permalink to this definition">¶</a></dt><dd><p>Continuity can be derived based on either visibility (<code class="docutils literal notranslate"><span class="pre">flow_mode=False</span></code>) or
 flow (<code class="docutils literal notranslate"><span class="pre">flow_mode=True</span></code>). In the former case, a stroke group break is created
 at any angle above the <code class="docutils literal notranslate"><span class="pre">angle_threshold</span></code>, even at internal nodes within the
 LineString (so one LineString can be divided into multiple stroke groups if its
@@ -2063,7 +2063,7 @@ tuple encoding stroke group ends.</p>
   
     Created using
     <a href="https://www.sphinx-doc.org/" target="_blank" rel="noopener">Sphinx</a>
-    8.2.3.
+    9.2.0.
      and
     <a href="https://github.com/jbms/sphinx-immaterial/" target="_blank" rel="noopener">Sphinx-Immaterial</a>
   
@@ -2083,7 +2083,7 @@ tuple encoding stroke group ends.</p>
     <script id="__config" type="application/json">{"base": "..", "features": ["navigation.sections", "navigation.top", "search.share", "search.suggest", "toc.follow", "toc.sticky", "content.code.copy", "content.action.edit"], "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike", "staticVersions": null, "versionPath": "https://docs.momepy.org/versions.json"}}</script>
     
       
-        <script src="../_static/sphinx_immaterial_theme.32136f45f91ae6956.min.js?v=a7a9472a"></script>
+        <script src="../_static/sphinx_immaterial_theme.ce3f826234c1e494c.min.js?v=6917d573"></script>
         <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
         <script src="../_static/copybutton.js?v=f281be69"></script>
     

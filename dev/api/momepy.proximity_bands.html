@@ -42,7 +42,7 @@
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
-        <link rel="stylesheet" type="text/css" href="../_static/sphinx_immaterial_theme.74c816e3f9967dd6e.min.css?v=6cfe2491" />
+        <link rel="stylesheet" type="text/css" href="../_static/sphinx_immaterial_theme.6efbe22605a23fcd6.min.css?v=b2ceb110" />
         <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
         <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
         <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d127c87d" />
@@ -1716,7 +1716,7 @@
 
 
   
-    <a href="https://github.com/pysal/momepy/blob/main/docs/api/momepy.proximity_bands.rst" title="Edit this page" class="md-content__button md-icon">
+    <a href="https://github.com/pysal/momepy/blob/main/docs/source/api/momepy.proximity_bands.rst" title="Edit this page" class="md-content__button md-icon">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 9h5.5L13 3.5zM6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.11.89-2 2-2m.12 13.5 3.74 3.74 1.42-1.41-2.33-2.33 2.33-2.33-1.42-1.41zm11.16 0-3.74-3.74-1.42 1.41 2.33 2.33-2.33 2.33 1.42 1.41z"/></svg>
     </a>
@@ -1743,17 +1743,17 @@ dependency.</p>
 <dt id="momepy.proximity_bands.geometry"><span class="sig-name descname">geometry</span><span class="p"> : </span><span class="desctype"><span class="desctype">GeoSeries | GeoDataFrame</span></span><a class="headerlink" href="#momepy.proximity_bands.geometry" title="Permalink to this definition">¶</a></dt><dd><p>A GeoDataFrame or GeoSeries containing linear geometry around which the
 proximity bands are generated.</p>
 </dd>
-<dt id="momepy.proximity_bands.band"><span class="sig-name descname">band</span><span class="p"> : </span><span class="desctype"><span class="desctype"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a> | <a class="reference external" href="https://docs.python.org/3/library/functions.html#int" title="(in Python v3.14)">int</a>, optional</span></span><a class="headerlink" href="#momepy.proximity_bands.band" title="Permalink to this definition">¶</a></dt><dd><p>Distance defining the outer limit of proximity bands around the input
+<dt id="momepy.proximity_bands.band"><span class="sig-name descname">band</span><span class="p"> : </span><span class="desctype"><span class="desctype"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a> | <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a>, optional</span></span><a class="headerlink" href="#momepy.proximity_bands.band" title="Permalink to this definition">¶</a></dt><dd><p>Distance defining the outer limit of proximity bands around the input
 geometry. By default 20</p>
 </dd>
-<dt id="momepy.proximity_bands.shrink"><span class="sig-name descname">shrink</span><span class="p"> : </span><span class="desctype"><span class="desctype"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a>, optional</span></span><a class="headerlink" href="#momepy.proximity_bands.shrink" title="Permalink to this definition">¶</a></dt><dd><p>The distance represents the fraction of the length of each LineString clipped on
+<dt id="momepy.proximity_bands.shrink"><span class="sig-name descname">shrink</span><span class="p"> : </span><span class="desctype"><span class="desctype"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a>, optional</span></span><a class="headerlink" href="#momepy.proximity_bands.shrink" title="Permalink to this definition">¶</a></dt><dd><p>The distance represents the fraction of the length of each LineString clipped on
 each end to avoid co-located points. By default 1e-3</p>
 </dd>
-<dt id="momepy.proximity_bands.segment"><span class="sig-name descname">segment</span><span class="p"> : </span><span class="desctype"><span class="desctype"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a>, optional</span></span><a class="headerlink" href="#momepy.proximity_bands.segment" title="Permalink to this definition">¶</a></dt><dd><p>The maximum distance between points after discretization. A right value is
+<dt id="momepy.proximity_bands.segment"><span class="sig-name descname">segment</span><span class="p"> : </span><span class="desctype"><span class="desctype"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a>, optional</span></span><a class="headerlink" href="#momepy.proximity_bands.segment" title="Permalink to this definition">¶</a></dt><dd><p>The maximum distance between points after discretization. A right value is
 a sweet spot between computational inefficiency (when the value is too low)
 and suboptimal resulting geometry (when the value is too large). By default 2</p>
 </dd>
-<dt id="momepy.proximity_bands.single_sided"><span class="sig-name descname">single_sided</span><span class="p"> : </span><span class="desctype"><span class="desctype"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.14)">bool</a>, optional</span></span><a class="headerlink" href="#momepy.proximity_bands.single_sided" title="Permalink to this definition">¶</a></dt><dd><p>If True, split bands by input geometry and return separate bands for each
+<dt id="momepy.proximity_bands.single_sided"><span class="sig-name descname">single_sided</span><span class="p"> : </span><span class="desctype"><span class="desctype"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)">bool</a>, optional</span></span><a class="headerlink" href="#momepy.proximity_bands.single_sided" title="Permalink to this definition">¶</a></dt><dd><p>If True, split bands by input geometry and return separate bands for each
 side of each line. Requires <code class="docutils literal notranslate"><span class="pre">neatnet</span></code>. By default False</p>
 </dd>
 </dl>
@@ -1770,18 +1770,18 @@ side of each line. Requires <code class="docutils literal notranslate"><span cla
 <p><a class="reference internal" href="momepy.morphological_tessellation.html#momepy.morphological_tessellation" title="momepy.morphological_tessellation (Python function) — Generate morphological tessellation."><code class="xref py py-obj docutils literal notranslate"><span class="pre">momepy.morphological_tessellation</span></code></a>, <a class="reference internal" href="momepy.enclosures.html#momepy.enclosures" title="momepy.enclosures (Python function) — Generate enclosures based on passed barriers. Enclosures are areas enclosed from all sides by at least one type of a barrier. Barriers are typically roads, railways, natural features like rivers and other water bodies or coastline. Enclosures are a result of polygonization of the  primary_barrier and limit and its subdivision based on additional_barriers."><code class="xref py py-obj docutils literal notranslate"><span class="pre">momepy.enclosures</span></code></a></p>
 </div>
 <p class="example rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">path</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">&quot;bubenec&quot;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">streets</span> <span class="o">=</span> <span class="n">geopandas</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="s2">&quot;streets&quot;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">path</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">"bubenec"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">streets</span> <span class="o">=</span> <span class="n">geopandas</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="s2">"streets"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 <p>Generate proximity bands:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">momepy</span><span class="o">.</span><span class="n">proximity_bands</span><span class="p">(</span><span class="n">streets</span><span class="p">,</span> <span class="n">band</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 <span class="go">                                            geometry</span>
-<span class="go">0  POLYGON ((1603419.571 6464266.747, 1603562.598...</span>
-<span class="go">1  POLYGON ((1603268.463 6464060.746, 1603282.94 ...</span>
-<span class="go">2  POLYGON ((1603413.207 6464228.724, 1603413.204...</span>
+<span class="go">0  POLYGON ((1603413.204 6464228.79, 1603413.15 6...</span>
+<span class="go">1  POLYGON ((1603273.599 6464036.469, 1603268.463...</span>
+<span class="go">2  POLYGON ((1603427.62 6464204.378, 1603413.207 ...</span>
 <span class="go">3  POLYGON ((1603640.249 6464408.422, 1603640.262...</span>
-<span class="go">4  POLYGON ((1603542.571 6464488.59, 1603539.027 ...</span>
+<span class="go">4  POLYGON ((1603580.847 6464500.311, 1603542.571...</span>
 </code></pre></div>
 </div>
 </dd></dl>
@@ -1831,7 +1831,7 @@ side of each line. Requires <code class="docutils literal notranslate"><span cla
   
     Created using
     <a href="https://www.sphinx-doc.org/" target="_blank" rel="noopener">Sphinx</a>
-    8.2.3.
+    9.2.0.
      and
     <a href="https://github.com/jbms/sphinx-immaterial/" target="_blank" rel="noopener">Sphinx-Immaterial</a>
   
@@ -1851,7 +1851,7 @@ side of each line. Requires <code class="docutils literal notranslate"><span cla
     <script id="__config" type="application/json">{"base": "..", "features": ["navigation.sections", "navigation.top", "search.share", "search.suggest", "toc.follow", "toc.sticky", "content.code.copy", "content.action.edit"], "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike", "staticVersions": null, "versionPath": "https://docs.momepy.org/versions.json"}}</script>
     
       
-        <script src="../_static/sphinx_immaterial_theme.32136f45f91ae6956.min.js?v=a7a9472a"></script>
+        <script src="../_static/sphinx_immaterial_theme.ce3f826234c1e494c.min.js?v=6917d573"></script>
         <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
         <script src="../_static/copybutton.js?v=f281be69"></script>
     

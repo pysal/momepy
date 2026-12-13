@@ -42,7 +42,7 @@
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
-        <link rel="stylesheet" type="text/css" href="../_static/sphinx_immaterial_theme.74c816e3f9967dd6e.min.css?v=6cfe2491" />
+        <link rel="stylesheet" type="text/css" href="../_static/sphinx_immaterial_theme.6efbe22605a23fcd6.min.css?v=b2ceb110" />
         <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
         <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
         <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d127c87d" />
@@ -1096,7 +1096,7 @@
 
 
   
-    <a href="https://github.com/pysal/momepy/blob/main/docs/user_guide/migration.ipynb" title="Edit this page" class="md-content__button md-icon">
+    <a href="https://github.com/pysal/momepy/blob/main/docs/source/user_guide/migration.ipynb" title="Edit this page" class="md-content__button md-icon">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 9h5.5L13 3.5zM6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.11.89-2 2-2m.12 13.5 3.74 3.74 1.42-1.41-2.33-2.33 2.33-2.33-1.42-1.41zm11.16 0-3.74-3.74-1.42 1.41 2.33 2.33-2.33 2.33 1.42 1.41z"/></svg>
     </a>
@@ -1112,10 +1112,10 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">libpysal</span><span class="w"> </span><span class="kn">import</span> <span class="n">graph</span>
 
 <span class="n">buildings</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span>
-    <span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">&quot;bubenec&quot;</span><span class="p">),</span> <span class="n">layer</span><span class="o">=</span><span class="s2">&quot;buildings&quot;</span>
+    <span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">"bubenec"</span><span class="p">),</span> <span class="n">layer</span><span class="o">=</span><span class="s2">"buildings"</span>
 <span class="p">)</span>
 <span class="n">tessellation</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span>
-    <span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">&quot;bubenec&quot;</span><span class="p">),</span> <span class="n">layer</span><span class="o">=</span><span class="s2">&quot;tessellation&quot;</span>
+    <span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">"bubenec"</span><span class="p">),</span> <span class="n">layer</span><span class="o">=</span><span class="s2">"tessellation"</span>
 <span class="p">)</span>
 </code></pre></div>
 </div>
@@ -1126,13 +1126,13 @@
 <p>The new API is simple:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;eri&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">equivalent_rectangular_index</span><span class="p">(</span><span class="n">buildings</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">"eri"</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">equivalent_rectangular_index</span><span class="p">(</span><span class="n">buildings</span><span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
 </div>
 <p>The old API, which further required extracting the series from the class:</p>
-<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;eri&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">EquivalentRectangularIndex</span><span class="p">(</span><span class="n">buildings</span><span class="p">)</span><span class="o">.</span><span class="n">series</span>
+<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">"eri"</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">EquivalentRectangularIndex</span><span class="p">(</span><span class="n">buildings</span><span class="p">)</span><span class="o">.</span><span class="n">series</span>
 </code></pre></div>
 </div>
 <p>When running the code, you will see a warning about the deprecation.</p>
@@ -1143,13 +1143,13 @@
 <p>Measuring area with the new API will require using <code class="docutils literal notranslate"><span class="pre">geopandas</span></code> directly.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;area&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">buildings</span><span class="o">.</span><span class="n">area</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">"area"</span><span class="p">]</span> <span class="o">=</span> <span class="n">buildings</span><span class="o">.</span><span class="n">area</span>
 </code></pre></div>
 </div>
 </div>
 </div>
 <p>While the legacy API offered a wrapper.</p>
-<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;area&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">Area</span><span class="p">(</span><span class="n">buildings</span><span class="p">)</span><span class="o">.</span><span class="n">series</span>
+<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">"area"</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">Area</span><span class="p">(</span><span class="n">buildings</span><span class="p">)</span><span class="o">.</span><span class="n">series</span>
 </code></pre></div>
 </div>
 <p>The warning is a bit different but still provides guidance.</p>
@@ -1168,7 +1168,7 @@
 <span class="p">)</span>
 
 <span class="c1"># measure neighbors</span>
-<span class="n">tessellation</span><span class="p">[</span><span class="s2">&quot;neighbours_weighted&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">neighbors</span><span class="p">(</span>
+<span class="n">tessellation</span><span class="p">[</span><span class="s2">"neighbours_weighted"</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">neighbors</span><span class="p">(</span>
     <span class="n">tessellation</span><span class="p">,</span> <span class="n">contiguity_k2</span><span class="p">,</span> <span class="n">weighted</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -1176,10 +1176,10 @@
 </div>
 </div>
 <p>And using the old API:</p>
-<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><code><span class="n">contiguity_k2</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">sw_high</span><span class="p">(</span><span class="n">k</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">gdf</span><span class="o">=</span><span class="n">tessellation</span><span class="p">,</span> <span class="n">ids</span><span class="o">=</span><span class="s2">&quot;uID&quot;</span><span class="p">)</span>
+<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><code><span class="n">contiguity_k2</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">sw_high</span><span class="p">(</span><span class="n">k</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">gdf</span><span class="o">=</span><span class="n">tessellation</span><span class="p">,</span> <span class="n">ids</span><span class="o">=</span><span class="s2">"uID"</span><span class="p">)</span>
 
-<span class="n">tessellation</span><span class="p">[</span><span class="s2">&quot;neighbours&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">Neighbors</span><span class="p">(</span>
-    <span class="n">tessellation</span><span class="p">,</span> <span class="n">contiguity_k2</span><span class="p">,</span> <span class="s2">&quot;uID&quot;</span><span class="p">,</span> <span class="n">weighted</span><span class="o">=</span><span class="kc">True</span>
+<span class="n">tessellation</span><span class="p">[</span><span class="s2">"neighbours"</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">Neighbors</span><span class="p">(</span>
+    <span class="n">tessellation</span><span class="p">,</span> <span class="n">contiguity_k2</span><span class="p">,</span> <span class="s2">"uID"</span><span class="p">,</span> <span class="n">weighted</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span><span class="o">.</span><span class="n">series</span>
 </code></pre></div>
 </div>
@@ -1197,7 +1197,7 @@
 <p>A subset of the case above is linking a <code class="docutils literal notranslate"><span class="pre">pandas.Series</span></code> to the <code class="docutils literal notranslate"><span class="pre">Graph</span></code>. Such a situation assumes that the index of the <code class="docutils literal notranslate"><span class="pre">Series</span></code> is equal to the index of the original geometry from which the <code class="docutils literal notranslate"><span class="pre">Graph</span></code> was created.</p>
 <div class="highlight-py notranslate"><div class="highlight"><pre><span></span><code><span class="c1"># typically, the Series is taken directly from the DataFrame</span>
 <span class="n">contiguity</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">Graph</span><span class="o">.</span><span class="n">build_contiguity</span><span class="p">(</span><span class="n">geometry</span><span class="p">)</span>
-<span class="n">momepy</span><span class="o">.</span><span class="n">alignment</span><span class="p">(</span><span class="n">geometry</span><span class="p">[</span><span class="s2">&quot;orientation&quot;</span><span class="p">],</span> <span class="n">contiguity</span><span class="p">)</span>
+<span class="n">momepy</span><span class="o">.</span><span class="n">alignment</span><span class="p">(</span><span class="n">geometry</span><span class="p">[</span><span class="s2">"orientation"</span><span class="p">],</span> <span class="n">contiguity</span><span class="p">)</span>
 </code></pre></div>
 </div>
 <h3 id="geometry-and-two-graphs">Geometry and two Graphs<a class="headerlink" href="#geometry-and-two-graphs" title="Link to this heading">¶</a></h3>
@@ -1216,14 +1216,14 @@
 </div>
 <h2 id="geometry-and-geometry">Geometry and Geometry<a class="headerlink" href="#geometry-and-geometry" title="Link to this heading">¶</a></h2>
 <p>When linking two geometry arrays together – for example capturing which building belongs to which street segment, or which building belongs to which block/enclosure – you cannot rely solely on indices as the two objects do not match. In this situation, momepy will use the index of one Series, typically the shorter one, and a Series (i.e. a column) in another.</p>
-<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;street_index&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">get_nearest_street</span><span class="p">(</span>
+<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">"street_index"</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">get_nearest_street</span><span class="p">(</span>
 	<span class="n">buildings</span><span class="p">,</span> 
 	<span class="n">street_edges</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">momepy</span><span class="o">.</span><span class="n">street_alignment</span><span class="p">(</span>
-	<span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;orientation&quot;</span><span class="p">],</span> 
-	<span class="n">street_edges</span><span class="p">[</span><span class="s2">&quot;orientation&quot;</span><span class="p">],</span> 
-	<span class="n">network_id</span><span class="o">=</span><span class="s2">&quot;street_index&quot;</span><span class="p">,</span>
+	<span class="n">buildings</span><span class="p">[</span><span class="s2">"orientation"</span><span class="p">],</span> 
+	<span class="n">street_edges</span><span class="p">[</span><span class="s2">"orientation"</span><span class="p">],</span> 
+	<span class="n">network_id</span><span class="o">=</span><span class="s2">"street_index"</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
 </div>
@@ -1273,7 +1273,7 @@
   
     Created using
     <a href="https://www.sphinx-doc.org/" target="_blank" rel="noopener">Sphinx</a>
-    8.2.3.
+    9.2.0.
      and
     <a href="https://github.com/jbms/sphinx-immaterial/" target="_blank" rel="noopener">Sphinx-Immaterial</a>
   
@@ -1293,7 +1293,7 @@
     <script id="__config" type="application/json">{"base": "..", "features": ["navigation.sections", "navigation.top", "search.share", "search.suggest", "toc.follow", "toc.sticky", "content.code.copy", "content.action.edit"], "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike", "staticVersions": null, "versionPath": "https://docs.momepy.org/versions.json"}}</script>
     
       
-        <script src="../_static/sphinx_immaterial_theme.32136f45f91ae6956.min.js?v=a7a9472a"></script>
+        <script src="../_static/sphinx_immaterial_theme.ce3f826234c1e494c.min.js?v=6917d573"></script>
         <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
         <script src="../_static/copybutton.js?v=f281be69"></script>
     

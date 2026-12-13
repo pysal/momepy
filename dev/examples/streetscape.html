@@ -42,7 +42,7 @@
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
-        <link rel="stylesheet" type="text/css" href="../_static/sphinx_immaterial_theme.74c816e3f9967dd6e.min.css?v=6cfe2491" />
+        <link rel="stylesheet" type="text/css" href="../_static/sphinx_immaterial_theme.6efbe22605a23fcd6.min.css?v=b2ceb110" />
         <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
         <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
         <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d127c87d" />
@@ -964,7 +964,7 @@
 
 
   
-    <a href="https://github.com/pysal/momepy/blob/main/docs/examples/streetscape.ipynb" title="Edit this page" class="md-content__button md-icon">
+    <a href="https://github.com/pysal/momepy/blob/main/docs/source/examples/streetscape.ipynb" title="Edit this page" class="md-content__button md-icon">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 9h5.5L13 3.5zM6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.11.89-2 2-2m.12 13.5 3.74 3.74 1.42-1.41-2.33-2.33 2.33-2.33-1.42-1.41zm11.16 0-3.74-3.74-1.42 1.41 2.33 2.33-2.33 2.33 1.42 1.41z"/></svg>
     </a>
@@ -989,15 +989,15 @@
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">streets</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span>
-    <span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">&quot;bubenec&quot;</span><span class="p">),</span> <span class="n">layer</span><span class="o">=</span><span class="s2">&quot;streets&quot;</span>
+    <span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">"bubenec"</span><span class="p">),</span> <span class="n">layer</span><span class="o">=</span><span class="s2">"streets"</span>
 <span class="p">)</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="mi">5514</span><span class="p">)</span>
 <span class="n">buildings</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span>
-    <span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">&quot;bubenec&quot;</span><span class="p">),</span> <span class="n">layer</span><span class="o">=</span><span class="s2">&quot;buildings&quot;</span>
+    <span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">"bubenec"</span><span class="p">),</span> <span class="n">layer</span><span class="o">=</span><span class="s2">"buildings"</span>
 <span class="p">)</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="mi">5514</span><span class="p">)</span>
 <span class="n">plots</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span>
-    <span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">&quot;bubenec&quot;</span><span class="p">),</span> <span class="n">layer</span><span class="o">=</span><span class="s2">&quot;plots&quot;</span>
+    <span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">"bubenec"</span><span class="p">),</span> <span class="n">layer</span><span class="o">=</span><span class="s2">"plots"</span>
 <span class="p">)</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="mi">5514</span><span class="p">)</span>
-<span class="n">dtm</span> <span class="o">=</span> <span class="n">rioxarray</span><span class="o">.</span><span class="n">open_rasterio</span><span class="p">(</span><span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">&quot;bubenec&quot;</span><span class="p">),</span> <span class="n">layer</span><span class="o">=</span><span class="s2">&quot;dtm&quot;</span><span class="p">)</span>
+<span class="n">dtm</span> <span class="o">=</span> <span class="n">rioxarray</span><span class="o">.</span><span class="n">open_rasterio</span><span class="p">(</span><span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">"bubenec"</span><span class="p">),</span> <span class="n">layer</span><span class="o">=</span><span class="s2">"dtm"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
@@ -1005,8 +1005,8 @@
 <p>Mimic data on building category and height.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;category&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">buildings</span><span class="p">))</span>
-<span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;height&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">buildings</span><span class="p">))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">"category"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">buildings</span><span class="p">))</span>
+<span class="n">buildings</span><span class="p">[</span><span class="s2">"height"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">buildings</span><span class="p">))</span>
 </code></pre></div>
 </div>
 </div>
@@ -1015,7 +1015,7 @@
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">sc</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">Streetscape</span><span class="p">(</span>
-    <span class="n">streets</span><span class="p">,</span> <span class="n">buildings</span><span class="p">,</span> <span class="n">category_col</span><span class="o">=</span><span class="s2">&quot;category&quot;</span><span class="p">,</span> <span class="n">height_col</span><span class="o">=</span><span class="s2">&quot;height&quot;</span>
+    <span class="n">streets</span><span class="p">,</span> <span class="n">buildings</span><span class="p">,</span> <span class="n">category_col</span><span class="o">=</span><span class="s2">"category"</span><span class="p">,</span> <span class="n">height_col</span><span class="o">=</span><span class="s2">"height"</span>
 <span class="p">)</span>
 </code></pre></div>
 </div>
@@ -1108,7 +1108,7 @@
     <tr>
       <th>0</th>
       <td>57</td>
-      <td>28</td>
+      <td>36</td>
       <td>38</td>
       <td>33.607135</td>
       <td>38.163914</td>
@@ -1181,7 +1181,7 @@
       <th>3</th>
       <td>24</td>
       <td>0</td>
-      <td>0</td>
+      <td>2</td>
       <td>50.000000</td>
       <td>48.865531</td>
       <td>98.865531</td>
@@ -1233,13 +1233,13 @@
 <p>It is a GeoDataFrame, so you can directly plot it.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">ax</span> <span class="o">=</span> <span class="n">street_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;os&quot;</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">ax</span> <span class="o">=</span> <span class="n">street_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"os"</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/7387bd87da7d7a024732de72d0e86d6609fbbe3ac41322a8727c7e5f65e1e6d5.png" src="../_images/7387bd87da7d7a024732de72d0e86d6609fbbe3ac41322a8727c7e5f65e1e6d5.png" />
+<img alt="../_images/2568820868c111d5566edd40a9f31116b28f393c17162240935f23e0783da495.png" src="../_images/2568820868c111d5566edd40a9f31116b28f393c17162240935f23e0783da495.png" />
 </div>
 </div>
 <p>Or for all individual sightline points.</p>
@@ -1383,8 +1383,8 @@
       <td>38.796723</td>
       <td>1.0</td>
       <td>27.593446</td>
-      <td>12.0</td>
-      <td>0.434886</td>
+      <td>15.0</td>
+      <td>0.543607</td>
       <td>2.491801</td>
       <td>10.100149</td>
       <td>15.658901</td>
@@ -1407,8 +1407,8 @@
       <td>38.114846</td>
       <td>1.0</td>
       <td>26.229691</td>
-      <td>12.0</td>
-      <td>0.457497</td>
+      <td>15.0</td>
+      <td>0.571871</td>
       <td>5.604209</td>
       <td>9.996735</td>
       <td>27.216748</td>
@@ -1431,8 +1431,8 @@
       <td>37.706231</td>
       <td>1.0</td>
       <td>25.412462</td>
-      <td>12.0</td>
-      <td>0.472209</td>
+      <td>15.0</td>
+      <td>0.590262</td>
       <td>6.825341</td>
       <td>9.996961</td>
       <td>32.570991</td>
@@ -1442,10 +1442,10 @@
       <td>POINT (-743693.664 -1040967.428)</td>
       <td>1</td>
       <td>23.978541</td>
-      <td>0</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>NaN</td>
+      <td>1</td>
+      <td>23.978541</td>
+      <td>24.0</td>
+      <td>1.000895</td>
       <td>6.557431</td>
       <td>1</td>
       <td>25.198986</td>
@@ -1453,10 +1453,10 @@
       <td>{383}</td>
       <td>2.0</td>
       <td>24.588764</td>
-      <td>1.0</td>
-      <td>25.198986</td>
-      <td>12.0</td>
-      <td>0.476210</td>
+      <td>2.0</td>
+      <td>24.588764</td>
+      <td>19.5</td>
+      <td>0.798078</td>
       <td>11.811294</td>
       <td>9.997186</td>
       <td>29.171224</td>
@@ -1466,10 +1466,10 @@
       <td>POINT (-743695.923 -1040969.414)</td>
       <td>1</td>
       <td>14.720375</td>
-      <td>0</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>NaN</td>
+      <td>1</td>
+      <td>14.720375</td>
+      <td>24.0</td>
+      <td>1.630393</td>
       <td>15.763951</td>
       <td>1</td>
       <td>26.764536</td>
@@ -1477,10 +1477,10 @@
       <td>{383}</td>
       <td>2.0</td>
       <td>20.742455</td>
-      <td>1.0</td>
-      <td>26.764536</td>
-      <td>12.0</td>
-      <td>0.448354</td>
+      <td>2.0</td>
+      <td>20.742455</td>
+      <td>19.5</td>
+      <td>1.095418</td>
       <td>16.722367</td>
       <td>9.997412</td>
       <td>25.070210</td>
@@ -1490,10 +1490,10 @@
       <td>POINT (-743698.182 -1040971.4)</td>
       <td>1</td>
       <td>14.705134</td>
-      <td>0</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>NaN</td>
+      <td>1</td>
+      <td>14.705134</td>
+      <td>24.0</td>
+      <td>1.632083</td>
       <td>16.541363</td>
       <td>1</td>
       <td>28.184169</td>
@@ -1501,10 +1501,10 @@
       <td>{383}</td>
       <td>2.0</td>
       <td>21.444652</td>
-      <td>1.0</td>
-      <td>28.184169</td>
-      <td>12.0</td>
-      <td>0.425771</td>
+      <td>2.0</td>
+      <td>21.444652</td>
+      <td>19.5</td>
+      <td>1.082148</td>
       <td>15.669026</td>
       <td>9.997637</td>
       <td>21.235336</td>
@@ -1514,10 +1514,10 @@
       <td>POINT (-743700.442 -1040973.386)</td>
       <td>1</td>
       <td>14.689893</td>
-      <td>0</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>NaN</td>
+      <td>1</td>
+      <td>14.689893</td>
+      <td>24.0</td>
+      <td>1.633776</td>
       <td>19.812513</td>
       <td>1</td>
       <td>29.961410</td>
@@ -1525,10 +1525,10 @@
       <td>{383}</td>
       <td>2.0</td>
       <td>22.325652</td>
-      <td>1.0</td>
-      <td>29.961410</td>
-      <td>12.0</td>
-      <td>0.400515</td>
+      <td>2.0</td>
+      <td>22.325652</td>
+      <td>19.5</td>
+      <td>1.067210</td>
       <td>13.593521</td>
       <td>9.997863</td>
       <td>24.073478</td>
@@ -1538,10 +1538,10 @@
       <td>POINT (-743702.701 -1040975.371)</td>
       <td>1</td>
       <td>14.674652</td>
-      <td>0</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>NaN</td>
+      <td>1</td>
+      <td>14.674652</td>
+      <td>24.0</td>
+      <td>1.635473</td>
       <td>19.807911</td>
       <td>1</td>
       <td>31.357056</td>
@@ -1549,10 +1549,10 @@
       <td>{383}</td>
       <td>2.0</td>
       <td>23.015854</td>
-      <td>1.0</td>
-      <td>31.357056</td>
-      <td>12.0</td>
-      <td>0.382689</td>
+      <td>2.0</td>
+      <td>23.015854</td>
+      <td>19.5</td>
+      <td>1.056917</td>
       <td>13.355549</td>
       <td>9.998088</td>
       <td>25.161555</td>
@@ -1565,23 +1565,23 @@
 <p>Again, it is a GeoDataFrame, this time with point geometry.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">ax</span> <span class="o">=</span> <span class="n">point_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;os&quot;</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">ax</span> <span class="o">=</span> <span class="n">point_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"os"</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
 <span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/e09adec428553037dd764c314d511ab3440becba86e95f73c245eef7f620943d.png" src="../_images/e09adec428553037dd764c314d511ab3440becba86e95f73c245eef7f620943d.png" />
+<img alt="../_images/ac61d6516b2f1940ecca56f4abb5d2d1c25fb0bc0d7afd18aa018262ff38af5c.png" src="../_images/ac61d6516b2f1940ecca56f4abb5d2d1c25fb0bc0d7afd18aa018262ff38af5c.png" />
 </div>
 </div>
 <h2 id="using-openstreetmap-data">Using OpenStreetMap data<a class="headerlink" href="#using-openstreetmap-data" title="Link to this heading">¶</a></h2>
 <p>You can also use any other data. If you fetch buildings and streets from OSM, you can measure a subset of characters depending on those.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">gdf</span> <span class="o">=</span> <span class="n">ox</span><span class="o">.</span><span class="n">features_from_place</span><span class="p">(</span><span class="s2">&quot;Kahla, Germany&quot;</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;building&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">gdf</span> <span class="o">=</span> <span class="n">ox</span><span class="o">.</span><span class="n">features_from_place</span><span class="p">(</span><span class="s2">"Kahla, Germany"</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="p">{</span><span class="s2">"building"</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
 <span class="n">buildings</span> <span class="o">=</span> <span class="n">ox</span><span class="o">.</span><span class="n">projection</span><span class="o">.</span><span class="n">project_gdf</span><span class="p">(</span><span class="n">gdf</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
 
-<span class="n">streets_graph</span> <span class="o">=</span> <span class="n">ox</span><span class="o">.</span><span class="n">graph_from_place</span><span class="p">(</span><span class="s2">&quot;Kahla, Germany&quot;</span><span class="p">,</span> <span class="n">network_type</span><span class="o">=</span><span class="s2">&quot;drive&quot;</span><span class="p">)</span>
+<span class="n">streets_graph</span> <span class="o">=</span> <span class="n">ox</span><span class="o">.</span><span class="n">graph_from_place</span><span class="p">(</span><span class="s2">"Kahla, Germany"</span><span class="p">,</span> <span class="n">network_type</span><span class="o">=</span><span class="s2">"drive"</span><span class="p">)</span>
 <span class="n">streets_graph</span> <span class="o">=</span> <span class="n">ox</span><span class="o">.</span><span class="n">projection</span><span class="o">.</span><span class="n">project_graph</span><span class="p">(</span><span class="n">streets_graph</span><span class="p">)</span>
 <span class="n">edges</span> <span class="o">=</span> <span class="n">ox</span><span class="o">.</span><span class="n">graph_to_gdfs</span><span class="p">(</span>
     <span class="n">streets_graph</span><span class="p">,</span>
@@ -1607,13 +1607,13 @@
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">street_df</span> <span class="o">=</span> <span class="n">sc</span><span class="o">.</span><span class="n">street_level</span><span class="p">()</span>
 
-<span class="n">ax</span> <span class="o">=</span> <span class="n">street_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;os&quot;</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;lightgray&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">street_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"os"</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"lightgray"</span><span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/66335d8203bbf8f6b10c851bb02f4c297546bd3adafb1f9d76530f147fcd356a.png" src="../_images/66335d8203bbf8f6b10c851bb02f4c297546bd3adafb1f9d76530f147fcd356a.png" />
+<img alt="../_images/d991030321130e9ce29f4bba315120b85c46bcd1586d6baa1f480fb7a1cd9754.png" src="../_images/d991030321130e9ce29f4bba315120b85c46bcd1586d6baa1f480fb7a1cd9754.png" />
 </div>
 </div>
 <p>Or on a point level, as before.</p>
@@ -1621,13 +1621,13 @@
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">point_df</span> <span class="o">=</span> <span class="n">sc</span><span class="o">.</span><span class="n">point_level</span><span class="p">()</span>
 
-<span class="n">ax</span> <span class="o">=</span> <span class="n">point_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;os&quot;</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
-<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;lightgray&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">point_df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"os"</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"lightgray"</span><span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/8b7a324a9bb4d040c79529306742753b96cd43bc3abcd4604e3183b38db4ce98.png" src="../_images/8b7a324a9bb4d040c79529306742753b96cd43bc3abcd4604e3183b38db4ce98.png" />
+<img alt="../_images/b8f263178ad4728991edbb8741601264e6b02a449abf506e6c0070dbca83c42b.png" src="../_images/b8f263178ad4728991edbb8741601264e6b02a449abf506e6c0070dbca83c42b.png" />
 </div>
 </div>
 
@@ -1676,7 +1676,7 @@
   
     Created using
     <a href="https://www.sphinx-doc.org/" target="_blank" rel="noopener">Sphinx</a>
-    8.2.3.
+    9.2.0.
      and
     <a href="https://github.com/jbms/sphinx-immaterial/" target="_blank" rel="noopener">Sphinx-Immaterial</a>
   
@@ -1696,7 +1696,7 @@
     <script id="__config" type="application/json">{"base": "..", "features": ["navigation.sections", "navigation.top", "search.share", "search.suggest", "toc.follow", "toc.sticky", "content.code.copy", "content.action.edit"], "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike", "staticVersions": null, "versionPath": "https://docs.momepy.org/versions.json"}}</script>
     
       
-        <script src="../_static/sphinx_immaterial_theme.32136f45f91ae6956.min.js?v=a7a9472a"></script>
+        <script src="../_static/sphinx_immaterial_theme.ce3f826234c1e494c.min.js?v=6917d573"></script>
         <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
         <script src="../_static/copybutton.js?v=f281be69"></script>
     

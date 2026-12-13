@@ -42,7 +42,7 @@
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
-        <link rel="stylesheet" type="text/css" href="../_static/sphinx_immaterial_theme.74c816e3f9967dd6e.min.css?v=6cfe2491" />
+        <link rel="stylesheet" type="text/css" href="../_static/sphinx_immaterial_theme.6efbe22605a23fcd6.min.css?v=b2ceb110" />
         <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
         <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
         <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d127c87d" />
@@ -1648,7 +1648,7 @@
 
 
   
-    <a href="https://github.com/pysal/momepy/blob/main/docs/api/momepy.generate_blocks.rst" title="Edit this page" class="md-content__button md-icon">
+    <a href="https://github.com/pysal/momepy/blob/main/docs/source/api/momepy.generate_blocks.rst" title="Edit this page" class="md-content__button md-icon">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 9h5.5L13 3.5zM6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.11.89-2 2-2m.12 13.5 3.74 3.74 1.42-1.41-2.33-2.33 2.33-2.33-1.42-1.41zm11.16 0-3.74-3.74-1.42 1.41 2.33 2.33-2.33 2.33 1.42 1.41z"/></svg>
     </a>
@@ -1689,19 +1689,19 @@ can break the functionality.</p>
 </dd>
 </dl>
 <p class="example rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">path</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">&quot;bubenec&quot;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">buildings</span> <span class="o">=</span> <span class="n">geopandas</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="s2">&quot;buildings&quot;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">streets</span> <span class="o">=</span> <span class="n">geopandas</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="s2">&quot;streets&quot;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">path</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">"bubenec"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">buildings</span> <span class="o">=</span> <span class="n">geopandas</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="s2">"buildings"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">streets</span> <span class="o">=</span> <span class="n">geopandas</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="s2">"streets"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 <p>Generate tessellation:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">tessellation</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">morphological_tessellation</span><span class="p">(</span><span class="n">buildings</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">tessellation</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 <span class="go">                                            geometry</span>
-<span class="go">0  POLYGON ((1603536.56 6464392.264, 1603541.262 ...</span>
-<span class="go">1  POLYGON ((1603167.679 6464323.194, 1603167.552...</span>
-<span class="go">2  POLYGON ((1603078.787 6464172.1, 1603077.665 6...</span>
-<span class="go">3  POLYGON ((1603070.306 6464154.611, 1603070.081...</span>
+<span class="go">0  POLYGON ((1603578.491 6464344.532, 1603577.35 ...</span>
+<span class="go">1  POLYGON ((1603115.325 6464456.825, 1603166.356...</span>
+<span class="go">2  POLYGON ((1602992.334 6464162.072, 1603006.941...</span>
+<span class="go">3  POLYGON ((1602992.334 6464131.13, 1603001.768 ...</span>
 <span class="go">4  POLYGON ((1603083.134 6464103.971, 1603077.387...</span>
 </code></pre></div>
 </div>
@@ -1710,16 +1710,16 @@ can break the functionality.</p>
 <span class="gp">... </span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">blocks</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 <span class="go">                                            geometry</span>
-<span class="go">0  POLYGON ((1603421.741 6464282.377, 1603415.23 ...</span>
-<span class="go">1  POLYGON ((1603485.548 6464217.177, 1603483.228...</span>
-<span class="go">2  POLYGON ((1603314.034 6464117.593, 1603295.424...</span>
-<span class="go">3  POLYGON ((1602992.334 6464131.13, 1602992.334 ...</span>
-<span class="go">4  POLYGON ((1602992.334 6463992.499, 1602992.334...</span>
+<span class="go">0  POLYGON ((1603490.094 6464215.405, 1603488.68 ...</span>
+<span class="go">1  POLYGON ((1603432.484 6464278.043, 1603429.312...</span>
+<span class="go">2  POLYGON ((1603321.393 6464126.015, 1603314.034...</span>
+<span class="go">3  POLYGON ((1603137.73 6464124.782, 1603132.563 ...</span>
+<span class="go">4  POLYGON ((1603040.844 6463806.908, 1602992.334...</span>
 </code></pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">tessellation_id</span></code> can be directly assigned to its
 respective parental DataFrame directly.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">tessellation</span><span class="p">[</span><span class="s2">&quot;block_id&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tessellation_id</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">tessellation</span><span class="p">[</span><span class="s2">"block_id"</span><span class="p">]</span> <span class="o">=</span> <span class="n">tessellation_id</span>
 </code></pre></div>
 </div>
 </dd></dl>
@@ -1769,7 +1769,7 @@ respective parental DataFrame directly.</p>
   
     Created using
     <a href="https://www.sphinx-doc.org/" target="_blank" rel="noopener">Sphinx</a>
-    8.2.3.
+    9.2.0.
      and
     <a href="https://github.com/jbms/sphinx-immaterial/" target="_blank" rel="noopener">Sphinx-Immaterial</a>
   
@@ -1789,7 +1789,7 @@ respective parental DataFrame directly.</p>
     <script id="__config" type="application/json">{"base": "..", "features": ["navigation.sections", "navigation.top", "search.share", "search.suggest", "toc.follow", "toc.sticky", "content.code.copy", "content.action.edit"], "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike", "staticVersions": null, "versionPath": "https://docs.momepy.org/versions.json"}}</script>
     
       
-        <script src="../_static/sphinx_immaterial_theme.32136f45f91ae6956.min.js?v=a7a9472a"></script>
+        <script src="../_static/sphinx_immaterial_theme.ce3f826234c1e494c.min.js?v=6917d573"></script>
         <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
         <script src="../_static/copybutton.js?v=f281be69"></script>
     

@@ -42,7 +42,7 @@
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
-        <link rel="stylesheet" type="text/css" href="../../_static/sphinx_immaterial_theme.74c816e3f9967dd6e.min.css?v=6cfe2491" />
+        <link rel="stylesheet" type="text/css" href="../../_static/sphinx_immaterial_theme.6efbe22605a23fcd6.min.css?v=b2ceb110" />
         <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
         <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
         <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d127c87d" />
@@ -1248,7 +1248,7 @@
 
 
   
-    <a href="https://github.com/pysal/momepy/blob/main/docs/user_guide/graph/coins_graph.ipynb" title="Edit this page" class="md-content__button md-icon">
+    <a href="https://github.com/pysal/momepy/blob/main/docs/source/user_guide/graph/coins_graph.ipynb" title="Edit this page" class="md-content__button md-icon">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 9h5.5L13 3.5zM6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.11.89-2 2-2m.12 13.5 3.74 3.74 1.42-1.41-2.33-2.33 2.33-2.33-1.42-1.41zm11.16 0-3.74-3.74-1.42 1.41 2.33 2.33-2.33 2.33 1.42 1.41z"/></svg>
     </a>
@@ -1273,13 +1273,13 @@
 <p>Load the example street network.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">&quot;bubenec&quot;</span><span class="p">),</span> <span class="n">layer</span><span class="o">=</span><span class="s2">&quot;streets&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">"bubenec"</span><span class="p">),</span> <span class="n">layer</span><span class="o">=</span><span class="s2">"streets"</span><span class="p">)</span>
 <span class="n">gdf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/a727317e03291796feb72c0d953087eca217960552b6168df8624149d0671788.png" src="../../_images/a727317e03291796feb72c0d953087eca217960552b6168df8624149d0671788.png" />
+<img alt="../../_images/e36f263749a1cdafd58ee2d8078b1a223e6aec59cb5f2b00bea08c30982ff349.png" src="../../_images/e36f263749a1cdafd58ee2d8078b1a223e6aec59cb5f2b00bea08c30982ff349.png" />
 </div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">COINS</span></code> allows to find strokes, that are sets of edges with a natural continuity:</p>
@@ -1293,7 +1293,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/0253fad8e33c298462ffcb07ecc4db22ebf1c32ad1f87fd7ed56939f75ff6c33.png" src="../../_images/0253fad8e33c298462ffcb07ecc4db22ebf1c32ad1f87fd7ed56939f75ff6c33.png" />
+<img alt="../../_images/4c4f9b6fe53ae1b329a95f0e302c09ac770bb4ee226e17fc5f25647cdf350880.png" src="../../_images/4c4f9b6fe53ae1b329a95f0e302c09ac770bb4ee226e17fc5f25647cdf350880.png" />
 </div>
 </div>
 <p>From this, you can create a continuity graph, where each stroke is a node. If two strokes intersect, we add an edge between the two strokes:</p>
@@ -1310,7 +1310,7 @@
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">ax</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">coins</span><span class="o">.</span><span class="n">stroke_gdf</span><span class="p">()</span>
     <span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>  <span class="c1"># reset to get stroke_group as a column</span>
-    <span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;stroke_group&quot;</span><span class="p">,</span> <span class="n">categorical</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+    <span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"stroke_group"</span><span class="p">,</span> <span class="n">categorical</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
 <span class="p">)</span>
 <span class="n">nx</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span>
     <span class="n">continuity_graph</span><span class="p">,</span>
@@ -1318,18 +1318,18 @@
         <span class="c1"># get positions of nodes as representative points of strokes</span>
         <span class="n">n</span><span class="p">:</span> <span class="n">geom</span><span class="o">.</span><span class="n">representative_point</span><span class="p">()</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">geom</span> <span class="ow">in</span> <span class="n">nx</span><span class="o">.</span><span class="n">get_node_attributes</span><span class="p">(</span>
-            <span class="n">continuity_graph</span><span class="p">,</span> <span class="s2">&quot;geometry&quot;</span>
+            <span class="n">continuity_graph</span><span class="p">,</span> <span class="s2">"geometry"</span>
         <span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
     <span class="p">},</span>
     <span class="n">node_size</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
-    <span class="n">style</span><span class="o">=</span><span class="s2">&quot;dashed&quot;</span><span class="p">,</span>
+    <span class="n">style</span><span class="o">=</span><span class="s2">"dashed"</span><span class="p">,</span>
     <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/7c7d67d7c942207f7ff6eab0bc750dd1ddff4706f962889bc7423ce70ae7953c.png" src="../../_images/7c7d67d7c942207f7ff6eab0bc750dd1ddff4706f962889bc7423ce70ae7953c.png" />
+<img alt="../../_images/fc6c2fb47a4a766020981f508cb215e38f77fc5266c44faabade6865d39b3716.png" src="../../_images/fc6c2fb47a4a766020981f508cb215e38f77fc5266c44faabade6865d39b3716.png" />
 </div>
 </div>
 <p>This is a specific graph that holds some additional attributes, useful for visualisation of computation. Like any other momepy-generated graph, it can be converted back to <code class="docutils literal notranslate"><span class="pre">GeoDataFrame</span></code>s using <code class="docutils literal notranslate"><span class="pre">momepy.nx_to_gdf</span></code>.</p>
@@ -1453,35 +1453,35 @@
   <tbody>
     <tr>
       <th>0</th>
-      <td>[62.30218235695145, 63.647466378271766]</td>
+      <td>[62.302182, 63.647466]</td>
       <td>2</td>
       <td>0</td>
       <td>2</td>
     </tr>
     <tr>
       <th>1</th>
-      <td>[36.134980718680964]</td>
+      <td>[36.134981]</td>
       <td>1</td>
       <td>0</td>
       <td>9</td>
     </tr>
     <tr>
       <th>2</th>
-      <td>[29.396028363390094]</td>
+      <td>[29.396028]</td>
       <td>1</td>
       <td>0</td>
       <td>4</td>
     </tr>
     <tr>
       <th>3</th>
-      <td>[89.74560192447649, 89.75267804978041]</td>
+      <td>[89.745602, 89.752678]</td>
       <td>2</td>
       <td>0</td>
       <td>1</td>
     </tr>
     <tr>
       <th>4</th>
-      <td>[89.42915166171285, 89.56623033507174]</td>
+      <td>[89.429152, 89.56623]</td>
       <td>2</td>
       <td>0</td>
       <td>5</td>
@@ -1495,16 +1495,16 @@
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">nx</span><span class="o">.</span><span class="n">set_node_attributes</span><span class="p">(</span>
-    <span class="n">continuity_graph</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">nx</span><span class="o">.</span><span class="n">degree</span><span class="p">(</span><span class="n">continuity_graph</span><span class="p">)),</span> <span class="s2">&quot;stroke_degree&quot;</span>
+    <span class="n">continuity_graph</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">nx</span><span class="o">.</span><span class="n">degree</span><span class="p">(</span><span class="n">continuity_graph</span><span class="p">)),</span> <span class="s2">"stroke_degree"</span>
 <span class="p">)</span>
 <span class="n">strokes</span><span class="p">,</span> <span class="n">edges</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">nx_to_gdf</span><span class="p">(</span><span class="n">continuity_graph</span><span class="p">)</span>
 
-<span class="n">strokes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;stroke_degree&quot;</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
+<span class="n">strokes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"stroke_degree"</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/375b741fe500986044f74c4fab20099495898caf273fc51e8718d7037d9c8ec0.png" src="../../_images/375b741fe500986044f74c4fab20099495898caf273fc51e8718d7037d9c8ec0.png" />
+<img alt="../../_images/e8d2f0ca6afd286fcf9632655a8181b296633948f6e2e6f556f1df46d846b446.png" src="../../_images/e8d2f0ca6afd286fcf9632655a8181b296633948f6e2e6f556f1df46d846b446.png" />
 </div>
 </div>
 <p>Instead of the maximum length travelled across the street network, the diameter of a continuity graph is the maximum number of “turns” one has to do to travel across the street network. By turns we mean a change of stroke: since strokes are following the natural continuity of the edges, staying on the same stroke is equivalent to going as straight as possible.</p>
@@ -1527,26 +1527,26 @@
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">nx</span><span class="o">.</span><span class="n">set_node_attributes</span><span class="p">(</span>
     <span class="n">continuity_graph</span><span class="p">,</span>
     <span class="nb">dict</span><span class="p">(</span><span class="n">nx</span><span class="o">.</span><span class="n">betweenness_centrality</span><span class="p">(</span><span class="n">continuity_graph</span><span class="p">)),</span>
-    <span class="s2">&quot;stroke_betweenness&quot;</span><span class="p">,</span>
+    <span class="s2">"stroke_betweenness"</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="n">strokes</span><span class="p">,</span> <span class="n">edges</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">nx_to_gdf</span><span class="p">(</span><span class="n">continuity_graph</span><span class="p">)</span>
 
-<span class="n">strokes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;stroke_betweenness&quot;</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
+<span class="n">strokes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"stroke_betweenness"</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/2dec580cff36b9c8ee8ef2d8831afbddae7b36e67f9640e3c40c136eca0b9bed.png" src="../../_images/2dec580cff36b9c8ee8ef2d8831afbddae7b36e67f9640e3c40c136eca0b9bed.png" />
+<img alt="../../_images/3116151c07f16726d62b692f92c58527c250040d54e0c7fbfa50fee60e68ebd8.png" src="../../_images/3116151c07f16726d62b692f92c58527c250040d54e0c7fbfa50fee60e68ebd8.png" />
 </div>
 </div>
 <p>In the plot above, you can see that the stroke at the bottom of the street network is a hub of high betweenness: when starting out from this stroke, you can reach all but three other strokes in the network in one single turn.</p>
 <p>If you want to move the information back to original street segments, you can map it using the <code class="docutils literal notranslate"><span class="pre">edge_indices</span></code> column.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;stroke_betweenness&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">strokes</span><span class="o">.</span><span class="n">explode</span><span class="p">(</span><span class="s2">&quot;edge_indices&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span>
-    <span class="s2">&quot;edge_indices&quot;</span>
-<span class="p">)[</span><span class="s2">&quot;stroke_betweenness&quot;</span><span class="p">]</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">gdf</span><span class="p">[</span><span class="s2">"stroke_betweenness"</span><span class="p">]</span> <span class="o">=</span> <span class="n">strokes</span><span class="o">.</span><span class="n">explode</span><span class="p">(</span><span class="s2">"edge_indices"</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span>
+    <span class="s2">"edge_indices"</span>
+<span class="p">)[</span><span class="s2">"stroke_betweenness"</span><span class="p">]</span>
 <span class="n">gdf</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </code></pre></div>
 </div>
@@ -1616,16 +1616,16 @@
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">nx</span><span class="o">.</span><span class="n">set_node_attributes</span><span class="p">(</span>
     <span class="n">continuity_graph</span><span class="p">,</span>
     <span class="nb">dict</span><span class="p">(</span><span class="n">nx</span><span class="o">.</span><span class="n">closeness_centrality</span><span class="p">(</span><span class="n">continuity_graph</span><span class="p">)),</span>
-    <span class="s2">&quot;stroke_closeness&quot;</span><span class="p">,</span>
+    <span class="s2">"stroke_closeness"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">strokes</span><span class="p">,</span> <span class="n">edges</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">nx_to_gdf</span><span class="p">(</span><span class="n">continuity_graph</span><span class="p">)</span>
 
-<span class="n">strokes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;stroke_closeness&quot;</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
+<span class="n">strokes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"stroke_closeness"</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/505316d0a6a9eaa7d6e32d0c49af183e9a90ce5e79c1b9873980ae503efed623.png" src="../../_images/505316d0a6a9eaa7d6e32d0c49af183e9a90ce5e79c1b9873980ae503efed623.png" />
+<img alt="../../_images/2c051247eda0ce5267f8a2a2c9c1f5e3b30cac9f7f8710c8bbb1f78910f8c9dd.png" src="../../_images/2c051247eda0ce5267f8a2a2c9c1f5e3b30cac9f7f8710c8bbb1f78910f8c9dd.png" />
 </div>
 </div>
 <p>On top of classical metrics that can all be computed on the continuity graph, <code class="docutils literal notranslate"><span class="pre">momepy</span></code> defines several new metrics for strokes.</p>
@@ -1636,12 +1636,12 @@
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">continuity_graph</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">stroke_access</span><span class="p">(</span><span class="n">continuity_graph</span><span class="p">)</span>
 <span class="n">strokes</span><span class="p">,</span> <span class="n">edges</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">nx_to_gdf</span><span class="p">(</span><span class="n">continuity_graph</span><span class="p">)</span>
 
-<span class="n">strokes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;stroke_access&quot;</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
+<span class="n">strokes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"stroke_access"</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/d59d347a95334e20342a3f8834ff7eecda043766ad77d2a4ac1d480b1f181741.png" src="../../_images/d59d347a95334e20342a3f8834ff7eecda043766ad77d2a4ac1d480b1f181741.png" />
+<img alt="../../_images/87f4e966d776e887a7fb5362d5da21c6d56001d57d925c0ad22f81280645e9d2.png" src="../../_images/87f4e966d776e887a7fb5362d5da21c6d56001d57d925c0ad22f81280645e9d2.png" />
 </div>
 </div>
 <h3 id="stroke-spacing">Stroke spacing<a class="headerlink" href="#stroke-spacing" title="Link to this heading">¶</a></h3>
@@ -1651,12 +1651,12 @@
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">continuity_graph</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">stroke_spacing</span><span class="p">(</span><span class="n">continuity_graph</span><span class="p">)</span>
 <span class="n">strokes</span><span class="p">,</span> <span class="n">edges</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">nx_to_gdf</span><span class="p">(</span><span class="n">continuity_graph</span><span class="p">)</span>
 
-<span class="n">strokes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;stroke_spacing&quot;</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
+<span class="n">strokes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"stroke_spacing"</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/dc3b164c51490f83f97793bf037d287f8af94a04282066c04313aeb80b7ea0b3.png" src="../../_images/dc3b164c51490f83f97793bf037d287f8af94a04282066c04313aeb80b7ea0b3.png" />
+<img alt="../../_images/23bd721755f49cd7b2d55112c62612184288d879f991fc95d34795ae04ac40e1.png" src="../../_images/23bd721755f49cd7b2d55112c62612184288d879f991fc95d34795ae04ac40e1.png" />
 </div>
 </div>
 <h3 id="stroke-orthogonality">Stroke orthogonality<a class="headerlink" href="#stroke-orthogonality" title="Link to this heading">¶</a></h3>
@@ -1667,20 +1667,20 @@
 <span class="n">strokes</span><span class="p">,</span> <span class="n">edges</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">nx_to_gdf</span><span class="p">(</span><span class="n">continuity_graph</span><span class="p">)</span>
 
 <span class="n">strokes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="s2">&quot;stroke_orthogonality&quot;</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span>
+    <span class="s2">"stroke_orthogonality"</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/20ac36ab39d0d6aaeca44aa856c4e3da65c9a58f9c1252460839289d39f68d7d.png" src="../../_images/20ac36ab39d0d6aaeca44aa856c4e3da65c9a58f9c1252460839289d39f68d7d.png" />
+<img alt="../../_images/bbfba1cab029c17b1a70febbce74d48537d8ba695649855dbbb9055a96fb502e.png" src="../../_images/bbfba1cab029c17b1a70febbce74d48537d8ba695649855dbbb9055a96fb502e.png" />
 </div>
 </div>
 <h2 id="using-openstreetmap-data">Using OpenStreetMap data<a class="headerlink" href="#using-openstreetmap-data" title="Link to this heading">¶</a></h2>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">streets_graph</span> <span class="o">=</span> <span class="n">ox</span><span class="o">.</span><span class="n">graph_from_place</span><span class="p">(</span>
-    <span class="s2">&quot;Vicenza, Vicenza, Italy&quot;</span><span class="p">,</span> <span class="n">network_type</span><span class="o">=</span><span class="s2">&quot;drive&quot;</span><span class="p">,</span> <span class="n">retain_all</span><span class="o">=</span><span class="kc">False</span>
+    <span class="s2">"Vicenza, Vicenza, Italy"</span><span class="p">,</span> <span class="n">network_type</span><span class="o">=</span><span class="s2">"drive"</span><span class="p">,</span> <span class="n">retain_all</span><span class="o">=</span><span class="kc">False</span>
 <span class="p">)</span>
 <span class="n">streets_graph</span> <span class="o">=</span> <span class="n">ox</span><span class="o">.</span><span class="n">projection</span><span class="o">.</span><span class="n">project_graph</span><span class="p">(</span><span class="n">streets_graph</span><span class="p">)</span>
 
@@ -1698,7 +1698,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>/home/runner/micromamba/envs/documentation/lib/python3.14/site-packages/neatnet/simplify.py:589: UserWarning: Could not create a connection as it would lead outside of the artifact.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>/home/runner/micromamba/envs/documentation/lib/python3.15/site-packages/neatnet/simplify.py:589: UserWarning: Could not create a connection as it would lead outside of the artifact.
   nx_gx_cluster(
 </code></pre></div>
 </div>
@@ -1711,7 +1711,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/2eabeb9b2f1c98ab4443369c1594ab438c70baba3af9fc99aa27de3a88ecde1b.png" src="../../_images/2eabeb9b2f1c98ab4443369c1594ab438c70baba3af9fc99aa27de3a88ecde1b.png" />
+<img alt="../../_images/687c315c88e7ba2449d5d45e0a098060f9b05ee8a1bd494b4c580d429445e1d4.png" src="../../_images/687c315c88e7ba2449d5d45e0a098060f9b05ee8a1bd494b4c580d429445e1d4.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -1728,7 +1728,7 @@
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">nx</span><span class="o">.</span><span class="n">set_node_attributes</span><span class="p">(</span>
     <span class="n">continuity_graph</span><span class="p">,</span>
     <span class="nb">dict</span><span class="p">(</span><span class="n">nx</span><span class="o">.</span><span class="n">closeness_centrality</span><span class="p">(</span><span class="n">continuity_graph</span><span class="p">)),</span>
-    <span class="s2">&quot;stroke_closeness&quot;</span><span class="p">,</span>
+    <span class="s2">"stroke_closeness"</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
 </div>
@@ -1753,24 +1753,24 @@
 <p>And visualise.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">strokes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;stroke_closeness&quot;</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">strokes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"stroke_closeness"</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/4eaccbbb84b83bb6a05c2460de8fa13fd48e29c1ef73b713436dc381f76628ce.png" src="../../_images/4eaccbbb84b83bb6a05c2460de8fa13fd48e29c1ef73b713436dc381f76628ce.png" />
+<img alt="../../_images/8eb19c02780fb92346e99df6ed522709e08ee3a7ab2594b3b15a496541850666.png" src="../../_images/8eb19c02780fb92346e99df6ed522709e08ee3a7ab2594b3b15a496541850666.png" />
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">strokes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="s2">&quot;stroke_access&quot;</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis_r&quot;</span>
+    <span class="s2">"stroke_access"</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis_r"</span>
 <span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/b62fc68eb86812e1f19c3f0b91c8856f1c0aa2d023a5f9f81aeb6a935176b935.png" src="../../_images/b62fc68eb86812e1f19c3f0b91c8856f1c0aa2d023a5f9f81aeb6a935176b935.png" />
+<img alt="../../_images/b59303727a1f447aaea3fe5bd32ee346406f9072d39e760a4a82cc4dccb2a52d.png" src="../../_images/b59303727a1f447aaea3fe5bd32ee346406f9072d39e760a4a82cc4dccb2a52d.png" />
 </div>
 </div>
 <h2 id="references">References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
@@ -1822,7 +1822,7 @@
   
     Created using
     <a href="https://www.sphinx-doc.org/" target="_blank" rel="noopener">Sphinx</a>
-    8.2.3.
+    9.2.0.
      and
     <a href="https://github.com/jbms/sphinx-immaterial/" target="_blank" rel="noopener">Sphinx-Immaterial</a>
   
@@ -1842,7 +1842,7 @@
     <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.top", "search.share", "search.suggest", "toc.follow", "toc.sticky", "content.code.copy", "content.action.edit"], "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike", "staticVersions": null, "versionPath": "https://docs.momepy.org/versions.json"}}</script>
     
       
-        <script src="../../_static/sphinx_immaterial_theme.32136f45f91ae6956.min.js?v=a7a9472a"></script>
+        <script src="../../_static/sphinx_immaterial_theme.ce3f826234c1e494c.min.js?v=6917d573"></script>
         <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
         <script src="../../_static/copybutton.js?v=f281be69"></script>
     

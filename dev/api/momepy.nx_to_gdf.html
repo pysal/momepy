@@ -42,7 +42,7 @@
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
-        <link rel="stylesheet" type="text/css" href="../_static/sphinx_immaterial_theme.74c816e3f9967dd6e.min.css?v=6cfe2491" />
+        <link rel="stylesheet" type="text/css" href="../_static/sphinx_immaterial_theme.6efbe22605a23fcd6.min.css?v=b2ceb110" />
         <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
         <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
         <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d127c87d" />
@@ -1932,7 +1932,7 @@
 
 
   
-    <a href="https://github.com/pysal/momepy/blob/main/docs/api/momepy.nx_to_gdf.rst" title="Edit this page" class="md-content__button md-icon">
+    <a href="https://github.com/pysal/momepy/blob/main/docs/source/api/momepy.nx_to_gdf.rst" title="Edit this page" class="md-content__button md-icon">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 9h5.5L13 3.5zM6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.11.89-2 2-2m.12 13.5 3.74 3.74 1.42-1.41-2.33-2.33 2.33-2.33-1.42-1.41zm11.16 0-3.74-3.74-1.42 1.41 2.33 2.33-2.33 2.33 1.42 1.41z"/></svg>
     </a>
@@ -1942,7 +1942,7 @@
 <h1 id="momepy-nx-to-gdf">momepy.nx_to_gdf<a class="headerlink" href="#momepy-nx-to-gdf" title="Link to this heading">¶</a></h1>
 <dl class="py function objdesc">
 <dt class="sig sig-object highlight sig-wrap py" id="momepy.nx_to_gdf">
-<span class="sig-prename descclassname"><span class="pre">momepy.</span></span><span class="sig-name descname"><span class="pre">nx_to_gdf</span></span><span class="sig-paren">(</span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#momepy.nx_to_gdf.net" title="momepy.nx_to_gdf.net (Python parameter) — A networkx.Graph object."><span class="n"><span class="pre">net</span></span></a></em>, </span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#momepy.nx_to_gdf.points" title="momepy.nx_to_gdf.points (Python parameter) — Export point-based gdf representing intersections."><span class="n"><span class="pre">points</span></span></a><span class="o"><span class="pre">=</span></span><code class="code python default_value docutils literal highlight highlight-python"><span class="kc">True</span></code></em>, </span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#momepy.nx_to_gdf.lines" title="momepy.nx_to_gdf.lines (Python parameter) — Export line-based gdf representing streets or continuity strokes."><span class="n"><span class="pre">lines</span></span></a><span class="o"><span class="pre">=</span></span><code class="code python default_value docutils literal highlight highlight-python"><span class="kc">True</span></code></em>, </span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#momepy.nx_to_gdf.spatial_weights" title="momepy.nx_to_gdf.spatial_weights (Python parameter) — Set to True to export a libpysal spatial weights for nodes (only for primal graphs)."><span class="n"><span class="pre">spatial_weights</span></span></a><span class="o"><span class="pre">=</span></span><code class="code python default_value docutils literal highlight highlight-python"><span class="kc">False</span></code></em>, </span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#momepy.nx_to_gdf.nodeID" title="momepy.nx_to_gdf.nodeID (Python parameter) — The name of the node ID column to be generated."><span class="n"><span class="pre">nodeID</span></span></a><span class="o"><span class="pre">=</span></span><code class="code python default_value docutils literal highlight highlight-python"><span class="s1">&#39;nodeID&#39;</span></code></em></span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pysal/momepy/blob/main/momepy/utils.py#L419-L525"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#momepy.nx_to_gdf" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">momepy.</span></span><span class="sig-name descname"><span class="pre">nx_to_gdf</span></span><span class="sig-paren">(</span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#momepy.nx_to_gdf.net" title="momepy.nx_to_gdf.net (Python parameter) — A networkx.Graph object."><span class="n"><span class="pre">net</span></span></a></em>, </span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#momepy.nx_to_gdf.points" title="momepy.nx_to_gdf.points (Python parameter) — Export point-based gdf representing intersections."><span class="n"><span class="pre">points</span></span></a><span class="o"><span class="pre">=</span></span><code class="code python default_value docutils literal highlight highlight-python"><span class="kc">True</span></code></em>, </span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#momepy.nx_to_gdf.lines" title="momepy.nx_to_gdf.lines (Python parameter) — Export line-based gdf representing streets or continuity strokes."><span class="n"><span class="pre">lines</span></span></a><span class="o"><span class="pre">=</span></span><code class="code python default_value docutils literal highlight highlight-python"><span class="kc">True</span></code></em>, </span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#momepy.nx_to_gdf.spatial_weights" title="momepy.nx_to_gdf.spatial_weights (Python parameter) — Set to True to export a libpysal spatial weights for nodes (only for primal graphs)."><span class="n"><span class="pre">spatial_weights</span></span></a><span class="o"><span class="pre">=</span></span><code class="code python default_value docutils literal highlight highlight-python"><span class="kc">False</span></code></em>, </span><span class="sig-param-decl"><em class="sig-param"><a class="n reference internal" href="#momepy.nx_to_gdf.nodeID" title="momepy.nx_to_gdf.nodeID (Python parameter) — The name of the node ID column to be generated."><span class="n"><span class="pre">nodeID</span></span></a><span class="o"><span class="pre">=</span></span><code class="code python default_value docutils literal highlight highlight-python"><span class="s1">'nodeID'</span></code></em></span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pysal/momepy/blob/main/momepy/utils.py#L419-L525"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#momepy.nx_to_gdf" title="Link to this definition">¶</a></dt>
 <dd><p>Convert a <code class="docutils literal notranslate"><span class="pre">networkx.Graph</span></code> to a LineString GeoDataFrame and Point GeoDataFrame.</p>
 <p>Automatically detects an <code class="docutils literal notranslate"><span class="pre">approach</span></code> of the graph and assigns
 edges and nodes to relevant geometry type.</p>
@@ -1961,7 +1961,7 @@ represent edges with no associated geometry.</p>
 <dt id="momepy.nx_to_gdf.spatial_weights"><span class="n sig-name">spatial_weights</span><span class="o">=</span><code class="code python default_value docutils literal highlight highlight-python"><span class="kc">False</span></code><a class="headerlink" href="#momepy.nx_to_gdf.spatial_weights" title="Permalink to this definition">¶</a></dt><dd><p>Set to <code class="docutils literal notranslate"><span class="pre">True</span></code> to export a libpysal spatial weights
 for nodes (only for primal graphs).</p>
 </dd>
-<dt id="momepy.nx_to_gdf.nodeID"><span class="sig-name descname">nodeID</span><span class="p"> : </span><span class="desctype"><span class="desctype"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a></span></span><a class="headerlink" href="#momepy.nx_to_gdf.nodeID" title="Permalink to this definition">¶</a></dt><dd><p>The name of the node ID column to be generated.</p>
+<dt id="momepy.nx_to_gdf.nodeID"><span class="sig-name descname">nodeID</span><span class="p"> : </span><span class="desctype"><span class="desctype"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a></span></span><a class="headerlink" href="#momepy.nx_to_gdf.nodeID" title="Permalink to this definition">¶</a></dt><dd><p>The name of the node ID column to be generated.</p>
 </dd>
 </dl>
 </dd>
@@ -1978,7 +1978,7 @@ for nodes (only for primal graphs).</p>
 </div>
 <p class="example rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">geopandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpd</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">df</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s1">&#39;bubenec&#39;</span><span class="p">),</span> <span class="n">layer</span><span class="o">=</span><span class="s1">&#39;streets&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">df</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s1">'bubenec'</span><span class="p">),</span> <span class="n">layer</span><span class="o">=</span><span class="s1">'streets'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 <span class="go">                                            geometry</span>
 <span class="go">0  LINESTRING (1603585.640 6464428.774, 1603413.2...</span>
@@ -2005,7 +2005,7 @@ for nodes (only for primal graphs).</p>
 </code></pre></div>
 </div>
 <p>Converting the dual Graph to lines. The dual Graph does not export edges to GDF:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">gdf_to_nx</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">approach</span><span class="o">=</span><span class="s2">&quot;dual&quot;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">gdf_to_nx</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">approach</span><span class="o">=</span><span class="s2">"dual"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">lines</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">nx_to_gdf</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">lines</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 <span class="go">                                            geometry      mm_len</span>
@@ -2060,7 +2060,7 @@ for nodes (only for primal graphs).</p>
   
     Created using
     <a href="https://www.sphinx-doc.org/" target="_blank" rel="noopener">Sphinx</a>
-    8.2.3.
+    9.2.0.
      and
     <a href="https://github.com/jbms/sphinx-immaterial/" target="_blank" rel="noopener">Sphinx-Immaterial</a>
   
@@ -2080,7 +2080,7 @@ for nodes (only for primal graphs).</p>
     <script id="__config" type="application/json">{"base": "..", "features": ["navigation.sections", "navigation.top", "search.share", "search.suggest", "toc.follow", "toc.sticky", "content.code.copy", "content.action.edit"], "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike", "staticVersions": null, "versionPath": "https://docs.momepy.org/versions.json"}}</script>
     
       
-        <script src="../_static/sphinx_immaterial_theme.32136f45f91ae6956.min.js?v=a7a9472a"></script>
+        <script src="../_static/sphinx_immaterial_theme.ce3f826234c1e494c.min.js?v=6917d573"></script>
         <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
         <script src="../_static/copybutton.js?v=f281be69"></script>
     

@@ -42,7 +42,7 @@
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
-        <link rel="stylesheet" type="text/css" href="../_static/sphinx_immaterial_theme.74c816e3f9967dd6e.min.css?v=6cfe2491" />
+        <link rel="stylesheet" type="text/css" href="../_static/sphinx_immaterial_theme.6efbe22605a23fcd6.min.css?v=b2ceb110" />
         <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
         <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
         <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d127c87d" />
@@ -1716,7 +1716,7 @@
 
 
   
-    <a href="https://github.com/pysal/momepy/blob/main/docs/api/momepy.buffered_limit.rst" title="Edit this page" class="md-content__button md-icon">
+    <a href="https://github.com/pysal/momepy/blob/main/docs/source/api/momepy.buffered_limit.rst" title="Edit this page" class="md-content__button md-icon">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 9h5.5L13 3.5zM6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.11.89-2 2-2m.12 13.5 3.74 3.74 1.42-1.41-2.33-2.33 2.33-2.33-1.42-1.41zm11.16 0-3.74-3.74-1.42 1.41 2.33 2.33-2.33 2.33 1.42 1.41z"/></svg>
     </a>
@@ -1737,17 +1737,17 @@ Polygon defining the study area. The buffer can be either a fixed number or
 <dd class="field-odd"><dl class="simple api-field highlight">
 <dt id="momepy.buffered_limit.gdf"><span class="sig-name descname">gdf</span><span class="p"> : </span><span class="desctype"><span class="desctype">GeoDataFrame | GeoSeries</span></span><a class="headerlink" href="#momepy.buffered_limit.gdf" title="Permalink to this definition">¶</a></dt><dd><p>A GeoDataFrame containing building footprints.</p>
 </dd>
-<dt id="momepy.buffered_limit.buffer"><span class="sig-name descname">buffer</span><span class="p"> : </span><span class="desctype"><span class="desctype"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a> | <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)">str</a>, optional</span></span><a class="headerlink" href="#momepy.buffered_limit.buffer" title="Permalink to this definition">¶</a></dt><dd><p>A buffer around buildings limiting the extend of tessellation. If “adaptive”,
+<dt id="momepy.buffered_limit.buffer"><span class="sig-name descname">buffer</span><span class="p"> : </span><span class="desctype"><span class="desctype"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a> | <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a>, optional</span></span><a class="headerlink" href="#momepy.buffered_limit.buffer" title="Permalink to this definition">¶</a></dt><dd><p>A buffer around buildings limiting the extend of tessellation. If “adaptive”,
 the buffer is calculated based on Gabriel graph as the half of the maximum
 distance between neighbors (represented as centroids) of each node + 10% of
 such the maximum distance. The lower and upper bounds can be furhter specified
 by <code class="docutils literal notranslate"><span class="pre">min_buffer</span></code> and <code class="docutils literal notranslate"><span class="pre">max_buffer</span></code>. By default 100.</p>
 </dd>
-<dt id="momepy.buffered_limit.min_buffer"><span class="sig-name descname">min_buffer</span><span class="p"> : </span><span class="desctype"><span class="desctype"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a>, optional</span></span><a class="headerlink" href="#momepy.buffered_limit.min_buffer" title="Permalink to this definition">¶</a></dt><dd><p>The minimum adaptive buffer distance. By default 0.</p>
+<dt id="momepy.buffered_limit.min_buffer"><span class="sig-name descname">min_buffer</span><span class="p"> : </span><span class="desctype"><span class="desctype"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a>, optional</span></span><a class="headerlink" href="#momepy.buffered_limit.min_buffer" title="Permalink to this definition">¶</a></dt><dd><p>The minimum adaptive buffer distance. By default 0.</p>
 </dd>
-<dt id="momepy.buffered_limit.max_buffer"><span class="sig-name descname">max_buffer</span><span class="p"> : </span><span class="desctype"><span class="desctype"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.14)">float</a>, optional</span></span><a class="headerlink" href="#momepy.buffered_limit.max_buffer" title="Permalink to this definition">¶</a></dt><dd><p>The maximum adaptive buffer distance. By default 100.</p>
+<dt id="momepy.buffered_limit.max_buffer"><span class="sig-name descname">max_buffer</span><span class="p"> : </span><span class="desctype"><span class="desctype"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a>, optional</span></span><a class="headerlink" href="#momepy.buffered_limit.max_buffer" title="Permalink to this definition">¶</a></dt><dd><p>The maximum adaptive buffer distance. By default 100.</p>
 </dd>
-<dt id="momepy.buffered_limit.kwargs"><span class="o">**</span><span class="n sig-name">kwargs</span><a class="headerlink" href="#momepy.buffered_limit.kwargs" title="Permalink to this definition">¶</a></dt><dd><p>Keyword arguments passed to <a class="reference external" href="https://geopandas.org/en/latest/docs/reference/api/geopandas.GeoSeries.buffer.html#geopandas.GeoSeries.buffer" title="(in GeoPandas v1.1.2.dev109.dev+g2836d432f)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">geopandas.GeoSeries.buffer()</span></code></a>.</p>
+<dt id="momepy.buffered_limit.kwargs"><span class="o">**</span><span class="n sig-name">kwargs</span><a class="headerlink" href="#momepy.buffered_limit.kwargs" title="Permalink to this definition">¶</a></dt><dd><p>Keyword arguments passed to <a class="reference external" href="https://geopandas.org/en/latest/docs/reference/api/geopandas.GeoSeries.buffer.html#geopandas.GeoSeries.buffer" title="(in GeoPandas v1.2.2.dev4)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">geopandas.GeoSeries.buffer()</span></code></a>.</p>
 </dd>
 </dl>
 </dd>
@@ -1759,8 +1759,8 @@ by <code class="docutils literal notranslate"><span class="pre">min_buffer</span
 </dd>
 </dl>
 <p class="example rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">path</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">&quot;bubenec&quot;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">buildings</span> <span class="o">=</span> <span class="n">geopandas</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="s2">&quot;buildings&quot;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">path</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">"bubenec"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">buildings</span> <span class="o">=</span> <span class="n">geopandas</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="s2">"buildings"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">buildings</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 <span class="go">   uID                                           geometry</span>
 <span class="go">0    1  POLYGON ((1603599.221 6464369.816, 1603602.984...</span>
@@ -1772,7 +1772,7 @@ by <code class="docutils literal notranslate"><span class="pre">min_buffer</span
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">limit</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">buffered_limit</span><span class="p">(</span><span class="n">buildings</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">limit</span><span class="p">)</span>
-<span class="go">&lt;class &#39;shapely.geometry.polygon.Polygon&#39;&gt;</span>
+<span class="go">&lt;class 'shapely.geometry.polygon.Polygon'&gt;</span>
 </code></pre></div>
 </div>
 </dd></dl>
@@ -1822,7 +1822,7 @@ by <code class="docutils literal notranslate"><span class="pre">min_buffer</span
   
     Created using
     <a href="https://www.sphinx-doc.org/" target="_blank" rel="noopener">Sphinx</a>
-    8.2.3.
+    9.2.0.
      and
     <a href="https://github.com/jbms/sphinx-immaterial/" target="_blank" rel="noopener">Sphinx-Immaterial</a>
   
@@ -1842,7 +1842,7 @@ by <code class="docutils literal notranslate"><span class="pre">min_buffer</span
     <script id="__config" type="application/json">{"base": "..", "features": ["navigation.sections", "navigation.top", "search.share", "search.suggest", "toc.follow", "toc.sticky", "content.code.copy", "content.action.edit"], "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike", "staticVersions": null, "versionPath": "https://docs.momepy.org/versions.json"}}</script>
     
       
-        <script src="../_static/sphinx_immaterial_theme.32136f45f91ae6956.min.js?v=a7a9472a"></script>
+        <script src="../_static/sphinx_immaterial_theme.ce3f826234c1e494c.min.js?v=6917d573"></script>
         <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
         <script src="../_static/copybutton.js?v=f281be69"></script>
     

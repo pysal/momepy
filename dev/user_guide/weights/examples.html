@@ -42,7 +42,7 @@
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
-        <link rel="stylesheet" type="text/css" href="../../_static/sphinx_immaterial_theme.74c816e3f9967dd6e.min.css?v=6cfe2491" />
+        <link rel="stylesheet" type="text/css" href="../../_static/sphinx_immaterial_theme.6efbe22605a23fcd6.min.css?v=b2ceb110" />
         <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
         <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
         <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d127c87d" />
@@ -1216,7 +1216,7 @@
 
 
   
-    <a href="https://github.com/pysal/momepy/blob/main/docs/user_guide/weights/examples.ipynb" title="Edit this page" class="md-content__button md-icon">
+    <a href="https://github.com/pysal/momepy/blob/main/docs/source/user_guide/weights/examples.ipynb" title="Edit this page" class="md-content__button md-icon">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 9h5.5L13 3.5zM6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.11.89-2 2-2m.12 13.5 3.74 3.74 1.42-1.41-2.33-2.33 2.33-2.33-1.42-1.41zm11.16 0-3.74-3.74-1.42 1.41 2.33 2.33-2.33 2.33 1.42 1.41z"/></svg>
     </a>
@@ -1237,7 +1237,7 @@
 <p>We will again use <code class="docutils literal notranslate"><span class="pre">osmnx</span></code> to get the data for our example and after preprocessing of building layer will generate tessellation layer.</p>
 <div class="cell tag_hide_output docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">gdf</span> <span class="o">=</span> <span class="n">ox</span><span class="o">.</span><span class="n">features_from_place</span><span class="p">(</span><span class="s2">&quot;Kahla, Germany&quot;</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;building&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">gdf</span> <span class="o">=</span> <span class="n">ox</span><span class="o">.</span><span class="n">features_from_place</span><span class="p">(</span><span class="s2">"Kahla, Germany"</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="p">{</span><span class="s2">"building"</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
 <span class="n">buildings</span> <span class="o">=</span> <span class="n">ox</span><span class="o">.</span><span class="n">projection</span><span class="o">.</span><span class="n">project_gdf</span><span class="p">(</span><span class="n">gdf</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
 
 <span class="n">limit</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">buffered_limit</span><span class="p">(</span><span class="n">buildings</span><span class="p">)</span>
@@ -1257,7 +1257,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>&lt;Graph of 3051 nodes and 17768 nonzero edges (6 components, 3 isolates) indexed by
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>&lt;Graph of 3044 nodes and 17726 nonzero edges (6 components, 3 isolates) indexed by
  [0, 1, 2, 3, 4, ...]&gt;
 </code></pre></div>
 </div>
@@ -1265,7 +1265,7 @@
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;neighbour_dist&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">neighbor_distance</span><span class="p">(</span><span class="n">buildings</span><span class="p">,</span> <span class="n">contiguity</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">"neighbour_dist"</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">neighbor_distance</span><span class="p">(</span><span class="n">buildings</span><span class="p">,</span> <span class="n">contiguity</span><span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
@@ -1273,11 +1273,11 @@
 <div class="cell tag_hide_input docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">ax</span> <span class="o">=</span> <span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="n">column</span><span class="o">=</span><span class="s2">&quot;neighbour_dist&quot;</span><span class="p">,</span>
-    <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;naturalbreaks&quot;</span><span class="p">,</span>
+    <span class="n">column</span><span class="o">=</span><span class="s2">"neighbour_dist"</span><span class="p">,</span>
+    <span class="n">scheme</span><span class="o">=</span><span class="s2">"naturalbreaks"</span><span class="p">,</span>
     <span class="n">k</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
     <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Spectral&quot;</span><span class="p">,</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s2">"Spectral"</span><span class="p">,</span>
     <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
 <span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
@@ -1285,7 +1285,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/015cf1d8288e9a95e15089819030174d09520453148e31dea310911fb8cf1979.png" src="../../_images/015cf1d8288e9a95e15089819030174d09520453148e31dea310911fb8cf1979.png" />
+<img alt="../../_images/ecdc52e3d6927f54a87d6548a463da32159efdc60378f1d63c0c11e32a136ceb.png" src="../../_images/ecdc52e3d6927f54a87d6548a463da32159efdc60378f1d63c0c11e32a136ceb.png" />
 </div>
 </div>
 <h2 id="higher-order-distance">Higher order / distance<a class="headerlink" href="#higher-order-distance" title="Link to this heading">¶</a></h2>
@@ -1298,7 +1298,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>&lt;Graph of 3051 nodes and 75701 nonzero edges (8 components, 0 isolates) indexed by
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>&lt;Graph of 3044 nodes and 75426 nonzero edges (8 components, 0 isolates) indexed by
  [0, 1, 2, 3, 4, ...]&gt;
 </code></pre></div>
 </div>
@@ -1411,39 +1411,39 @@
 <div class="cell tag_hide_input docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">ax</span> <span class="o">=</span> <span class="n">tessellation</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="n">column</span><span class="o">=</span><span class="n">describe_k3</span><span class="p">[</span><span class="s2">&quot;mean&quot;</span><span class="p">],</span>
+    <span class="n">column</span><span class="o">=</span><span class="n">describe_k3</span><span class="p">[</span><span class="s2">"mean"</span><span class="p">],</span>
     <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;quantiles&quot;</span><span class="p">,</span>
+    <span class="n">scheme</span><span class="o">=</span><span class="s2">"quantiles"</span><span class="p">,</span>
     <span class="n">k</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Blues_r&quot;</span><span class="p">,</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s2">"Blues_r"</span><span class="p">,</span>
     <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
 <span class="p">)</span>
-<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;white&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/0da1ae44bb652b9aa2983414a5338c841632152c0ac60d7e9d657b78e6c05e2d.png" src="../../_images/0da1ae44bb652b9aa2983414a5338c841632152c0ac60d7e9d657b78e6c05e2d.png" />
+<img alt="../../_images/7e10a96695ab18d6471989e6ab83c43257c38836942f199f2ee48114fd5f0a6e.png" src="../../_images/7e10a96695ab18d6471989e6ab83c43257c38836942f199f2ee48114fd5f0a6e.png" />
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">ax</span> <span class="o">=</span> <span class="n">tessellation</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="n">column</span><span class="o">=</span><span class="n">describe_k3</span><span class="p">[</span><span class="s2">&quot;median&quot;</span><span class="p">],</span>
+    <span class="n">column</span><span class="o">=</span><span class="n">describe_k3</span><span class="p">[</span><span class="s2">"median"</span><span class="p">],</span>
     <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;quantiles&quot;</span><span class="p">,</span>
+    <span class="n">scheme</span><span class="o">=</span><span class="s2">"quantiles"</span><span class="p">,</span>
     <span class="n">k</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Blues_r&quot;</span><span class="p">,</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s2">"Blues_r"</span><span class="p">,</span>
     <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
 <span class="p">)</span>
-<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;white&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/da86ea918431e48f89080ac6bb2c57f7e1669b67f6c59f9a54ae8373e4361b99.png" src="../../_images/da86ea918431e48f89080ac6bb2c57f7e1669b67f6c59f9a54ae8373e4361b99.png" />
+<img alt="../../_images/32b73fb4f3ddd0f9f495432ba7f3026fb4543238cb01a4b477ce8e0fe0b6eadb.png" src="../../_images/32b73fb4f3ddd0f9f495432ba7f3026fb4543238cb01a4b477ce8e0fe0b6eadb.png" />
 </div>
 </div>
 <p>In some cases, we might want to eliminate the effect of outliers. To do so, we can specify the quantile range on which should <code class="docutils literal notranslate"><span class="pre">describe</span></code> work. Below we will measure only interquartile mean.</p>
@@ -1457,20 +1457,20 @@
 <div class="cell tag_hide_input docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">ax</span> <span class="o">=</span> <span class="n">tessellation</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="n">column</span><span class="o">=</span><span class="n">describe_k3_iqr</span><span class="p">[</span><span class="s2">&quot;mean&quot;</span><span class="p">],</span>
+    <span class="n">column</span><span class="o">=</span><span class="n">describe_k3_iqr</span><span class="p">[</span><span class="s2">"mean"</span><span class="p">],</span>
     <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;quantiles&quot;</span><span class="p">,</span>
+    <span class="n">scheme</span><span class="o">=</span><span class="s2">"quantiles"</span><span class="p">,</span>
     <span class="n">k</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Greens_r&quot;</span><span class="p">,</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s2">"Greens_r"</span><span class="p">,</span>
     <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
 <span class="p">)</span>
-<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;white&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/b7edeeb788e01521f6be0d3ba742ae6e9cfa7e17681ef603b9d19598a009ba35.png" src="../../_images/b7edeeb788e01521f6be0d3ba742ae6e9cfa7e17681ef603b9d19598a009ba35.png" />
+<img alt="../../_images/1ce715dd072d4845c5e67f3b4d1c18c21f326a283cd719d1cf428d829fd3f448.png" src="../../_images/1ce715dd072d4845c5e67f3b4d1c18c21f326a283cd719d1cf428d829fd3f448.png" />
 </div>
 </div>
 <h3 id="weighted-character">Weighted character<a class="headerlink" href="#weighted-character" title="Link to this heading">¶</a></h3>
@@ -1478,7 +1478,7 @@
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">circular_compactness</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">circular_compactness</span><span class="p">(</span><span class="n">buildings</span><span class="p">)</span>
-<span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;weighted_circom&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">weighted_character</span><span class="p">(</span>
+<span class="n">buildings</span><span class="p">[</span><span class="s2">"weighted_circom"</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">weighted_character</span><span class="p">(</span>
     <span class="n">circular_compactness</span><span class="p">,</span> <span class="n">buildings</span><span class="o">.</span><span class="n">area</span><span class="p">,</span> <span class="n">contiguity_k3</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -1488,11 +1488,11 @@
 <div class="cell tag_hide_input docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">ax</span> <span class="o">=</span> <span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="n">column</span><span class="o">=</span><span class="s2">&quot;weighted_circom&quot;</span><span class="p">,</span>
+    <span class="n">column</span><span class="o">=</span><span class="s2">"weighted_circom"</span><span class="p">,</span>
     <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;quantiles&quot;</span><span class="p">,</span>
+    <span class="n">scheme</span><span class="o">=</span><span class="s2">"quantiles"</span><span class="p">,</span>
     <span class="n">k</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">,</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">,</span>
     <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
 <span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
@@ -1500,7 +1500,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/74c2f290cbd00a18bd81c70dc5cd0eeb2d8363efb12d0e0053d0c25f190cfd2e.png" src="../../_images/74c2f290cbd00a18bd81c70dc5cd0eeb2d8363efb12d0e0053d0c25f190cfd2e.png" />
+<img alt="../../_images/b1c279f10a8a1e83e85c19135bed0efd555d96bf2b51d80b358dfec7d3869592.png" src="../../_images/b1c279f10a8a1e83e85c19135bed0efd555d96bf2b51d80b358dfec7d3869592.png" />
 </div>
 </div>
 <h3 id="density">Density<a class="headerlink" href="#density" title="Link to this heading">¶</a></h3>
@@ -1509,10 +1509,10 @@
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">point</span> <span class="o">=</span> <span class="p">(</span><span class="mf">40.731603</span><span class="p">,</span> <span class="o">-</span><span class="mf">73.977857</span><span class="p">)</span>
 <span class="n">dist</span> <span class="o">=</span> <span class="mi">1000</span>
-<span class="n">gdf</span> <span class="o">=</span> <span class="n">ox</span><span class="o">.</span><span class="n">features_from_point</span><span class="p">(</span><span class="n">point</span><span class="p">,</span> <span class="n">dist</span><span class="o">=</span><span class="n">dist</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;building&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
+<span class="n">gdf</span> <span class="o">=</span> <span class="n">ox</span><span class="o">.</span><span class="n">features_from_point</span><span class="p">(</span><span class="n">point</span><span class="p">,</span> <span class="n">dist</span><span class="o">=</span><span class="n">dist</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="p">{</span><span class="s2">"building"</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
 <span class="n">gdf_projected</span> <span class="o">=</span> <span class="n">ox</span><span class="o">.</span><span class="n">projection</span><span class="o">.</span><span class="n">project_gdf</span><span class="p">(</span><span class="n">gdf</span><span class="p">)</span>
 <span class="n">buildings</span> <span class="o">=</span> <span class="n">gdf_projected</span><span class="p">[</span>
-    <span class="n">gdf_projected</span><span class="o">.</span><span class="n">geom_type</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">&quot;Polygon&quot;</span><span class="p">,</span> <span class="s2">&quot;MultiPolygon&quot;</span><span class="p">])</span>
+    <span class="n">gdf_projected</span><span class="o">.</span><span class="n">geom_type</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">"Polygon"</span><span class="p">,</span> <span class="s2">"MultiPolygon"</span><span class="p">])</span>
 <span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
 
 <span class="n">limit</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">buffered_limit</span><span class="p">(</span><span class="n">buildings</span><span class="p">)</span>
@@ -1524,13 +1524,13 @@
 <div class="cell tag_hide_input docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">ax</span> <span class="o">=</span> <span class="n">tessellation</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
-<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;white&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/3f4c244573bc2b9ce476a138deaf34b8f2087d509c407a18c34b662792bda5e9.png" src="../../_images/3f4c244573bc2b9ce476a138deaf34b8f2087d509c407a18c34b662792bda5e9.png" />
+<img alt="../../_images/99f73a0febd110d2f1378df557867e8766e63ab5a33848a99e1cb832dcc16c98.png" src="../../_images/99f73a0febd110d2f1378df557867e8766e63ab5a33848a99e1cb832dcc16c98.png" />
 </div>
 </div>
 <p>To get gross density, we need to know floor areas:</p>
@@ -1543,10 +1543,16 @@
         <span class="k">return</span> <span class="mi">0</span>
 
 
-<span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;height&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;height&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">clean_heights</span><span class="p">)</span>
-<span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;floors&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;height&quot;</span><span class="p">]</span> <span class="o">//</span> <span class="mi">3</span>
+<span class="n">buildings</span><span class="p">[</span><span class="s2">"height"</span><span class="p">]</span> <span class="o">=</span> <span class="n">buildings</span><span class="p">[</span><span class="s2">"height"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">clean_heights</span><span class="p">)</span>
+<span class="n">buildings</span><span class="p">[</span><span class="s2">"floors"</span><span class="p">]</span> <span class="o">=</span> <span class="n">buildings</span><span class="p">[</span><span class="s2">"height"</span><span class="p">]</span> <span class="o">//</span> <span class="mi">3</span>
 
-<span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;floor_area&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">buildings</span><span class="o">.</span><span class="n">area</span> <span class="o">*</span> <span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;floors&quot;</span><span class="p">]</span>
+<span class="n">buildings</span><span class="p">[</span><span class="s2">"floor_area"</span><span class="p">]</span> <span class="o">=</span> <span class="n">buildings</span><span class="o">.</span><span class="n">area</span> <span class="o">*</span> <span class="n">buildings</span><span class="p">[</span><span class="s2">"floors"</span><span class="p">]</span>
+</code></pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>/tmp/ipykernel_5193/978305029.py:8: Pandas4Warning: 'int' is not supported as a fill value for str dtype. In a future version, calling fillna with an incompatible value will raise. Explicitly cast to a common dtype before filling.
+  buildings["height"] = buildings["height"].fillna(0).apply(clean_heights)
 </code></pre></div>
 </div>
 </div>
@@ -1565,7 +1571,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>&lt;Graph of 3155 nodes and 98977 nonzero edges (4 components, 0 isolates) indexed by
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>&lt;Graph of 3151 nodes and 99281 nonzero edges (4 components, 0 isolates) indexed by
  [0, 1, 2, 3, 4, ...]&gt;
 </code></pre></div>
 </div>
@@ -1574,12 +1580,12 @@
 <p>Then you can measure sums and derive gross density.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">areas</span> <span class="o">=</span> <span class="n">contiguity_ny_k3</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="n">tessellation</span><span class="o">.</span><span class="n">area</span><span class="p">,</span> <span class="n">statistics</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;sum&quot;</span><span class="p">])[</span><span class="s2">&quot;sum&quot;</span><span class="p">]</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">areas</span> <span class="o">=</span> <span class="n">contiguity_ny_k3</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="n">tessellation</span><span class="o">.</span><span class="n">area</span><span class="p">,</span> <span class="n">statistics</span><span class="o">=</span><span class="p">[</span><span class="s2">"sum"</span><span class="p">])[</span><span class="s2">"sum"</span><span class="p">]</span>
 <span class="n">floor_areas</span> <span class="o">=</span> <span class="n">contiguity_ny_k3</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span>
-    <span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;floor_area&quot;</span><span class="p">],</span> <span class="n">statistics</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;sum&quot;</span><span class="p">]</span>
-<span class="p">)[</span><span class="s2">&quot;sum&quot;</span><span class="p">]</span>
+    <span class="n">buildings</span><span class="p">[</span><span class="s2">"floor_area"</span><span class="p">],</span> <span class="n">statistics</span><span class="o">=</span><span class="p">[</span><span class="s2">"sum"</span><span class="p">]</span>
+<span class="p">)[</span><span class="s2">"sum"</span><span class="p">]</span>
 
-<span class="n">tessellation</span><span class="p">[</span><span class="s2">&quot;gross_density&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">floor_areas</span> <span class="o">/</span> <span class="n">areas</span>
+<span class="n">tessellation</span><span class="p">[</span><span class="s2">"gross_density"</span><span class="p">]</span> <span class="o">=</span> <span class="n">floor_areas</span> <span class="o">/</span> <span class="n">areas</span>
 </code></pre></div>
 </div>
 </div>
@@ -1587,42 +1593,42 @@
 <div class="cell tag_hide_input docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">ax</span> <span class="o">=</span> <span class="n">tessellation</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="n">column</span><span class="o">=</span><span class="s2">&quot;gross_density&quot;</span><span class="p">,</span>
+    <span class="n">column</span><span class="o">=</span><span class="s2">"gross_density"</span><span class="p">,</span>
     <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;naturalbreaks&quot;</span><span class="p">,</span>
+    <span class="n">scheme</span><span class="o">=</span><span class="s2">"naturalbreaks"</span><span class="p">,</span>
     <span class="n">k</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
     <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
 <span class="p">)</span>
-<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;white&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/a3a7d770de3acff6579ca499942422d9974ba324a893e6e84b6145ca997e65d7.png" src="../../_images/a3a7d770de3acff6579ca499942422d9974ba324a893e6e84b6145ca997e65d7.png" />
+<img alt="../../_images/87fd3adcebc5cbd5a791c3e12bd977aabd5e3fe94cd81503b68820cb57bdd58f.png" src="../../_images/87fd3adcebc5cbd5a791c3e12bd977aabd5e3fe94cd81503b68820cb57bdd58f.png" />
 </div>
 </div>
 <p>In a similar way can be done gross coverage.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">areas</span> <span class="o">=</span> <span class="n">contiguity_ny_k3</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="n">tessellation</span><span class="o">.</span><span class="n">area</span><span class="p">,</span> <span class="n">statistics</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;sum&quot;</span><span class="p">])[</span><span class="s2">&quot;sum&quot;</span><span class="p">]</span>
-<span class="n">blg_areas</span> <span class="o">=</span> <span class="n">contiguity_ny_k3</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="n">buildings</span><span class="o">.</span><span class="n">area</span><span class="p">,</span> <span class="n">statistics</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;sum&quot;</span><span class="p">])[</span><span class="s2">&quot;sum&quot;</span><span class="p">]</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">areas</span> <span class="o">=</span> <span class="n">contiguity_ny_k3</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="n">tessellation</span><span class="o">.</span><span class="n">area</span><span class="p">,</span> <span class="n">statistics</span><span class="o">=</span><span class="p">[</span><span class="s2">"sum"</span><span class="p">])[</span><span class="s2">"sum"</span><span class="p">]</span>
+<span class="n">blg_areas</span> <span class="o">=</span> <span class="n">contiguity_ny_k3</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="n">buildings</span><span class="o">.</span><span class="n">area</span><span class="p">,</span> <span class="n">statistics</span><span class="o">=</span><span class="p">[</span><span class="s2">"sum"</span><span class="p">])[</span><span class="s2">"sum"</span><span class="p">]</span>
 
-<span class="n">tessellation</span><span class="p">[</span><span class="s2">&quot;gross_coverage&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">blg_areas</span> <span class="o">/</span> <span class="n">areas</span>
+<span class="n">tessellation</span><span class="p">[</span><span class="s2">"gross_coverage"</span><span class="p">]</span> <span class="o">=</span> <span class="n">blg_areas</span> <span class="o">/</span> <span class="n">areas</span>
 </code></pre></div>
 </div>
 </div>
 </div>
 <div class="cell tag_hide_input docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">ax</span> <span class="o">=</span> <span class="n">tessellation</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">column</span><span class="o">=</span><span class="s2">&quot;gross_coverage&quot;</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;white&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">ax</span> <span class="o">=</span> <span class="n">tessellation</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">column</span><span class="o">=</span><span class="s2">"gross_coverage"</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/b6afd676257faa74d5c4325bb4d4c95683fe0b36664401296d55cf0fa7fccdb9.png" src="../../_images/b6afd676257faa74d5c4325bb4d4c95683fe0b36664401296d55cf0fa7fccdb9.png" />
+<img alt="../../_images/bf0a071f12d870005b0328d4acf4c95e0604e07d9afba14e48a7efd5dadd2737.png" src="../../_images/bf0a071f12d870005b0328d4acf4c95e0604e07d9afba14e48a7efd5dadd2737.png" />
 </div>
 </div>
 
@@ -1671,7 +1677,7 @@
   
     Created using
     <a href="https://www.sphinx-doc.org/" target="_blank" rel="noopener">Sphinx</a>
-    8.2.3.
+    9.2.0.
      and
     <a href="https://github.com/jbms/sphinx-immaterial/" target="_blank" rel="noopener">Sphinx-Immaterial</a>
   
@@ -1691,7 +1697,7 @@
     <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.top", "search.share", "search.suggest", "toc.follow", "toc.sticky", "content.code.copy", "content.action.edit"], "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike", "staticVersions": null, "versionPath": "https://docs.momepy.org/versions.json"}}</script>
     
       
-        <script src="../../_static/sphinx_immaterial_theme.32136f45f91ae6956.min.js?v=a7a9472a"></script>
+        <script src="../../_static/sphinx_immaterial_theme.ce3f826234c1e494c.min.js?v=6917d573"></script>
         <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
         <script src="../../_static/copybutton.js?v=f281be69"></script>
     

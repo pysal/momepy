@@ -42,7 +42,7 @@
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
-        <link rel="stylesheet" type="text/css" href="../../_static/sphinx_immaterial_theme.74c816e3f9967dd6e.min.css?v=6cfe2491" />
+        <link rel="stylesheet" type="text/css" href="../../_static/sphinx_immaterial_theme.6efbe22605a23fcd6.min.css?v=b2ceb110" />
         <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
         <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
         <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d127c87d" />
@@ -1116,7 +1116,7 @@
 
 
   
-    <a href="https://github.com/pysal/momepy/blob/main/docs/user_guide/elements/proximity_bands.ipynb" title="Edit this page" class="md-content__button md-icon">
+    <a href="https://github.com/pysal/momepy/blob/main/docs/source/user_guide/elements/proximity_bands.ipynb" title="Edit this page" class="md-content__button md-icon">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 9h5.5L13 3.5zM6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.11.89-2 2-2m.12 13.5 3.74 3.74 1.42-1.41-2.33-2.33 2.33-2.33-1.42-1.41zm11.16 0-3.74-3.74-1.42 1.41 2.33 2.33-2.33 2.33 1.42 1.41z"/></svg>
     </a>
@@ -1138,8 +1138,8 @@
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">path</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">&quot;bubenec&quot;</span><span class="p">)</span>
-<span class="n">streets</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="s2">&quot;streets&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">path</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">"bubenec"</span><span class="p">)</span>
+<span class="n">streets</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="s2">"streets"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
@@ -1147,13 +1147,13 @@
 <p>We start with street centerlines. The Bubenec sample data are already projected in meters.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">ax</span> <span class="o">=</span> <span class="n">streets</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">ax</span> <span class="o">=</span> <span class="n">streets</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/e16807ae5e7c890114761fa06ccce2d8483b1a681800c68c195d1e16d5c29918.png" src="../../_images/e16807ae5e7c890114761fa06ccce2d8483b1a681800c68c195d1e16d5c29918.png" />
+<img alt="../../_images/ccf748b88f77bbeae5fd24195054fc633526833762e604f9abae6aba9a6ec0e9.png" src="../../_images/ccf748b88f77bbeae5fd24195054fc633526833762e604f9abae6aba9a6ec0e9.png" />
 </div>
 </div>
 <p>A standard proximity band assigns the area within <code class="docutils literal notranslate"><span class="pre">band</span></code> distance to the nearest street segment. Here, each segment gets one polygon, clipped to a 20 metre buffer around the street network.</p>
@@ -1189,15 +1189,15 @@
   <tbody>
     <tr>
       <th>0</th>
-      <td>POLYGON ((1603419.571 6464266.747, 1603562.598...</td>
+      <td>POLYGON ((1603413.204 6464228.79, 1603413.15 6...</td>
     </tr>
     <tr>
       <th>1</th>
-      <td>POLYGON ((1603268.463 6464060.746, 1603282.94 ...</td>
+      <td>POLYGON ((1603273.599 6464036.469, 1603268.463...</td>
     </tr>
     <tr>
       <th>2</th>
-      <td>POLYGON ((1603413.207 6464228.724, 1603413.204...</td>
+      <td>POLYGON ((1603427.62 6464204.378, 1603413.207 ...</td>
     </tr>
     <tr>
       <th>3</th>
@@ -1205,7 +1205,7 @@
     </tr>
     <tr>
       <th>4</th>
-      <td>POLYGON ((1603542.571 6464488.59, 1603539.027 ...</td>
+      <td>POLYGON ((1603580.847 6464500.311, 1603542.571...</td>
     </tr>
   </tbody>
 </table>
@@ -1217,17 +1217,17 @@
 <span class="n">ax</span> <span class="o">=</span> <span class="n">bands</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
     <span class="n">unique_color</span><span class="p">,</span>
     <span class="n">categorical</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;white&quot;</span><span class="p">,</span>
+    <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span>
     <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>
     <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
 <span class="p">)</span>
-<span class="n">streets</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">streets</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/fff257aa45e19e3b487a8ea957e47a250028f70d04e6e2dd173bd512207eea4b.png" src="../../_images/fff257aa45e19e3b487a8ea957e47a250028f70d04e6e2dd173bd512207eea4b.png" />
+<img alt="../../_images/940266dce603c1923d7305b742dad4d09fa64106fb462c071831e1e5bdb76739.png" src="../../_images/940266dce603c1923d7305b742dad4d09fa64106fb462c071831e1e5bdb76739.png" />
 </div>
 </div>
 <p>The default output has the same index as the input streets, which makes it straightforward to attach measurements back to street segments.</p>
@@ -1277,23 +1277,23 @@
   <tbody>
     <tr>
       <th>0</th>
-      <td>POLYGON ((1603419.571 6464266.747, 1603562.598...</td>
+      <td>POLYGON ((1603413.204 6464228.79, 1603413.157 ...</td>
     </tr>
     <tr>
       <th>1</th>
-      <td>POLYGON ((1603585.555 6464428.699, 1603562.598...</td>
+      <td>POLYGON ((1603413.157 6464228.853, 1603413.204...</td>
     </tr>
     <tr>
       <th>2</th>
-      <td>POLYGON ((1603585.556 6464428.676, 1603585.555...</td>
+      <td>POLYGON ((1603413.157 6464228.853, 1603413.15 ...</td>
     </tr>
     <tr>
       <th>3</th>
-      <td>POLYGON ((1603585.556 6464428.676, 1603587.44 ...</td>
+      <td>POLYGON ((1603413.15 6464228.863, 1603413.157 ...</td>
     </tr>
     <tr>
       <th>4</th>
-      <td>POLYGON ((1603587.44 6464400.203, 1603585.556 ...</td>
+      <td>POLYGON ((1603413.151 6464228.869, 1603413.15 ...</td>
     </tr>
   </tbody>
 </table>
@@ -1305,17 +1305,17 @@
 <span class="n">ax</span> <span class="o">=</span> <span class="n">single_sided</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
     <span class="n">unique_color</span><span class="p">,</span>
     <span class="n">categorical</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;white&quot;</span><span class="p">,</span>
+    <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span>
     <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>
     <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
 <span class="p">)</span>
-<span class="n">streets</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">streets</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/76050db7e86992347caa6a515ef4552655e8798ed5500f0c39934a8b34dfa744.png" src="../../_images/76050db7e86992347caa6a515ef4552655e8798ed5500f0c39934a8b34dfa744.png" />
+<img alt="../../_images/b4d959e6ba722cdb17f03b8fe35967b931b02a5708f985cecd9a6cfc1b45db6e.png" src="../../_images/b4d959e6ba722cdb17f03b8fe35967b931b02a5708f985cecd9a6cfc1b45db6e.png" />
 </div>
 </div>
 <p>Use the two-sided version when every street segment should be represented by one element. Use the single-sided version when the analysis needs to distinguish the left and right sides of the pedestrian environment.</p>
@@ -1365,7 +1365,7 @@
   
     Created using
     <a href="https://www.sphinx-doc.org/" target="_blank" rel="noopener">Sphinx</a>
-    8.2.3.
+    9.2.0.
      and
     <a href="https://github.com/jbms/sphinx-immaterial/" target="_blank" rel="noopener">Sphinx-Immaterial</a>
   
@@ -1385,7 +1385,7 @@
     <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.top", "search.share", "search.suggest", "toc.follow", "toc.sticky", "content.code.copy", "content.action.edit"], "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike", "staticVersions": null, "versionPath": "https://docs.momepy.org/versions.json"}}</script>
     
       
-        <script src="../../_static/sphinx_immaterial_theme.32136f45f91ae6956.min.js?v=a7a9472a"></script>
+        <script src="../../_static/sphinx_immaterial_theme.ce3f826234c1e494c.min.js?v=6917d573"></script>
         <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
         <script src="../../_static/copybutton.js?v=f281be69"></script>
     

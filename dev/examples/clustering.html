@@ -42,7 +42,7 @@
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
-        <link rel="stylesheet" type="text/css" href="../_static/sphinx_immaterial_theme.74c816e3f9967dd6e.min.css?v=6cfe2491" />
+        <link rel="stylesheet" type="text/css" href="../_static/sphinx_immaterial_theme.6efbe22605a23fcd6.min.css?v=b2ceb110" />
         <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
         <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
         <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d127c87d" />
@@ -1292,7 +1292,7 @@
 
 
   
-    <a href="https://github.com/pysal/momepy/blob/main/docs/examples/clustering.ipynb" title="Edit this page" class="md-content__button md-icon">
+    <a href="https://github.com/pysal/momepy/blob/main/docs/source/examples/clustering.ipynb" title="Edit this page" class="md-content__button md-icon">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 9h5.5L13 3.5zM6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.11.89-2 2-2m.12 13.5 3.74 3.74 1.42-1.41-2.33-2.33 2.33-2.33-1.42-1.41zm11.16 0-3.74-3.74-1.42 1.41 2.33 2.33-2.33 2.33 1.42 1.41z"/></svg>
     </a>
@@ -1320,6 +1320,7 @@
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">geopandas</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">momepy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">neatnet</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">osmnx</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">clustergram</span><span class="w"> </span><span class="kn">import</span> <span class="n">Clustergram</span>
@@ -1331,7 +1332,7 @@
 <p>Pick a place, ideally a town with a good coverage in OpenStreetMap and its local CRS.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">place</span> <span class="o">=</span> <span class="s2">&quot;Znojmo, Czechia&quot;</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">place</span> <span class="o">=</span> <span class="s2">"Znojmo, Czechia"</span>
 <span class="n">local_crs</span> <span class="o">=</span> <span class="mi">5514</span>
 </code></pre></div>
 </div>
@@ -1350,13 +1351,12 @@
 &lt;head&gt;
     
     &lt;meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
-    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js&quot;&gt;&lt;/script&gt;
     &lt;script src=&quot;https://code.jquery.com/jquery-3.7.1.min.js&quot;&gt;&lt;/script&gt;
     &lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
     &lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js&quot;&gt;&lt;/script&gt;
-    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css&quot;/&gt;
     &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css&quot;/&gt;
-    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css&quot;/&gt;
     &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css&quot;/&gt;
     &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css&quot;/&gt;
     &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css&quot;/&gt;
@@ -1364,10 +1364,11 @@
             &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
             &lt;style&gt;
-                #map_bd4de9a50c219271e8ffe2f3e15a6bee {
+                #map_92120dd0cfc18eb9ca60d6f692b3c395 {
                     position: relative;
-                    width: 100.0%;
-                    height: 100.0%;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
                     left: 0.0%;
                     top: 0.0%;
                 }
@@ -1382,14 +1383,218 @@
             }
             &lt;/style&gt;
 
-            &lt;style&gt;#map {
-                position:absolute;
-                top:0;
-                bottom:0;
-                right:0;
-                left:0;
-                }
-            &lt;/style&gt;
+            &lt;style&gt;/*
+ * Glyphicons Halflings -- the icon font used by folium&#x27;s default Awesome Markers
+ * (Icon(prefix=&quot;glyphicon&quot;)). Extracted from Bootstrap 3&#x27;s glyphicon rules only.
+ *
+ * folium previously loaded netdna&#x27;s bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:&#x27;Glyphicons Halflings&#x27;;src:url(&#x27;https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot&#x27;);src:url(&#x27;https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix&#x27;) format(&#x27;embedded-opentype&#x27;),url(&#x27;https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff&#x27;) format(&#x27;woff&#x27;),url(&#x27;https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf&#x27;) format(&#x27;truetype&#x27;),url(&#x27;https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular&#x27;) format(&#x27;svg&#x27;);}.glyphicon{position:relative;top:1px;display:inline-block;font-family:&#x27;Glyphicons Halflings&#x27;;font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:&quot;\2a&quot;;}
+.glyphicon-plus:before{content:&quot;\2b&quot;;}
+.glyphicon-euro:before{content:&quot;\20ac&quot;;}
+.glyphicon-minus:before{content:&quot;\2212&quot;;}
+.glyphicon-cloud:before{content:&quot;\2601&quot;;}
+.glyphicon-envelope:before{content:&quot;\2709&quot;;}
+.glyphicon-pencil:before{content:&quot;\270f&quot;;}
+.glyphicon-glass:before{content:&quot;\e001&quot;;}
+.glyphicon-music:before{content:&quot;\e002&quot;;}
+.glyphicon-search:before{content:&quot;\e003&quot;;}
+.glyphicon-heart:before{content:&quot;\e005&quot;;}
+.glyphicon-star:before{content:&quot;\e006&quot;;}
+.glyphicon-star-empty:before{content:&quot;\e007&quot;;}
+.glyphicon-user:before{content:&quot;\e008&quot;;}
+.glyphicon-film:before{content:&quot;\e009&quot;;}
+.glyphicon-th-large:before{content:&quot;\e010&quot;;}
+.glyphicon-th:before{content:&quot;\e011&quot;;}
+.glyphicon-th-list:before{content:&quot;\e012&quot;;}
+.glyphicon-ok:before{content:&quot;\e013&quot;;}
+.glyphicon-remove:before{content:&quot;\e014&quot;;}
+.glyphicon-zoom-in:before{content:&quot;\e015&quot;;}
+.glyphicon-zoom-out:before{content:&quot;\e016&quot;;}
+.glyphicon-off:before{content:&quot;\e017&quot;;}
+.glyphicon-signal:before{content:&quot;\e018&quot;;}
+.glyphicon-cog:before{content:&quot;\e019&quot;;}
+.glyphicon-trash:before{content:&quot;\e020&quot;;}
+.glyphicon-home:before{content:&quot;\e021&quot;;}
+.glyphicon-file:before{content:&quot;\e022&quot;;}
+.glyphicon-time:before{content:&quot;\e023&quot;;}
+.glyphicon-road:before{content:&quot;\e024&quot;;}
+.glyphicon-download-alt:before{content:&quot;\e025&quot;;}
+.glyphicon-download:before{content:&quot;\e026&quot;;}
+.glyphicon-upload:before{content:&quot;\e027&quot;;}
+.glyphicon-inbox:before{content:&quot;\e028&quot;;}
+.glyphicon-play-circle:before{content:&quot;\e029&quot;;}
+.glyphicon-repeat:before{content:&quot;\e030&quot;;}
+.glyphicon-refresh:before{content:&quot;\e031&quot;;}
+.glyphicon-list-alt:before{content:&quot;\e032&quot;;}
+.glyphicon-flag:before{content:&quot;\e034&quot;;}
+.glyphicon-headphones:before{content:&quot;\e035&quot;;}
+.glyphicon-volume-off:before{content:&quot;\e036&quot;;}
+.glyphicon-volume-down:before{content:&quot;\e037&quot;;}
+.glyphicon-volume-up:before{content:&quot;\e038&quot;;}
+.glyphicon-qrcode:before{content:&quot;\e039&quot;;}
+.glyphicon-barcode:before{content:&quot;\e040&quot;;}
+.glyphicon-tag:before{content:&quot;\e041&quot;;}
+.glyphicon-tags:before{content:&quot;\e042&quot;;}
+.glyphicon-book:before{content:&quot;\e043&quot;;}
+.glyphicon-print:before{content:&quot;\e045&quot;;}
+.glyphicon-font:before{content:&quot;\e047&quot;;}
+.glyphicon-bold:before{content:&quot;\e048&quot;;}
+.glyphicon-italic:before{content:&quot;\e049&quot;;}
+.glyphicon-text-height:before{content:&quot;\e050&quot;;}
+.glyphicon-text-width:before{content:&quot;\e051&quot;;}
+.glyphicon-align-left:before{content:&quot;\e052&quot;;}
+.glyphicon-align-center:before{content:&quot;\e053&quot;;}
+.glyphicon-align-right:before{content:&quot;\e054&quot;;}
+.glyphicon-align-justify:before{content:&quot;\e055&quot;;}
+.glyphicon-list:before{content:&quot;\e056&quot;;}
+.glyphicon-indent-left:before{content:&quot;\e057&quot;;}
+.glyphicon-indent-right:before{content:&quot;\e058&quot;;}
+.glyphicon-facetime-video:before{content:&quot;\e059&quot;;}
+.glyphicon-picture:before{content:&quot;\e060&quot;;}
+.glyphicon-map-marker:before{content:&quot;\e062&quot;;}
+.glyphicon-adjust:before{content:&quot;\e063&quot;;}
+.glyphicon-tint:before{content:&quot;\e064&quot;;}
+.glyphicon-edit:before{content:&quot;\e065&quot;;}
+.glyphicon-share:before{content:&quot;\e066&quot;;}
+.glyphicon-check:before{content:&quot;\e067&quot;;}
+.glyphicon-move:before{content:&quot;\e068&quot;;}
+.glyphicon-step-backward:before{content:&quot;\e069&quot;;}
+.glyphicon-fast-backward:before{content:&quot;\e070&quot;;}
+.glyphicon-backward:before{content:&quot;\e071&quot;;}
+.glyphicon-play:before{content:&quot;\e072&quot;;}
+.glyphicon-pause:before{content:&quot;\e073&quot;;}
+.glyphicon-stop:before{content:&quot;\e074&quot;;}
+.glyphicon-forward:before{content:&quot;\e075&quot;;}
+.glyphicon-fast-forward:before{content:&quot;\e076&quot;;}
+.glyphicon-step-forward:before{content:&quot;\e077&quot;;}
+.glyphicon-eject:before{content:&quot;\e078&quot;;}
+.glyphicon-chevron-left:before{content:&quot;\e079&quot;;}
+.glyphicon-chevron-right:before{content:&quot;\e080&quot;;}
+.glyphicon-plus-sign:before{content:&quot;\e081&quot;;}
+.glyphicon-minus-sign:before{content:&quot;\e082&quot;;}
+.glyphicon-remove-sign:before{content:&quot;\e083&quot;;}
+.glyphicon-ok-sign:before{content:&quot;\e084&quot;;}
+.glyphicon-question-sign:before{content:&quot;\e085&quot;;}
+.glyphicon-info-sign:before{content:&quot;\e086&quot;;}
+.glyphicon-screenshot:before{content:&quot;\e087&quot;;}
+.glyphicon-remove-circle:before{content:&quot;\e088&quot;;}
+.glyphicon-ok-circle:before{content:&quot;\e089&quot;;}
+.glyphicon-ban-circle:before{content:&quot;\e090&quot;;}
+.glyphicon-arrow-left:before{content:&quot;\e091&quot;;}
+.glyphicon-arrow-right:before{content:&quot;\e092&quot;;}
+.glyphicon-arrow-up:before{content:&quot;\e093&quot;;}
+.glyphicon-arrow-down:before{content:&quot;\e094&quot;;}
+.glyphicon-share-alt:before{content:&quot;\e095&quot;;}
+.glyphicon-resize-full:before{content:&quot;\e096&quot;;}
+.glyphicon-resize-small:before{content:&quot;\e097&quot;;}
+.glyphicon-exclamation-sign:before{content:&quot;\e101&quot;;}
+.glyphicon-gift:before{content:&quot;\e102&quot;;}
+.glyphicon-leaf:before{content:&quot;\e103&quot;;}
+.glyphicon-eye-open:before{content:&quot;\e105&quot;;}
+.glyphicon-eye-close:before{content:&quot;\e106&quot;;}
+.glyphicon-warning-sign:before{content:&quot;\e107&quot;;}
+.glyphicon-plane:before{content:&quot;\e108&quot;;}
+.glyphicon-random:before{content:&quot;\e110&quot;;}
+.glyphicon-comment:before{content:&quot;\e111&quot;;}
+.glyphicon-magnet:before{content:&quot;\e112&quot;;}
+.glyphicon-chevron-up:before{content:&quot;\e113&quot;;}
+.glyphicon-chevron-down:before{content:&quot;\e114&quot;;}
+.glyphicon-retweet:before{content:&quot;\e115&quot;;}
+.glyphicon-shopping-cart:before{content:&quot;\e116&quot;;}
+.glyphicon-folder-close:before{content:&quot;\e117&quot;;}
+.glyphicon-folder-open:before{content:&quot;\e118&quot;;}
+.glyphicon-resize-vertical:before{content:&quot;\e119&quot;;}
+.glyphicon-resize-horizontal:before{content:&quot;\e120&quot;;}
+.glyphicon-hdd:before{content:&quot;\e121&quot;;}
+.glyphicon-bullhorn:before{content:&quot;\e122&quot;;}
+.glyphicon-certificate:before{content:&quot;\e124&quot;;}
+.glyphicon-thumbs-up:before{content:&quot;\e125&quot;;}
+.glyphicon-thumbs-down:before{content:&quot;\e126&quot;;}
+.glyphicon-hand-right:before{content:&quot;\e127&quot;;}
+.glyphicon-hand-left:before{content:&quot;\e128&quot;;}
+.glyphicon-hand-up:before{content:&quot;\e129&quot;;}
+.glyphicon-hand-down:before{content:&quot;\e130&quot;;}
+.glyphicon-circle-arrow-right:before{content:&quot;\e131&quot;;}
+.glyphicon-circle-arrow-left:before{content:&quot;\e132&quot;;}
+.glyphicon-circle-arrow-up:before{content:&quot;\e133&quot;;}
+.glyphicon-circle-arrow-down:before{content:&quot;\e134&quot;;}
+.glyphicon-globe:before{content:&quot;\e135&quot;;}
+.glyphicon-tasks:before{content:&quot;\e137&quot;;}
+.glyphicon-filter:before{content:&quot;\e138&quot;;}
+.glyphicon-fullscreen:before{content:&quot;\e140&quot;;}
+.glyphicon-dashboard:before{content:&quot;\e141&quot;;}
+.glyphicon-heart-empty:before{content:&quot;\e143&quot;;}
+.glyphicon-link:before{content:&quot;\e144&quot;;}
+.glyphicon-phone:before{content:&quot;\e145&quot;;}
+.glyphicon-usd:before{content:&quot;\e148&quot;;}
+.glyphicon-gbp:before{content:&quot;\e149&quot;;}
+.glyphicon-sort:before{content:&quot;\e150&quot;;}
+.glyphicon-sort-by-alphabet:before{content:&quot;\e151&quot;;}
+.glyphicon-sort-by-alphabet-alt:before{content:&quot;\e152&quot;;}
+.glyphicon-sort-by-order:before{content:&quot;\e153&quot;;}
+.glyphicon-sort-by-order-alt:before{content:&quot;\e154&quot;;}
+.glyphicon-sort-by-attributes:before{content:&quot;\e155&quot;;}
+.glyphicon-sort-by-attributes-alt:before{content:&quot;\e156&quot;;}
+.glyphicon-unchecked:before{content:&quot;\e157&quot;;}
+.glyphicon-expand:before{content:&quot;\e158&quot;;}
+.glyphicon-collapse-down:before{content:&quot;\e159&quot;;}
+.glyphicon-collapse-up:before{content:&quot;\e160&quot;;}
+.glyphicon-log-in:before{content:&quot;\e161&quot;;}
+.glyphicon-flash:before{content:&quot;\e162&quot;;}
+.glyphicon-log-out:before{content:&quot;\e163&quot;;}
+.glyphicon-new-window:before{content:&quot;\e164&quot;;}
+.glyphicon-record:before{content:&quot;\e165&quot;;}
+.glyphicon-save:before{content:&quot;\e166&quot;;}
+.glyphicon-open:before{content:&quot;\e167&quot;;}
+.glyphicon-saved:before{content:&quot;\e168&quot;;}
+.glyphicon-import:before{content:&quot;\e169&quot;;}
+.glyphicon-export:before{content:&quot;\e170&quot;;}
+.glyphicon-send:before{content:&quot;\e171&quot;;}
+.glyphicon-floppy-disk:before{content:&quot;\e172&quot;;}
+.glyphicon-floppy-saved:before{content:&quot;\e173&quot;;}
+.glyphicon-floppy-remove:before{content:&quot;\e174&quot;;}
+.glyphicon-floppy-save:before{content:&quot;\e175&quot;;}
+.glyphicon-floppy-open:before{content:&quot;\e176&quot;;}
+.glyphicon-credit-card:before{content:&quot;\e177&quot;;}
+.glyphicon-transfer:before{content:&quot;\e178&quot;;}
+.glyphicon-cutlery:before{content:&quot;\e179&quot;;}
+.glyphicon-header:before{content:&quot;\e180&quot;;}
+.glyphicon-compressed:before{content:&quot;\e181&quot;;}
+.glyphicon-earphone:before{content:&quot;\e182&quot;;}
+.glyphicon-phone-alt:before{content:&quot;\e183&quot;;}
+.glyphicon-tower:before{content:&quot;\e184&quot;;}
+.glyphicon-stats:before{content:&quot;\e185&quot;;}
+.glyphicon-sd-video:before{content:&quot;\e186&quot;;}
+.glyphicon-hd-video:before{content:&quot;\e187&quot;;}
+.glyphicon-subtitles:before{content:&quot;\e188&quot;;}
+.glyphicon-sound-stereo:before{content:&quot;\e189&quot;;}
+.glyphicon-sound-dolby:before{content:&quot;\e190&quot;;}
+.glyphicon-sound-5-1:before{content:&quot;\e191&quot;;}
+.glyphicon-sound-6-1:before{content:&quot;\e192&quot;;}
+.glyphicon-sound-7-1:before{content:&quot;\e193&quot;;}
+.glyphicon-copyright-mark:before{content:&quot;\e194&quot;;}
+.glyphicon-registration-mark:before{content:&quot;\e195&quot;;}
+.glyphicon-cloud-download:before{content:&quot;\e197&quot;;}
+.glyphicon-cloud-upload:before{content:&quot;\e198&quot;;}
+.glyphicon-tree-conifer:before{content:&quot;\e199&quot;;}
+.glyphicon-tree-deciduous:before{content:&quot;\e200&quot;;}
+.glyphicon-briefcase:before{content:&quot;\1f4bc&quot;;}
+.glyphicon-calendar:before{content:&quot;\1f4c5&quot;;}
+.glyphicon-pushpin:before{content:&quot;\1f4cc&quot;;}
+.glyphicon-paperclip:before{content:&quot;\1f4ce&quot;;}
+.glyphicon-camera:before{content:&quot;\1f4f7&quot;;}
+.glyphicon-lock:before{content:&quot;\1f512&quot;;}
+.glyphicon-bell:before{content:&quot;\1f514&quot;;}
+.glyphicon-bookmark:before{content:&quot;\1f516&quot;;}
+.glyphicon-fire:before{content:&quot;\1f525&quot;;}
+.glyphicon-wrench:before{content:&quot;\1f527&quot;;}
+&lt;/style&gt;
 
             &lt;script&gt;
                 L_NO_TOUCH = false;
@@ -1417,14 +1622,14 @@
 &lt;body&gt;
     
     
-            &lt;div class=&quot;folium-map&quot; id=&quot;map_bd4de9a50c219271e8ffe2f3e15a6bee&quot; &gt;&lt;/div&gt;
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_92120dd0cfc18eb9ca60d6f692b3c395&quot; &gt;&lt;/div&gt;
         
 &lt;/body&gt;
 &lt;script&gt;
     
     
-            var map_bd4de9a50c219271e8ffe2f3e15a6bee = L.map(
-                &quot;map_bd4de9a50c219271e8ffe2f3e15a6bee&quot;,
+            var map_92120dd0cfc18eb9ca60d6f692b3c395 = L.map(
+                &quot;map_92120dd0cfc18eb9ca60d6f692b3c395&quot;,
                 {
                     center: [48.8554341, 16.0489457],
                     crs: L.CRS.EPSG3857,
@@ -1436,13 +1641,13 @@
 
                 }
             );
-            L.control.scale().addTo(map_bd4de9a50c219271e8ffe2f3e15a6bee);
+            L.control.scale().addTo(map_92120dd0cfc18eb9ca60d6f692b3c395);
 
             
 
         
     
-            var tile_layer_0b2cbd7318b271955592950ad2ca0d57 = L.tileLayer(
+            var tile_layer_70b593a6e1bba03551492a8fbd3bf676 = L.tileLayer(
                 &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
                 {
   &quot;minZoom&quot;: 0,
@@ -1459,28 +1664,28 @@
             );
         
     
-            tile_layer_0b2cbd7318b271955592950ad2ca0d57.addTo(map_bd4de9a50c219271e8ffe2f3e15a6bee);
+            tile_layer_70b593a6e1bba03551492a8fbd3bf676.addTo(map_92120dd0cfc18eb9ca60d6f692b3c395);
         
     
-            map_bd4de9a50c219271e8ffe2f3e15a6bee.fitBounds(
+            map_92120dd0cfc18eb9ca60d6f692b3c395.fitBounds(
                 [[48.8554341, 16.0489457], [48.8554341, 16.0489457]],
                 {}
             );
         
     
-        function geo_json_70862ae3a6b147253278678814307a1d_styler(feature) {
+        function geo_json_ed48464108bb881592253bb99dd71336_styler(feature) {
             switch(feature.id) {
                 default:
                     return {&quot;fillOpacity&quot;: 0.5, &quot;weight&quot;: 2};
             }
         }
-        function geo_json_70862ae3a6b147253278678814307a1d_highlighter(feature) {
+        function geo_json_ed48464108bb881592253bb99dd71336_highlighter(feature) {
             switch(feature.id) {
                 default:
                     return {&quot;fillOpacity&quot;: 0.75};
             }
         }
-        function geo_json_70862ae3a6b147253278678814307a1d_pointToLayer(feature, latlng) {
+        function geo_json_ed48464108bb881592253bb99dd71336_pointToLayer(feature, latlng) {
             var opts = {
   &quot;stroke&quot;: true,
   &quot;color&quot;: &quot;#3388ff&quot;,
@@ -1498,46 +1703,53 @@
   &quot;radius&quot;: 2,
 };
             
-            let style = geo_json_70862ae3a6b147253278678814307a1d_styler(feature)
+            let style = geo_json_ed48464108bb881592253bb99dd71336_styler(feature)
             Object.assign(opts, style)
             
             return new L.CircleMarker(latlng, opts)
         }
 
-        function geo_json_70862ae3a6b147253278678814307a1d_onEachFeature(feature, layer) {
+        function geo_json_ed48464108bb881592253bb99dd71336_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== &quot;function&quot;) {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
 
             layer.on({
                 mouseout: function(e) {
                     if(typeof e.target.setStyle === &quot;function&quot;){
-                            geo_json_70862ae3a6b147253278678814307a1d.resetStyle(e.target);
+                            geo_json_ed48464108bb881592253bb99dd71336.resetStyle(e.target);
                     }
                 },
                 mouseover: function(e) {
                     if(typeof e.target.setStyle === &quot;function&quot;){
-                        const highlightStyle = geo_json_70862ae3a6b147253278678814307a1d_highlighter(e.target.feature)
+                        const highlightStyle = geo_json_ed48464108bb881592253bb99dd71336_highlighter(e.target.feature)
                         e.target.setStyle(highlightStyle);
                     }
                 },
             });
         };
-        var geo_json_70862ae3a6b147253278678814307a1d = L.geoJson(null, {
-                onEachFeature: geo_json_70862ae3a6b147253278678814307a1d_onEachFeature,
+        var geo_json_ed48464108bb881592253bb99dd71336 = L.geoJson(null, {
+                onEachFeature: geo_json_ed48464108bb881592253bb99dd71336_onEachFeature,
             
-                style: geo_json_70862ae3a6b147253278678814307a1d_styler,
-                pointToLayer: geo_json_70862ae3a6b147253278678814307a1d_pointToLayer,
+                style: geo_json_ed48464108bb881592253bb99dd71336_styler,
+                pointToLayer: geo_json_ed48464108bb881592253bb99dd71336_pointToLayer,
             ...{
 }
         });
 
-        function geo_json_70862ae3a6b147253278678814307a1d_add (data) {
-            geo_json_70862ae3a6b147253278678814307a1d
+        function geo_json_ed48464108bb881592253bb99dd71336_add (data) {
+            geo_json_ed48464108bb881592253bb99dd71336
                 .addData(data);
         }
-            geo_json_70862ae3a6b147253278678814307a1d_add({&quot;bbox&quot;: [16.0489457, 48.8554341, 16.0489457, 48.8554341], &quot;features&quot;: [{&quot;bbox&quot;: [16.0489457, 48.8554341, 16.0489457, 48.8554341], &quot;geometry&quot;: {&quot;coordinates&quot;: [16.0489457, 48.8554341], &quot;type&quot;: &quot;Point&quot;}, &quot;id&quot;: &quot;0&quot;, &quot;properties&quot;: {&quot;address&quot;: &quot;Znojmo, Jihomoravsk\u00fd kraj, \u010cesko&quot;}, &quot;type&quot;: &quot;Feature&quot;}], &quot;type&quot;: &quot;FeatureCollection&quot;});
+            geo_json_ed48464108bb881592253bb99dd71336_add({&quot;bbox&quot;: [16.0489457, 48.8554341, 16.0489457, 48.8554341], &quot;features&quot;: [{&quot;bbox&quot;: [16.0489457, 48.8554341, 16.0489457, 48.8554341], &quot;geometry&quot;: {&quot;coordinates&quot;: [16.0489457, 48.8554341], &quot;type&quot;: &quot;Point&quot;}, &quot;id&quot;: &quot;0&quot;, &quot;properties&quot;: {&quot;address&quot;: &quot;Znojmo, Jihomoravsk\u00fd kraj, \u010cesko&quot;}, &quot;type&quot;: &quot;Feature&quot;}], &quot;type&quot;: &quot;FeatureCollection&quot;});
 
         
     
-    geo_json_70862ae3a6b147253278678814307a1d.bindTooltip(
+    geo_json_ed48464108bb881592253bb99dd71336.bindTooltip(
     function(layer){
     let div = L.DomUtil.create(&#x27;div&#x27;);
     
@@ -1572,7 +1784,7 @@
 });
                      
     
-            geo_json_70862ae3a6b147253278678814307a1d.addTo(map_bd4de9a50c219271e8ffe2f3e15a6bee);
+            geo_json_ed48464108bb881592253bb99dd71336.addTo(map_92120dd0cfc18eb9ca60d6f692b3c395);
         
 &lt;/script&gt;
 &lt;/html&gt;" style="position:absolute;width:100%;height:100%;left:0;top:0;border:none !important;" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe></div></div></div></div>
@@ -1582,7 +1794,7 @@
 <h3 id="buildings">Buildings<a class="headerlink" href="#buildings" title="Link to this heading">¶</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span> <span class="o">=</span> <span class="n">osmnx</span><span class="o">.</span><span class="n">features_from_place</span><span class="p">(</span><span class="n">place</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;building&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span> <span class="o">=</span> <span class="n">osmnx</span><span class="o">.</span><span class="n">features_from_place</span><span class="p">(</span><span class="n">place</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="p">{</span><span class="s2">"building"</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
 <span class="n">buildings</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </code></pre></div>
 </div>
@@ -1618,6 +1830,7 @@
       <th>website</th>
       <th>amenity</th>
       <th>...</th>
+      <th>indoor_seating</th>
       <th>outdoor_seating</th>
       <th>branch</th>
       <th>monitoring:water_level</th>
@@ -1625,7 +1838,6 @@
       <th>self_service</th>
       <th>shelter_type</th>
       <th>bridge:support</th>
-      <th>construction</th>
       <th>bench</th>
       <th>type</th>
     </tr>
@@ -1779,7 +1991,7 @@
     </tr>
   </tbody>
 </table>
-<p>5 rows × 139 columns</p>
+<p>5 rows × 145 columns</p>
 </div></div></div>
 </div>
 <p>The OSM input may need a bit of cleaning to ensure only proper polygons are kept.</p>
@@ -1790,8 +2002,8 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>Polygon    12440
-Point          6
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>Polygon    12444
+Point          8
 Name: count, dtype: int64
 </code></pre></div>
 </div>
@@ -1799,7 +2011,7 @@ Name: count, dtype: int64
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span> <span class="o">=</span> <span class="n">buildings</span><span class="p">[</span><span class="n">buildings</span><span class="o">.</span><span class="n">geom_type</span> <span class="o">==</span> <span class="s2">&quot;Polygon&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span> <span class="o">=</span> <span class="n">buildings</span><span class="p">[</span><span class="n">buildings</span><span class="o">.</span><span class="n">geom_type</span> <span class="o">==</span> <span class="s2">"Polygon"</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
@@ -1807,7 +2019,7 @@ Name: count, dtype: int64
 <p>And we should re-project the data from WGS84 to the local projection in meters (momepy default values assume meters not feet or degrees). We will also drop unnecessary columns.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span> <span class="o">=</span> <span class="n">buildings</span><span class="p">[[</span><span class="s2">&quot;geometry&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="n">local_crs</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span> <span class="o">=</span> <span class="n">buildings</span><span class="p">[[</span><span class="s2">"geometry"</span><span class="p">]]</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="n">local_crs</span><span class="p">)</span>
 <span class="n">buildings</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </code></pre></div>
 </div>
@@ -1837,23 +2049,23 @@ Name: count, dtype: int64
   <tbody>
     <tr>
       <th>0</th>
-      <td>POLYGON ((-643052.212 -1193474.914, -643069.77...</td>
+      <td>POLYGON ((-643028.817 -1193458.476, -643052.21...</td>
     </tr>
     <tr>
       <th>1</th>
-      <td>POLYGON ((-642796.708 -1193674.586, -642795.74...</td>
+      <td>POLYGON ((-642796.975 -1193672.618, -642796.70...</td>
     </tr>
     <tr>
       <th>2</th>
-      <td>POLYGON ((-642960.567 -1193475.288, -642969.02...</td>
+      <td>POLYGON ((-642956.031 -1193472.98, -642960.567...</td>
     </tr>
     <tr>
       <th>3</th>
-      <td>POLYGON ((-642973.521 -1193481.346, -642960.58...</td>
+      <td>POLYGON ((-642986.16 -1193472.598, -642973.521...</td>
     </tr>
     <tr>
       <th>4</th>
-      <td>POLYGON ((-642972.411 -1193762.425, -642979.76...</td>
+      <td>POLYGON ((-642954.898 -1193755.404, -642972.41...</td>
     </tr>
   </tbody>
 </table>
@@ -1863,7 +2075,7 @@ Name: count, dtype: int64
 <p>Similar operations are done with streets.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">osm_graph</span> <span class="o">=</span> <span class="n">osmnx</span><span class="o">.</span><span class="n">graph_from_place</span><span class="p">(</span><span class="n">place</span><span class="p">,</span> <span class="n">network_type</span><span class="o">=</span><span class="s2">&quot;drive&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">osm_graph</span> <span class="o">=</span> <span class="n">osmnx</span><span class="o">.</span><span class="n">graph_from_place</span><span class="p">(</span><span class="n">place</span><span class="p">,</span> <span class="n">network_type</span><span class="o">=</span><span class="s2">"drive"</span><span class="p">)</span>
 <span class="n">osm_graph</span> <span class="o">=</span> <span class="n">osmnx</span><span class="o">.</span><span class="n">projection</span><span class="o">.</span><span class="n">project_graph</span><span class="p">(</span><span class="n">osm_graph</span><span class="p">,</span> <span class="n">to_crs</span><span class="o">=</span><span class="n">local_crs</span><span class="p">)</span>
 <span class="n">streets</span> <span class="o">=</span> <span class="n">osmnx</span><span class="o">.</span><span class="n">graph_to_gdfs</span><span class="p">(</span>
     <span class="n">osmnx</span><span class="o">.</span><span class="n">convert</span><span class="o">.</span><span class="n">to_undirected</span><span class="p">(</span><span class="n">osm_graph</span><span class="p">),</span>
@@ -2019,17 +2231,11 @@ Name: count, dtype: int64
 </table>
 </div></div></div>
 </div>
-<p>We can also do some preprocessing using momepy to ensure we have proper network topology.</p>
+<p>We can also do some preprocessing using <code class="docutils literal notranslate"><span class="pre">neatnet</span></code> to ensure we have proper network topology.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">streets</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">remove_false_nodes</span><span class="p">(</span><span class="n">streets</span><span class="p">)</span>
-<span class="n">streets</span> <span class="o">=</span> <span class="n">streets</span><span class="p">[[</span><span class="s2">&quot;geometry&quot;</span><span class="p">]]</span>
-</code></pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>/tmp/ipykernel_4117/2560506308.py:1: FutureWarning: `remove_false_nodes` is deprecated and will be removed in momepy 1.0. The function has been improved and moved to the `neatnet` package and can be used as `neatnet.remove_interstitial_nodes`. See https://uscuni.org/neatnet for details.
-  streets = momepy.remove_false_nodes(streets)
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">streets</span> <span class="o">=</span> <span class="n">neatnet</span><span class="o">.</span><span class="n">remove_interstitial_nodes</span><span class="p">(</span><span class="n">streets</span><span class="p">)</span>
+<span class="n">streets</span> <span class="o">=</span> <span class="n">streets</span><span class="p">[[</span><span class="s2">"geometry"</span><span class="p">]]</span>
 </code></pre></div>
 </div>
 </div>
@@ -2065,23 +2271,23 @@ Name: count, dtype: int64
   <tbody>
     <tr>
       <th>0</th>
-      <td>LINESTRING (-643229.639 -1192872.949, -643239....</td>
+      <td>LINESTRING (-645921.81 -1189946.86, -645925.72...</td>
     </tr>
     <tr>
       <th>1</th>
-      <td>LINESTRING (-643236.395 -1192790.304, -643236....</td>
+      <td>LINESTRING (-644343.131 -1193120.656, -644321....</td>
     </tr>
     <tr>
       <th>2</th>
-      <td>LINESTRING (-643291.344 -1192797.012, -643288....</td>
+      <td>LINESTRING (-643895.986 -1189684.968, -643818....</td>
     </tr>
     <tr>
       <th>3</th>
-      <td>LINESTRING (-643205.434 -1192921.533, -643219....</td>
+      <td>LINESTRING (-643412.558 -1192791.207, -643425....</td>
     </tr>
     <tr>
       <th>4</th>
-      <td>LINESTRING (-643229.639 -1192872.949, -643233....</td>
+      <td>LINESTRING (-643565.229 -1192730.522, -643611....</td>
     </tr>
   </tbody>
 </table>
@@ -2095,7 +2301,7 @@ Name: count, dtype: int64
 <p><img alt="tess" src="https://docs.momepy.org/v0.11.0/_images/user_guide_elements_tessellation_9_0.png" /></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">limit</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">buffered_limit</span><span class="p">(</span><span class="n">buildings</span><span class="p">,</span> <span class="s2">&quot;adaptive&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">limit</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">buffered_limit</span><span class="p">(</span><span class="n">buildings</span><span class="p">,</span> <span class="s2">"adaptive"</span><span class="p">)</span>
 
 <span class="n">tessellation</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">morphological_tessellation</span><span class="p">(</span><span class="n">buildings</span><span class="p">,</span> <span class="n">clip</span><span class="o">=</span><span class="n">limit</span><span class="p">)</span>
 </code></pre></div>
@@ -2110,12 +2316,11 @@ Name: count, dtype: int64
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>/tmp/ipykernel_4117/3509021287.py:1: UserWarning: Tessellation does not fully match buildings. 21 element(s) disappeared during generation. Index of the affected elements: Index([ 3976,  3986,  4195,  4203,  4206,  4233,  4237,  4238,  4242,  8508,
-        8735,  8987,  8998,  9020, 10418, 10634, 10635, 11202, 11416, 11417,
-       11421],
-      dtype=&#39;int64&#39;).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>/tmp/ipykernel_4144/3509021287.py:1: UserWarning: Tessellation does not fully match buildings. 20 element(s) disappeared during generation. Index of the affected elements: Index([ 3975,  3985,  4193,  4201,  4204,  4231,  4235,  4236,  4240,  8505,
+        8732,  8984,  8995,  9017, 10621, 10622, 11189, 11403, 11404, 11408],
+      dtype='int64').
   collapsed, _ = momepy.verify_tessellation(tessellation, buildings)
-/tmp/ipykernel_4117/3509021287.py:1: UserWarning: Tessellation contains MultiPolygon elements. Initial objects should  be edited. Index of affected elements: [52, 200, 260, 569, 572, 573, 583, 683, 834, 1387, 1670, 1675, 1676, 1680, 1682, 1688, 1697, 1732, 1741, 2367, 2910, 2941, 2956, 3195, 3801, 4190, 4682, 4739, 4939, 5127, 5181, 5479, 5685, 5784, 6026, 6129, 6356, 6363, 6368, 6399, 6544, 6570, 6627, 6952, 7165, 7213, 7230, 7356, 7357, 7358, 7359, 7360, 7362, 7363, 7364, 7365, 7367, 7369, 7370, 7373, 7374, 7375, 7376, 7457, 7459, 7460, 7465, 7707, 7809, 7936, 8397, 8405, 8416, 8418, 8504, 8733, 8869, 8906, 9414, 9427, 9441, 9566, 9757, 9808, 9820, 9945, 10012, 10039, 10165, 10271, 10456, 10606, 10945, 11000, 11212, 11409, 11672, 11722, 11813, 11966, 12218].
+/tmp/ipykernel_4144/3509021287.py:1: UserWarning: Tessellation contains MultiPolygon elements. Initial objects should  be edited. Index of affected elements: [52, 200, 260, 569, 572, 573, 583, 683, 834, 1263, 1387, 1669, 1674, 1675, 1679, 1681, 1687, 1696, 1731, 1740, 2366, 2909, 2940, 2955, 3194, 3800, 4188, 4396, 4680, 4737, 4937, 5125, 5179, 5476, 5682, 5781, 6023, 6126, 6353, 6360, 6365, 6396, 6541, 6567, 6624, 6949, 7162, 7210, 7227, 7353, 7354, 7355, 7356, 7357, 7359, 7360, 7361, 7362, 7364, 7366, 7367, 7370, 7371, 7372, 7373, 7454, 7456, 7457, 7462, 7704, 7806, 7933, 8394, 8402, 8413, 8415, 8501, 8730, 8866, 8903, 9411, 9424, 9438, 9563, 9754, 9805, 9817, 9942, 10036, 10162, 10268, 10443, 10593, 10932, 10987, 11170, 11199, 11396, 11659, 11709, 11800, 11953, 12205].
   collapsed, _ = momepy.verify_tessellation(tessellation, buildings)
 </code></pre></div>
 </div>
@@ -2125,7 +2330,7 @@ Name: count, dtype: int64
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span> <span class="o">=</span> <span class="n">buildings</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">collapsed</span><span class="p">)</span>
-<span class="n">limit</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">buffered_limit</span><span class="p">(</span><span class="n">buildings</span><span class="p">,</span> <span class="s2">&quot;adaptive&quot;</span><span class="p">)</span>
+<span class="n">limit</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">buffered_limit</span><span class="p">(</span><span class="n">buildings</span><span class="p">,</span> <span class="s2">"adaptive"</span><span class="p">)</span>
 <span class="n">tessellation</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">morphological_tessellation</span><span class="p">(</span><span class="n">buildings</span><span class="p">,</span> <span class="n">clip</span><span class="o">=</span><span class="n">limit</span><span class="p">)</span>
 </code></pre></div>
 </div>
@@ -2148,7 +2353,7 @@ Name: count, dtype: int64
 <p>Link unique IDs of streets to buildings and tessellation cells based on the nearest neighbor join.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;street_index&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">get_nearest_street</span><span class="p">(</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">"street_index"</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">get_nearest_street</span><span class="p">(</span>
     <span class="n">buildings</span><span class="p">,</span> <span class="n">streets</span><span class="p">,</span> <span class="n">max_distance</span><span class="o">=</span><span class="mi">100</span>
 <span class="p">)</span>
 <span class="n">buildings</span>
@@ -2181,28 +2386,28 @@ Name: count, dtype: int64
   <tbody>
     <tr>
       <th>0</th>
-      <td>POLYGON ((-643052.212 -1193474.914, -643069.77...</td>
-      <td>510.0</td>
+      <td>POLYGON ((-643028.817 -1193458.476, -643052.21...</td>
+      <td>541.0</td>
     </tr>
     <tr>
       <th>1</th>
-      <td>POLYGON ((-642796.708 -1193674.586, -642795.74...</td>
-      <td>375.0</td>
+      <td>POLYGON ((-642796.975 -1193672.618, -642796.70...</td>
+      <td>405.0</td>
     </tr>
     <tr>
       <th>2</th>
-      <td>POLYGON ((-642960.567 -1193475.288, -642969.02...</td>
-      <td>521.0</td>
+      <td>POLYGON ((-642956.031 -1193472.98, -642960.567...</td>
+      <td>552.0</td>
     </tr>
     <tr>
       <th>3</th>
-      <td>POLYGON ((-642973.521 -1193481.346, -642960.58...</td>
-      <td>521.0</td>
+      <td>POLYGON ((-642986.16 -1193472.598, -642973.521...</td>
+      <td>552.0</td>
     </tr>
     <tr>
       <th>4</th>
-      <td>POLYGON ((-642972.411 -1193762.425, -642979.76...</td>
-      <td>388.0</td>
+      <td>POLYGON ((-642954.898 -1193755.404, -642972.41...</td>
+      <td>419.0</td>
     </tr>
     <tr>
       <th>...</th>
@@ -2210,39 +2415,39 @@ Name: count, dtype: int64
       <td>...</td>
     </tr>
     <tr>
-      <th>12435</th>
-      <td>POLYGON ((-643183.871 -1193529.43, -643177.985...</td>
-      <td>993.0</td>
-    </tr>
-    <tr>
-      <th>12436</th>
-      <td>POLYGON ((-643140.981 -1193566.64, -643142.48 ...</td>
-      <td>500.0</td>
-    </tr>
-    <tr>
-      <th>12437</th>
-      <td>POLYGON ((-643098.488 -1193465.78, -643100.069...</td>
-      <td>504.0</td>
-    </tr>
-    <tr>
-      <th>12438</th>
-      <td>POLYGON ((-643128.167 -1193485.844, -643130.59...</td>
-      <td>504.0</td>
-    </tr>
-    <tr>
       <th>12439</th>
-      <td>POLYGON ((-643448.699 -1193200.507, -643451.89...</td>
-      <td>593.0</td>
+      <td>POLYGON ((-643292.057 -1194468.906, -643288.28...</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>12440</th>
+      <td>POLYGON ((-643249.622 -1194373.648, -643246.64...</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>12441</th>
+      <td>POLYGON ((-643310.653 -1194307.16, -643305.985...</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>12442</th>
+      <td>POLYGON ((-643400.314 -1194215.409, -643397.14...</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>12443</th>
+      <td>POLYGON ((-641735.602 -1193687.495, -641740.23...</td>
+      <td>224.0</td>
     </tr>
   </tbody>
 </table>
-<p>12419 rows × 2 columns</p>
+<p>12424 rows × 2 columns</p>
 </div></div></div>
 </div>
 <p>Aattach the network index to the tessellation as well.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">tessellation</span><span class="p">[</span><span class="s2">&quot;street_index&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;street_index&quot;</span><span class="p">]</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">tessellation</span><span class="p">[</span><span class="s2">"street_index"</span><span class="p">]</span> <span class="o">=</span> <span class="n">buildings</span><span class="p">[</span><span class="s2">"street_index"</span><span class="p">]</span>
 </code></pre></div>
 </div>
 </div>
@@ -2252,9 +2457,9 @@ Name: count, dtype: int64
 <h3 id="dimensions">Dimensions<a class="headerlink" href="#dimensions" title="Link to this heading">¶</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;building_area&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">buildings</span><span class="o">.</span><span class="n">area</span>
-<span class="n">tessellation</span><span class="p">[</span><span class="s2">&quot;tess_area&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tessellation</span><span class="o">.</span><span class="n">area</span>
-<span class="n">streets</span><span class="p">[</span><span class="s2">&quot;length&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">streets</span><span class="o">.</span><span class="n">length</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">"building_area"</span><span class="p">]</span> <span class="o">=</span> <span class="n">buildings</span><span class="o">.</span><span class="n">area</span>
+<span class="n">tessellation</span><span class="p">[</span><span class="s2">"tess_area"</span><span class="p">]</span> <span class="o">=</span> <span class="n">tessellation</span><span class="o">.</span><span class="n">area</span>
+<span class="n">streets</span><span class="p">[</span><span class="s2">"length"</span><span class="p">]</span> <span class="o">=</span> <span class="n">streets</span><span class="o">.</span><span class="n">length</span>
 </code></pre></div>
 </div>
 </div>
@@ -2262,10 +2467,10 @@ Name: count, dtype: int64
 <h3 id="shape">Shape<a class="headerlink" href="#shape" title="Link to this heading">¶</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;eri&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">equivalent_rectangular_index</span><span class="p">(</span><span class="n">buildings</span><span class="p">)</span>
-<span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;elongation&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">elongation</span><span class="p">(</span><span class="n">buildings</span><span class="p">)</span>
-<span class="n">tessellation</span><span class="p">[</span><span class="s2">&quot;convexity&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">convexity</span><span class="p">(</span><span class="n">tessellation</span><span class="p">)</span>
-<span class="n">streets</span><span class="p">[</span><span class="s2">&quot;linearity&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">linearity</span><span class="p">(</span><span class="n">streets</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">"eri"</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">equivalent_rectangular_index</span><span class="p">(</span><span class="n">buildings</span><span class="p">)</span>
+<span class="n">buildings</span><span class="p">[</span><span class="s2">"elongation"</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">elongation</span><span class="p">(</span><span class="n">buildings</span><span class="p">)</span>
+<span class="n">tessellation</span><span class="p">[</span><span class="s2">"convexity"</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">convexity</span><span class="p">(</span><span class="n">tessellation</span><span class="p">)</span>
+<span class="n">streets</span><span class="p">[</span><span class="s2">"linearity"</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">linearity</span><span class="p">(</span><span class="n">streets</span><span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
@@ -2274,8 +2479,8 @@ Name: count, dtype: int64
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
 
-<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;eri&quot;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;natural_breaks&quot;</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;elongation&quot;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;natural_breaks&quot;</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"eri"</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">"natural_breaks"</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"elongation"</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">"natural_breaks"</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
@@ -2283,15 +2488,15 @@ Name: count, dtype: int64
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/125d72cff481daad6a1cf3e2618db5348e7c668e97e3a23954e6ddb3fd44d26b.png" src="../_images/125d72cff481daad6a1cf3e2618db5348e7c668e97e3a23954e6ddb3fd44d26b.png" />
+<img alt="../_images/47845a76726d016a05a576360b439733d76c37ca66a16968375ac104135914a9.png" src="../_images/47845a76726d016a05a576360b439733d76c37ca66a16968375ac104135914a9.png" />
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
 
-<span class="n">tessellation</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;convexity&quot;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;natural_breaks&quot;</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">streets</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;linearity&quot;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;natural_breaks&quot;</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">tessellation</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"convexity"</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">"natural_breaks"</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">streets</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"linearity"</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">"natural_breaks"</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
@@ -2299,21 +2504,21 @@ Name: count, dtype: int64
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/f611c6dde2d5fd14663cca2890b4a40bc810ae79780b0696fb788642ee466986.png" src="../_images/f611c6dde2d5fd14663cca2890b4a40bc810ae79780b0696fb788642ee466986.png" />
+<img alt="../_images/dcf4371e98d28aa88961f1076bc2f9d6a8218532d39d30292923ee3c7334d2ee.png" src="../_images/dcf4371e98d28aa88961f1076bc2f9d6a8218532d39d30292923ee3c7334d2ee.png" />
 </div>
 </div>
 <h3 id="spatial-distribution">Spatial distribution<a class="headerlink" href="#spatial-distribution" title="Link to this heading">¶</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;shared_walls&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">shared_walls</span><span class="p">(</span><span class="n">buildings</span><span class="p">)</span> <span class="o">/</span> <span class="n">buildings</span><span class="o">.</span><span class="n">length</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">"shared_walls"</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">shared_walls</span><span class="p">(</span><span class="n">buildings</span><span class="p">)</span> <span class="o">/</span> <span class="n">buildings</span><span class="o">.</span><span class="n">length</span>
 <span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="s2">&quot;shared_walls&quot;</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;natural_breaks&quot;</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span>
+    <span class="s2">"shared_walls"</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">"natural_breaks"</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/0bee7ada5591700af9410cadf01ecc143985e25b1227f9bf05c89a9ab0140f52.png" src="../_images/0bee7ada5591700af9410cadf01ecc143985e25b1227f9bf05c89a9ab0140f52.png" />
+<img alt="../_images/49a21c3c17733c7e2c8f9eb5b9f57d1a947515cd1c3acd723be04487e595c59e.png" src="../_images/49a21c3c17733c7e2c8f9eb5b9f57d1a947515cd1c3acd723be04487e595c59e.png" />
 </div>
 </div>
 <p>Generate spatial graph using <code class="docutils literal notranslate"><span class="pre">libpysal</span></code>.</p>
@@ -2326,11 +2531,11 @@ Name: count, dtype: int64
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">tessellation</span><span class="p">[</span><span class="s2">&quot;neighbors&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">neighbors</span><span class="p">(</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">tessellation</span><span class="p">[</span><span class="s2">"neighbors"</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">neighbors</span><span class="p">(</span>
     <span class="n">tessellation</span><span class="p">,</span> <span class="n">queen_1</span><span class="p">,</span> <span class="n">weighted</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span>
-<span class="n">tessellation</span><span class="p">[</span><span class="s2">&quot;covered_area&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">queen_1</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="n">tessellation</span><span class="o">.</span><span class="n">area</span><span class="p">)[</span><span class="s2">&quot;sum&quot;</span><span class="p">]</span>
-<span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;neighbor_distance&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">neighbor_distance</span><span class="p">(</span><span class="n">buildings</span><span class="p">,</span> <span class="n">queen_1</span><span class="p">)</span>
+<span class="n">tessellation</span><span class="p">[</span><span class="s2">"covered_area"</span><span class="p">]</span> <span class="o">=</span> <span class="n">queen_1</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="n">tessellation</span><span class="o">.</span><span class="n">area</span><span class="p">)[</span><span class="s2">"sum"</span><span class="p">]</span>
+<span class="n">buildings</span><span class="p">[</span><span class="s2">"neighbor_distance"</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">neighbor_distance</span><span class="p">(</span><span class="n">buildings</span><span class="p">,</span> <span class="n">queen_1</span><span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
@@ -2340,10 +2545,10 @@ Name: count, dtype: int64
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
 
 <span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="s2">&quot;neighbor_distance&quot;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;natural_breaks&quot;</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span>
+    <span class="s2">"neighbor_distance"</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">"natural_breaks"</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span>
 <span class="n">tessellation</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="s2">&quot;covered_area&quot;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;natural_breaks&quot;</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span>
+    <span class="s2">"covered_area"</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">"natural_breaks"</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span>
 
 <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
@@ -2352,7 +2557,7 @@ Name: count, dtype: int64
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/372e2b0aa8c2d23ba3b66985a8e9322608384ca6b03520fa987d691be563d9d8.png" src="../_images/372e2b0aa8c2d23ba3b66985a8e9322608384ca6b03520fa987d691be563d9d8.png" />
+<img alt="../_images/af0ab4722c36ad36684f9410c77766e1b980bbe62c8673a131f32554e40581af.png" src="../_images/af0ab4722c36ad36684f9410c77766e1b980bbe62c8673a131f32554e40581af.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -2360,15 +2565,15 @@ Name: count, dtype: int64
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">queen_3</span> <span class="o">=</span> <span class="n">queen_1</span><span class="o">.</span><span class="n">higher_order</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">buildings_q1</span> <span class="o">=</span> <span class="n">graph</span><span class="o">.</span><span class="n">Graph</span><span class="o">.</span><span class="n">build_contiguity</span><span class="p">(</span><span class="n">buildings</span><span class="p">,</span> <span class="n">rook</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
-<span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;interbuilding_distance&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">mean_interbuilding_distance</span><span class="p">(</span>
+<span class="n">buildings</span><span class="p">[</span><span class="s2">"interbuilding_distance"</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">mean_interbuilding_distance</span><span class="p">(</span>
     <span class="n">buildings</span><span class="p">,</span> <span class="n">queen_1</span><span class="p">,</span> <span class="n">queen_3</span>
 <span class="p">)</span>
-<span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;adjacency&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">building_adjacency</span><span class="p">(</span><span class="n">buildings_q1</span><span class="p">,</span> <span class="n">queen_3</span><span class="p">)</span>
+<span class="n">buildings</span><span class="p">[</span><span class="s2">"adjacency"</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">building_adjacency</span><span class="p">(</span><span class="n">buildings_q1</span><span class="p">,</span> <span class="n">queen_3</span><span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>/home/runner/micromamba/envs/documentation/lib/python3.14/site-packages/momepy/distribution.py:377: RuntimeWarning: invalid value encountered in scalar divide
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>/home/runner/micromamba/envs/documentation/lib/python3.15/site-packages/momepy/distribution.py:377: RuntimeWarning: invalid value encountered in scalar divide
   mean_distances[i] = sub_matrix.sum() / sub_matrix.nnz
 </code></pre></div>
 </div>
@@ -2379,9 +2584,9 @@ Name: count, dtype: int64
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
 
 <span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="s2">&quot;interbuilding_distance&quot;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;natural_breaks&quot;</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span>
+    <span class="s2">"interbuilding_distance"</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">"natural_breaks"</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span>
-<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;adjacency&quot;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;natural_breaks&quot;</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"adjacency"</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">"natural_breaks"</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
@@ -2389,7 +2594,7 @@ Name: count, dtype: int64
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/4b25487a906719e5e0db2f12f9a53a463d10b28acd6603c2fa156dd9266f5af5.png" src="../_images/4b25487a906719e5e0db2f12f9a53a463d10b28acd6603c2fa156dd9266f5af5.png" />
+<img alt="../_images/b2060ca9e245860b750f91746b5c4557b49025a64aaf316355e7aa0955ffa9eb.png" src="../_images/b2060ca9e245860b750f91746b5c4557b49025a64aaf316355e7aa0955ffa9eb.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -2404,9 +2609,9 @@ Name: count, dtype: int64
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
 
-<span class="n">streets</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;width&quot;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;natural_breaks&quot;</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">streets</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;width_deviation&quot;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;natural_breaks&quot;</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">streets</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;openness&quot;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;natural_breaks&quot;</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">streets</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"width"</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">"natural_breaks"</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">streets</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"width_deviation"</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">"natural_breaks"</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">streets</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"openness"</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">"natural_breaks"</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
@@ -2415,21 +2620,21 @@ Name: count, dtype: int64
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/c0e03c3b6b0c5d386f94bbf1beadf950933cbc99fc2cf1a09e9203947c7b9434.png" src="../_images/c0e03c3b6b0c5d386f94bbf1beadf950933cbc99fc2cf1a09e9203947c7b9434.png" />
+<img alt="../_images/d414d93db6557b3b5f3aed0454d4f1790e37bbd6ddc8739ec997dca63e33e4f7.png" src="../_images/d414d93db6557b3b5f3aed0454d4f1790e37bbd6ddc8739ec997dca63e33e4f7.png" />
 </div>
 </div>
 <h3 id="intensity">Intensity<a class="headerlink" href="#intensity" title="Link to this heading">¶</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">tessellation</span><span class="p">[</span><span class="s2">&quot;car&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">buildings</span><span class="o">.</span><span class="n">area</span> <span class="o">/</span> <span class="n">tessellation</span><span class="o">.</span><span class="n">area</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">tessellation</span><span class="p">[</span><span class="s2">"car"</span><span class="p">]</span> <span class="o">=</span> <span class="n">buildings</span><span class="o">.</span><span class="n">area</span> <span class="o">/</span> <span class="n">tessellation</span><span class="o">.</span><span class="n">area</span>
 <span class="n">tessellation</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="s2">&quot;car&quot;</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span>
+    <span class="s2">"car"</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/fd2754ab204329e54c190086b2dd56f5553cf8f603b76d6edef860651fa297a3.png" src="../_images/fd2754ab204329e54c190086b2dd56f5553cf8f603b76d6edef860651fa297a3.png" />
+<img alt="../_images/301d528a6f6b3f7f6582217087858065a666ed63c2766fff1bdc34e3ee57a5dd.png" src="../_images/301d528a6f6b3f7f6582217087858065a666ed63c2766fff1bdc34e3ee57a5dd.png" />
 </div>
 </div>
 <h3 id="connectivity">Connectivity<a class="headerlink" href="#connectivity" title="Link to this heading">¶</a></h3>
@@ -2437,32 +2642,32 @@ Name: count, dtype: int64
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">graph</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">gdf_to_nx</span><span class="p">(</span><span class="n">streets</span><span class="p">)</span>
 <span class="n">graph</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">node_degree</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
-<span class="n">graph</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">closeness_centrality</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="s2">&quot;mm_len&quot;</span><span class="p">)</span>
-<span class="n">graph</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">meshedness</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="s2">&quot;mm_len&quot;</span><span class="p">)</span>
+<span class="n">graph</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">closeness_centrality</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="s2">"mm_len"</span><span class="p">)</span>
+<span class="n">graph</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">meshedness</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="s2">"mm_len"</span><span class="p">)</span>
 <span class="n">nodes</span><span class="p">,</span> <span class="n">edges</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">nx_to_gdf</span><span class="p">(</span><span class="n">graph</span><span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<script type="application/vnd.jupyter.widget-view+json">{"version_major": 2, "version_minor": 0, "model_id": "1368b3557375445798c13396f1b444dc"}</script><script type="application/vnd.jupyter.widget-view+json">{"version_major": 2, "version_minor": 0, "model_id": "6dba661b092d4d68b233d35ee058a6f7"}</script></div>
+<script type="application/vnd.jupyter.widget-view+json">{"version_major": 2, "version_minor": 0, "model_id": "f5fe10bebefa476e93ef29dc1d346fbe"}</script><script type="application/vnd.jupyter.widget-view+json">{"version_major": 2, "version_minor": 0, "model_id": "cea9bf70e1514783b220526f61a570b2"}</script></div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
 
 <span class="n">nodes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="s2">&quot;degree&quot;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;natural_breaks&quot;</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">1</span>
+    <span class="s2">"degree"</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">"natural_breaks"</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">1</span>
 <span class="p">)</span>
 <span class="n">nodes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="s2">&quot;closeness&quot;</span><span class="p">,</span>
+    <span class="s2">"closeness"</span><span class="p">,</span>
     <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-    <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;natural_breaks&quot;</span><span class="p">,</span>
+    <span class="n">scheme</span><span class="o">=</span><span class="s2">"natural_breaks"</span><span class="p">,</span>
     <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">markersize</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-    <span class="n">legend_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;fmt&quot;</span><span class="p">:</span> <span class="s2">&quot;</span><span class="si">{:.6f}</span><span class="s2">&quot;</span><span class="p">},</span>
+    <span class="n">legend_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">"fmt"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{:.6f}</span><span class="s2">"</span><span class="p">},</span>
 <span class="p">)</span>
 <span class="n">nodes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="s2">&quot;meshedness&quot;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;natural_breaks&quot;</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">1</span>
+    <span class="s2">"meshedness"</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">"natural_breaks"</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">1</span>
 <span class="p">)</span>
 
 <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
@@ -2472,18 +2677,18 @@ Name: count, dtype: int64
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>/home/runner/micromamba/envs/documentation/lib/python3.14/site-packages/mapclassify/classifiers.py:689: UserWarning: Not enough unique values in array to form 5 classes. Setting k to 4.
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>/home/runner/micromamba/envs/documentation/lib/python3.15/site-packages/mapclassify/classifiers.py:689: UserWarning: Not enough unique values in array to form 5 classes. Setting k to 4.
   self._classify()
 </code></pre></div>
 </div>
-<img alt="../_images/8b68d03a401eb46fbee953c4069409ab6859fdbda005b01d77d747f7187e3dbb.png" src="../_images/8b68d03a401eb46fbee953c4069409ab6859fdbda005b01d77d747f7187e3dbb.png" />
+<img alt="../_images/f64c9d7e5576f7b4311f64e28155c20de4ff3467db51713af5507129d30314eb.png" src="../_images/f64c9d7e5576f7b4311f64e28155c20de4ff3467db51713af5507129d30314eb.png" />
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;edge_index&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">get_nearest_street</span><span class="p">(</span><span class="n">buildings</span><span class="p">,</span> <span class="n">edges</span><span class="p">)</span>
-<span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;node_index&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">get_nearest_node</span><span class="p">(</span>
-    <span class="n">buildings</span><span class="p">,</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;edge_index&quot;</span><span class="p">]</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">buildings</span><span class="p">[</span><span class="s2">"edge_index"</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">get_nearest_street</span><span class="p">(</span><span class="n">buildings</span><span class="p">,</span> <span class="n">edges</span><span class="p">)</span>
+<span class="n">buildings</span><span class="p">[</span><span class="s2">"node_index"</span><span class="p">]</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">get_nearest_node</span><span class="p">(</span>
+    <span class="n">buildings</span><span class="p">,</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">buildings</span><span class="p">[</span><span class="s2">"edge_index"</span><span class="p">]</span>
 <span class="p">)</span>
 </code></pre></div>
 </div>
@@ -2528,17 +2733,17 @@ Name: count, dtype: int64
     <tr>
       <th>0</th>
       <td>POLYGON ((-643027.254 -1193482.952, -643031.14...</td>
-      <td>510.0</td>
+      <td>541.0</td>
       <td>1570.760719</td>
       <td>0.944061</td>
       <td>0.049921</td>
-      <td>4612.850094</td>
+      <td>4612.792374</td>
       <td>0.490475</td>
     </tr>
     <tr>
       <th>1</th>
       <td>POLYGON ((-642853.179 -1193723.748, -642853.77...</td>
-      <td>375.0</td>
+      <td>405.0</td>
       <td>4683.653933</td>
       <td>0.886292</td>
       <td>0.042576</td>
@@ -2548,7 +2753,7 @@ Name: count, dtype: int64
     <tr>
       <th>2</th>
       <td>POLYGON ((-642983.939 -1193470.454, -642981.28...</td>
-      <td>521.0</td>
+      <td>552.0</td>
       <td>677.122280</td>
       <td>0.855853</td>
       <td>0.067580</td>
@@ -2558,7 +2763,7 @@ Name: count, dtype: int64
     <tr>
       <th>3</th>
       <td>POLYGON ((-642989.083 -1193506.476, -642990.21...</td>
-      <td>521.0</td>
+      <td>552.0</td>
       <td>1289.763991</td>
       <td>0.918215</td>
       <td>0.057808</td>
@@ -2568,7 +2773,7 @@ Name: count, dtype: int64
     <tr>
       <th>4</th>
       <td>POLYGON ((-642981.974 -1193756.089, -642982.16...</td>
-      <td>388.0</td>
+      <td>419.0</td>
       <td>1110.536283</td>
       <td>0.824523</td>
       <td>0.072330</td>
@@ -2620,22 +2825,22 @@ Name: count, dtype: int64
   <tbody>
     <tr>
       <th>0</th>
-      <td>POLYGON ((-643052.212 -1193474.914, -643069.77...</td>
-      <td>510.0</td>
+      <td>POLYGON ((-643028.817 -1193458.476, -643052.21...</td>
+      <td>541.0</td>
       <td>770.419570</td>
       <td>0.742491</td>
       <td>0.971708</td>
       <td>0.000000</td>
       <td>7.533535</td>
-      <td>4.062282</td>
+      <td>4.071263</td>
       <td>0.303030</td>
-      <td>707.0</td>
-      <td>428.0</td>
+      <td>736.0</td>
+      <td>449.0</td>
     </tr>
     <tr>
       <th>1</th>
-      <td>POLYGON ((-642796.708 -1193674.586, -642795.74...</td>
-      <td>375.0</td>
+      <td>POLYGON ((-642796.975 -1193672.618, -642796.70...</td>
+      <td>405.0</td>
       <td>1830.570622</td>
       <td>0.544350</td>
       <td>0.850052</td>
@@ -2643,13 +2848,13 @@ Name: count, dtype: int64
       <td>15.770806</td>
       <td>9.982065</td>
       <td>0.352941</td>
-      <td>229.0</td>
-      <td>123.0</td>
+      <td>335.0</td>
+      <td>171.0</td>
     </tr>
     <tr>
       <th>2</th>
-      <td>POLYGON ((-642960.567 -1193475.288, -642969.02...</td>
-      <td>521.0</td>
+      <td>POLYGON ((-642956.031 -1193472.98, -642960.567...</td>
+      <td>552.0</td>
       <td>532.527489</td>
       <td>0.646696</td>
       <td>0.629207</td>
@@ -2657,13 +2862,13 @@ Name: count, dtype: int64
       <td>1.894416</td>
       <td>5.967325</td>
       <td>0.310345</td>
-      <td>577.0</td>
-      <td>331.0</td>
+      <td>630.0</td>
+      <td>360.0</td>
     </tr>
     <tr>
       <th>3</th>
-      <td>POLYGON ((-642973.521 -1193481.346, -642960.58...</td>
-      <td>521.0</td>
+      <td>POLYGON ((-642986.16 -1193472.598, -642973.521...</td>
+      <td>552.0</td>
       <td>765.313279</td>
       <td>0.630997</td>
       <td>0.734407</td>
@@ -2671,13 +2876,13 @@ Name: count, dtype: int64
       <td>4.253296</td>
       <td>4.196014</td>
       <td>0.225000</td>
-      <td>577.0</td>
-      <td>435.0</td>
+      <td>630.0</td>
+      <td>455.0</td>
     </tr>
     <tr>
       <th>4</th>
-      <td>POLYGON ((-642972.411 -1193762.425, -642979.76...</td>
-      <td>388.0</td>
+      <td>POLYGON ((-642954.898 -1193755.404, -642972.41...</td>
+      <td>419.0</td>
       <td>831.023404</td>
       <td>0.618086</td>
       <td>0.273948</td>
@@ -2685,8 +2890,8 @@ Name: count, dtype: int64
       <td>4.196437</td>
       <td>6.480408</td>
       <td>0.268293</td>
-      <td>582.0</td>
-      <td>338.0</td>
+      <td>42.0</td>
+      <td>366.0</td>
     </tr>
   </tbody>
 </table>
@@ -2694,20 +2899,20 @@ Name: count, dtype: int64
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">tessellation</span><span class="p">[</span><span class="n">buildings</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s2">&quot;geometry&quot;</span><span class="p">,</span> <span class="s2">&quot;street_index&quot;</span><span class="p">])]</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="n">buildings</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;geometry&quot;</span><span class="p">,</span> <span class="s2">&quot;street_index&quot;</span><span class="p">])</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">tessellation</span><span class="p">[</span><span class="n">buildings</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s2">"geometry"</span><span class="p">,</span> <span class="s2">"street_index"</span><span class="p">])]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">buildings</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"geometry"</span><span class="p">,</span> <span class="s2">"street_index"</span><span class="p">])</span>
 <span class="p">)</span>
 <span class="n">merged</span> <span class="o">=</span> <span class="n">tessellation</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
-    <span class="n">edges</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">&quot;geometry&quot;</span><span class="p">),</span>
-    <span class="n">left_on</span><span class="o">=</span><span class="s2">&quot;edge_index&quot;</span><span class="p">,</span>
+    <span class="n">edges</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"geometry"</span><span class="p">),</span>
+    <span class="n">left_on</span><span class="o">=</span><span class="s2">"edge_index"</span><span class="p">,</span>
     <span class="n">right_index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">,</span>
+    <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">merged</span> <span class="o">=</span> <span class="n">merged</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
-    <span class="n">nodes</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">&quot;geometry&quot;</span><span class="p">),</span>
-    <span class="n">left_on</span><span class="o">=</span><span class="s2">&quot;node_index&quot;</span><span class="p">,</span>
+    <span class="n">nodes</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"geometry"</span><span class="p">),</span>
+    <span class="n">left_on</span><span class="o">=</span><span class="s2">"node_index"</span><span class="p">,</span>
     <span class="n">right_index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">,</span>
+    <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
 </div>
@@ -2720,13 +2925,13 @@ Name: count, dtype: int64
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>Index([&#39;geometry&#39;, &#39;street_index&#39;, &#39;tess_area&#39;, &#39;convexity&#39;, &#39;neighbors&#39;,
-       &#39;covered_area&#39;, &#39;car&#39;, &#39;building_area&#39;, &#39;eri&#39;, &#39;elongation&#39;,
-       &#39;shared_walls&#39;, &#39;neighbor_distance&#39;, &#39;interbuilding_distance&#39;,
-       &#39;adjacency&#39;, &#39;edge_index&#39;, &#39;node_index&#39;, &#39;length&#39;, &#39;linearity&#39;, &#39;width&#39;,
-       &#39;openness&#39;, &#39;width_deviation&#39;, &#39;mm_len&#39;, &#39;node_start&#39;, &#39;node_end&#39;, &#39;x&#39;,
-       &#39;y&#39;, &#39;degree&#39;, &#39;closeness&#39;, &#39;meshedness&#39;, &#39;nodeID&#39;],
-      dtype=&#39;str&#39;)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>Index(['geometry', 'street_index', 'tess_area', 'convexity', 'neighbors',
+       'covered_area', 'car', 'building_area', 'eri', 'elongation',
+       'shared_walls', 'neighbor_distance', 'interbuilding_distance',
+       'adjacency', 'edge_index', 'node_index', 'length', 'linearity', 'width',
+       'openness', 'width_deviation', 'mm_len', 'node_start', 'node_end', 'x',
+       'y', 'degree', 'closeness', 'meshedness', 'nodeID'],
+      dtype='str')
 </code></pre></div>
 </div>
 </div>
@@ -2738,18 +2943,18 @@ Name: count, dtype: int64
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">percentiles</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">merged</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span>
     <span class="p">[</span>
-        <span class="s2">&quot;street_index&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;node_index&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;edge_index&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;nodeID&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;mm_len&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;node_start&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;node_end&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;geometry&quot;</span><span class="p">,</span>
+        <span class="s2">"street_index"</span><span class="p">,</span>
+        <span class="s2">"node_index"</span><span class="p">,</span>
+        <span class="s2">"edge_index"</span><span class="p">,</span>
+        <span class="s2">"nodeID"</span><span class="p">,</span>
+        <span class="s2">"mm_len"</span><span class="p">,</span>
+        <span class="s2">"node_start"</span><span class="p">,</span>
+        <span class="s2">"node_end"</span><span class="p">,</span>
+        <span class="s2">"geometry"</span><span class="p">,</span>
     <span class="p">]</span>
 <span class="p">):</span>
     <span class="n">perc</span> <span class="o">=</span> <span class="n">momepy</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">merged</span><span class="p">[</span><span class="n">column</span><span class="p">],</span> <span class="n">queen_3</span><span class="p">)</span>
-    <span class="n">perc</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">column</span><span class="si">}</span><span class="s2">_&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">perc</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
+    <span class="n">perc</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">column</span><span class="si">}</span><span class="s2">_"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">perc</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
     <span class="n">percentiles</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">perc</span><span class="p">)</span>
 </code></pre></div>
 </div>
@@ -2832,25 +3037,25 @@ Name: count, dtype: int64
     <tr>
       <th>0</th>
       <td>232.818191</td>
-      <td>328.459657</td>
-      <td>530.088197</td>
+      <td>278.629962</td>
+      <td>487.296308</td>
       <td>0.858216</td>
-      <td>0.893274</td>
+      <td>0.889703</td>
       <td>0.955865</td>
-      <td>0.065174</td>
-      <td>0.073930</td>
-      <td>0.083907</td>
+      <td>0.065223</td>
+      <td>0.075078</td>
+      <td>0.086517</td>
       <td>2023.547812</td>
       <td>...</td>
       <td>-1.193414e+06</td>
       <td>3.0</td>
       <td>3.0</td>
       <td>3.0</td>
-      <td>0.000131</td>
+      <td>0.000130</td>
       <td>0.000181</td>
-      <td>0.000182</td>
-      <td>0.164179</td>
-      <td>0.186511</td>
+      <td>0.000184</td>
+      <td>0.169046</td>
+      <td>0.184615</td>
       <td>0.215686</td>
     </tr>
     <tr>
@@ -2870,11 +3075,11 @@ Name: count, dtype: int64
       <td>3.0</td>
       <td>3.0</td>
       <td>4.0</td>
-      <td>0.000138</td>
+      <td>0.000142</td>
       <td>0.000154</td>
-      <td>0.000157</td>
-      <td>0.123288</td>
-      <td>0.138462</td>
+      <td>0.000163</td>
+      <td>0.120000</td>
+      <td>0.134328</td>
       <td>0.156863</td>
     </tr>
     <tr>
@@ -2894,9 +3099,9 @@ Name: count, dtype: int64
       <td>3.0</td>
       <td>3.0</td>
       <td>3.0</td>
-      <td>0.000131</td>
+      <td>0.000130</td>
       <td>0.000179</td>
-      <td>0.000181</td>
+      <td>0.000180</td>
       <td>0.184615</td>
       <td>0.215686</td>
       <td>0.215686</td>
@@ -2918,10 +3123,10 @@ Name: count, dtype: int64
       <td>3.0</td>
       <td>3.0</td>
       <td>3.0</td>
-      <td>0.000131</td>
+      <td>0.000130</td>
       <td>0.000179</td>
-      <td>0.000181</td>
-      <td>0.169014</td>
+      <td>0.000180</td>
+      <td>0.176589</td>
       <td>0.215686</td>
       <td>0.215686</td>
     </tr>
@@ -2942,12 +3147,12 @@ Name: count, dtype: int64
       <td>3.0</td>
       <td>4.0</td>
       <td>4.0</td>
-      <td>0.000138</td>
-      <td>0.000157</td>
-      <td>0.000173</td>
-      <td>0.123288</td>
-      <td>0.138462</td>
-      <td>0.140845</td>
+      <td>0.000144</td>
+      <td>0.000163</td>
+      <td>0.000182</td>
+      <td>0.120000</td>
+      <td>0.134328</td>
+      <td>0.136986</td>
     </tr>
   </tbody>
 </table>
@@ -2959,11 +3164,11 @@ Name: count, dtype: int64
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
 
-<span class="n">tessellation</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;convexity&quot;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;natural_breaks&quot;</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">tessellation</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"convexity"</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">scheme</span><span class="o">=</span><span class="s2">"natural_breaks"</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">merged</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="n">percentiles_joined</span><span class="p">[</span><span class="s2">&quot;convexity_50&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+    <span class="n">percentiles_joined</span><span class="p">[</span><span class="s2">"convexity_50"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
     <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-    <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;natural_breaks&quot;</span><span class="p">,</span>
+    <span class="n">scheme</span><span class="o">=</span><span class="s2">"natural_breaks"</span><span class="p">,</span>
     <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span>
 
@@ -2973,7 +3178,7 @@ Name: count, dtype: int64
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/dd483bfc495bd83b57b095d264116eb06f314d768dffe20b48058cd3e7763a1d.png" src="../_images/dd483bfc495bd83b57b095d264116eb06f314d768dffe20b48058cd3e7763a1d.png" />
+<img alt="../_images/b9eb18e3db7372840e5eacc21a5e4c87e7bbede49f85348f96d42ce5d07df41a.png" src="../_images/b9eb18e3db7372840e5eacc21a5e4c87e7bbede49f85348f96d42ce5d07df41a.png" />
 </div>
 </div>
 <h2 id="clustering">Clustering<a class="headerlink" href="#clustering" title="Link to this heading">¶</a></h2>
@@ -3057,123 +3262,123 @@ Name: count, dtype: int64
   <tbody>
     <tr>
       <th>0</th>
-      <td>-0.415927</td>
-      <td>-0.592592</td>
-      <td>-0.729011</td>
-      <td>-1.311064</td>
-      <td>-2.453012</td>
-      <td>-1.794598</td>
-      <td>2.357465</td>
-      <td>1.558687</td>
-      <td>0.804859</td>
-      <td>-0.713564</td>
+      <td>-0.415346</td>
+      <td>-0.638655</td>
+      <td>-0.751840</td>
+      <td>-1.321631</td>
+      <td>-2.627645</td>
+      <td>-1.844612</td>
+      <td>2.365358</td>
+      <td>1.630687</td>
+      <td>0.913565</td>
+      <td>-0.711457</td>
       <td>...</td>
-      <td>-0.002149</td>
-      <td>0.566409</td>
-      <td>0.248243</td>
-      <td>-0.088550</td>
-      <td>1.188635</td>
-      <td>1.641992</td>
-      <td>1.271936</td>
-      <td>0.964513</td>
-      <td>0.894015</td>
-      <td>0.743085</td>
+      <td>-0.004817</td>
+      <td>0.566874</td>
+      <td>0.248154</td>
+      <td>-0.088630</td>
+      <td>1.178760</td>
+      <td>1.629582</td>
+      <td>1.291422</td>
+      <td>1.029156</td>
+      <td>0.880531</td>
+      <td>0.747276</td>
     </tr>
     <tr>
       <th>1</th>
-      <td>-0.406567</td>
-      <td>-0.410685</td>
-      <td>-0.575785</td>
-      <td>-0.923592</td>
-      <td>-1.645335</td>
-      <td>-0.680617</td>
-      <td>0.668655</td>
-      <td>0.332755</td>
-      <td>0.624194</td>
-      <td>-0.570478</td>
+      <td>-0.405934</td>
+      <td>-0.410894</td>
+      <td>-0.576475</td>
+      <td>-0.931428</td>
+      <td>-1.669765</td>
+      <td>-0.703526</td>
+      <td>0.667356</td>
+      <td>0.330670</td>
+      <td>0.623630</td>
+      <td>-0.568394</td>
       <td>...</td>
-      <td>-0.113366</td>
-      <td>0.566409</td>
-      <td>0.248243</td>
-      <td>1.385582</td>
-      <td>1.320722</td>
-      <td>1.190898</td>
-      <td>0.882096</td>
-      <td>0.490292</td>
-      <td>0.398047</td>
-      <td>0.261036</td>
+      <td>-0.116560</td>
+      <td>0.566874</td>
+      <td>0.248154</td>
+      <td>1.390053</td>
+      <td>1.404502</td>
+      <td>1.180946</td>
+      <td>0.972480</td>
+      <td>0.458700</td>
+      <td>0.360519</td>
+      <td>0.264855</td>
     </tr>
     <tr>
       <th>2</th>
-      <td>-0.509738</td>
-      <td>-0.604683</td>
-      <td>-0.672829</td>
-      <td>-1.057597</td>
-      <td>-1.690781</td>
-      <td>-1.109742</td>
-      <td>1.412822</td>
-      <td>1.127714</td>
-      <td>0.792415</td>
-      <td>-0.599774</td>
+      <td>-0.509675</td>
+      <td>-0.606357</td>
+      <td>-0.673838</td>
+      <td>-1.066378</td>
+      <td>-1.715738</td>
+      <td>-1.143092</td>
+      <td>1.413854</td>
+      <td>1.128042</td>
+      <td>0.792280</td>
+      <td>-0.597685</td>
       <td>...</td>
-      <td>-0.019245</td>
-      <td>0.566409</td>
-      <td>0.248243</td>
-      <td>-0.088550</td>
-      <td>1.188635</td>
-      <td>1.613539</td>
-      <td>1.242189</td>
-      <td>1.201514</td>
-      <td>1.195169</td>
-      <td>0.743085</td>
+      <td>-0.021994</td>
+      <td>0.566874</td>
+      <td>0.248154</td>
+      <td>-0.088630</td>
+      <td>1.178760</td>
+      <td>1.600721</td>
+      <td>1.233253</td>
+      <td>1.210243</td>
+      <td>1.201831</td>
+      <td>0.747276</td>
     </tr>
     <tr>
       <th>3</th>
-      <td>-0.444918</td>
-      <td>-0.626741</td>
-      <td>-0.714104</td>
-      <td>-1.728654</td>
-      <td>-2.335889</td>
-      <td>-2.596093</td>
-      <td>1.430008</td>
-      <td>1.112022</td>
-      <td>0.664158</td>
-      <td>-0.706570</td>
+      <td>-0.444497</td>
+      <td>-0.628581</td>
+      <td>-0.715248</td>
+      <td>-1.742165</td>
+      <td>-2.368317</td>
+      <td>-2.665609</td>
+      <td>1.431094</td>
+      <td>1.112302</td>
+      <td>0.663696</td>
+      <td>-0.704464</td>
       <td>...</td>
-      <td>-0.017430</td>
-      <td>0.566409</td>
-      <td>0.248243</td>
-      <td>-0.088550</td>
-      <td>1.188635</td>
-      <td>1.609860</td>
-      <td>1.246471</td>
-      <td>1.020585</td>
-      <td>1.195169</td>
-      <td>0.743085</td>
+      <td>-0.020170</td>
+      <td>0.566874</td>
+      <td>0.248154</td>
+      <td>-0.088630</td>
+      <td>1.178760</td>
+      <td>1.596998</td>
+      <td>1.235705</td>
+      <td>1.116884</td>
+      <td>1.201831</td>
+      <td>0.747276</td>
     </tr>
     <tr>
       <th>4</th>
-      <td>-0.404976</td>
-      <td>-0.585165</td>
-      <td>-0.577236</td>
-      <td>-2.211174</td>
-      <td>-1.959756</td>
-      <td>-1.787358</td>
-      <td>0.450175</td>
-      <td>0.705929</td>
-      <td>0.836100</td>
-      <td>-0.597096</td>
+      <td>-0.404333</td>
+      <td>-0.586690</td>
+      <td>-0.577931</td>
+      <td>-2.228086</td>
+      <td>-1.987828</td>
+      <td>-1.837196</td>
+      <td>0.448192</td>
+      <td>0.704977</td>
+      <td>0.836076</td>
+      <td>-0.595007</td>
       <td>...</td>
-      <td>-0.134157</td>
-      <td>0.566409</td>
-      <td>1.594374</td>
-      <td>1.385582</td>
-      <td>1.333716</td>
-      <td>1.238541</td>
-      <td>1.119353</td>
-      <td>0.490292</td>
-      <td>0.398047</td>
-      <td>0.129774</td>
+      <td>-0.137448</td>
+      <td>0.566874</td>
+      <td>1.596974</td>
+      <td>1.390053</td>
+      <td>1.433701</td>
+      <td>1.336320</td>
+      <td>1.256092</td>
+      <td>0.458700</td>
+      <td>0.360519</td>
+      <td>0.101845</td>
     </tr>
   </tbody>
 </table>
@@ -3193,19 +3398,19 @@ Name: count, dtype: int64
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span><code>K=1 skipped. Mean computed from data directly.
-K=2 fitted in 0.319 seconds.
-K=3 fitted in 0.462 seconds.
-K=4 fitted in 0.382 seconds.
-K=5 fitted in 0.450 seconds.
-K=6 fitted in 0.551 seconds.
-K=7 fitted in 0.408 seconds.
-K=8 fitted in 0.789 seconds.
-K=9 fitted in 0.663 seconds.
-K=10 fitted in 0.656 seconds.
-K=11 fitted in 0.673 seconds.
+K=2 fitted in 0.055 seconds.
+K=3 fitted in 0.081 seconds.
+K=4 fitted in 0.101 seconds.
+K=5 fitted in 0.117 seconds.
+K=6 fitted in 0.132 seconds.
+K=7 fitted in 0.118 seconds.
+K=8 fitted in 0.126 seconds.
+K=9 fitted in 0.180 seconds.
+K=10 fitted in 0.205 seconds.
+K=11 fitted in 0.232 seconds.
 </code></pre></div>
 </div>
-<img alt="../_images/0e5938b86a13262c02fcad4a97998a1450f99cb707362f2e137b77e47547985c.png" src="../_images/0e5938b86a13262c02fcad4a97998a1450f99cb707362f2e137b77e47547985c.png" />
+<img alt="../_images/0b2fc5954007b9bbc99b6640f781f737bc16f30a89382a91eacda3b001a8aee4.png" src="../_images/0b2fc5954007b9bbc99b6640f781f737bc16f30a89382a91eacda3b001a8aee4.png" />
 </div>
 </div>
 <p>Clustegram gives us also the final labels. (Normally, you would run the final clustering on much larger number of initialisations.)</p>
@@ -3251,72 +3456,72 @@ K=11 fitted in 0.673 seconds.
     <tr>
       <th>0</th>
       <td>0</td>
-      <td>1</td>
-      <td>1</td>
       <td>0</td>
-      <td>3</td>
       <td>2</td>
-      <td>5</td>
-      <td>7</td>
       <td>0</td>
-      <td>9</td>
-      <td>5</td>
+      <td>0</td>
+      <td>4</td>
+      <td>3</td>
+      <td>7</td>
+      <td>4</td>
+      <td>6</td>
+      <td>7</td>
     </tr>
     <tr>
       <th>1</th>
       <td>0</td>
-      <td>1</td>
-      <td>1</td>
       <td>0</td>
-      <td>3</td>
       <td>2</td>
-      <td>5</td>
-      <td>7</td>
       <td>0</td>
-      <td>9</td>
-      <td>5</td>
+      <td>0</td>
+      <td>4</td>
+      <td>3</td>
+      <td>7</td>
+      <td>4</td>
+      <td>6</td>
+      <td>7</td>
     </tr>
     <tr>
       <th>2</th>
       <td>0</td>
-      <td>1</td>
-      <td>1</td>
       <td>0</td>
-      <td>3</td>
       <td>2</td>
-      <td>5</td>
-      <td>7</td>
       <td>0</td>
-      <td>9</td>
-      <td>5</td>
+      <td>0</td>
+      <td>4</td>
+      <td>3</td>
+      <td>7</td>
+      <td>4</td>
+      <td>6</td>
+      <td>7</td>
     </tr>
     <tr>
       <th>3</th>
       <td>0</td>
-      <td>1</td>
-      <td>1</td>
       <td>0</td>
-      <td>3</td>
       <td>2</td>
-      <td>5</td>
-      <td>7</td>
       <td>0</td>
-      <td>9</td>
-      <td>5</td>
+      <td>0</td>
+      <td>4</td>
+      <td>3</td>
+      <td>7</td>
+      <td>4</td>
+      <td>6</td>
+      <td>7</td>
     </tr>
     <tr>
       <th>4</th>
       <td>0</td>
-      <td>1</td>
-      <td>1</td>
       <td>0</td>
-      <td>3</td>
       <td>2</td>
-      <td>5</td>
-      <td>7</td>
       <td>0</td>
-      <td>9</td>
-      <td>5</td>
+      <td>0</td>
+      <td>4</td>
+      <td>3</td>
+      <td>7</td>
+      <td>4</td>
+      <td>6</td>
+      <td>7</td>
     </tr>
   </tbody>
 </table>
@@ -3324,21 +3529,21 @@ K=11 fitted in 0.673 seconds.
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">merged</span><span class="p">[</span><span class="s2">&quot;cluster&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">cgram</span><span class="o">.</span><span class="n">labels</span><span class="p">[</span><span class="mi">10</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
-<span class="n">buildings</span><span class="p">[</span><span class="s2">&quot;cluster&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">merged</span><span class="p">[</span><span class="s2">&quot;cluster&quot;</span><span class="p">]</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">merged</span><span class="p">[</span><span class="s2">"cluster"</span><span class="p">]</span> <span class="o">=</span> <span class="n">cgram</span><span class="o">.</span><span class="n">labels</span><span class="p">[</span><span class="mi">10</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+<span class="n">buildings</span><span class="p">[</span><span class="s2">"cluster"</span><span class="p">]</span> <span class="o">=</span> <span class="n">merged</span><span class="p">[</span><span class="s2">"cluster"</span><span class="p">]</span>
 <span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="s2">&quot;cluster&quot;</span><span class="p">,</span> <span class="n">categorical</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span>
+    <span class="s2">"cluster"</span><span class="p">,</span> <span class="n">categorical</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/6cf657b49652abd480d94da0593e1ce5b94dbb00e6c459d9a2fe379bc8571000.png" src="../_images/6cf657b49652abd480d94da0593e1ce5b94dbb00e6c459d9a2fe379bc8571000.png" />
+<img alt="../_images/724a272861470c79151bfb81b580a739323d8ef76f371e83f3b626de4246e699.png" src="../_images/724a272861470c79151bfb81b580a739323d8ef76f371e83f3b626de4246e699.png" />
 </div>
 </div>
 <div class="cell tag_nbsphinx-thumbnail docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">ax</span> <span class="o">=</span> <span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;cluster&quot;</span><span class="p">,</span> <span class="n">categorical</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">ax</span> <span class="o">=</span> <span class="n">buildings</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">"cluster"</span><span class="p">,</span> <span class="n">categorical</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">),</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mi">645000</span><span class="p">,</span> <span class="o">-</span><span class="mi">641000</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mi">1195500</span><span class="p">,</span> <span class="o">-</span><span class="mi">1191000</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
@@ -3346,7 +3551,7 @@ K=11 fitted in 0.673 seconds.
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/891563bcb53922c4c971379ba516acc6c8c21a66dc0de04cd7eda141b9c4a830.png" src="../_images/891563bcb53922c4c971379ba516acc6c8c21a66dc0de04cd7eda141b9c4a830.png" />
+<img alt="../_images/5ef01b24b0c2a1da6feafd38ac465cb6ebd8fbd0a08878393ea2ffe7bd07768a.png" src="../_images/5ef01b24b0c2a1da6feafd38ac465cb6ebd8fbd0a08878393ea2ffe7bd07768a.png" />
 </div>
 </div>
 
@@ -3395,7 +3600,7 @@ K=11 fitted in 0.673 seconds.
   
     Created using
     <a href="https://www.sphinx-doc.org/" target="_blank" rel="noopener">Sphinx</a>
-    8.2.3.
+    9.2.0.
      and
     <a href="https://github.com/jbms/sphinx-immaterial/" target="_blank" rel="noopener">Sphinx-Immaterial</a>
   
@@ -3415,10 +3620,10 @@ K=11 fitted in 0.673 seconds.
     <script id="__config" type="application/json">{"base": "..", "features": ["navigation.sections", "navigation.top", "search.share", "search.suggest", "toc.follow", "toc.sticky", "content.code.copy", "content.action.edit"], "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike", "staticVersions": null, "versionPath": "https://docs.momepy.org/versions.json"}}</script>
     
       
-        <script src="../_static/sphinx_immaterial_theme.32136f45f91ae6956.min.js?v=a7a9472a"></script>
+        <script src="../_static/sphinx_immaterial_theme.ce3f826234c1e494c.min.js?v=6917d573"></script>
         <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
         <script src="../_static/copybutton.js?v=f281be69"></script>
-        <script type="application/vnd.jupyter.widget-state+json">{"state": {"a16b523899a841be8b249c796892353f": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "61b2e74823f34a258e5de9ffe9aff044": {"model_name": "ProgressStyleModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ProgressStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "bar_color": null, "description_width": ""}}, "67695b6b80a34d38b47e39997869c8ad": {"model_name": "FloatProgressModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "FloatProgressModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "ProgressView", "bar_style": "success", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_a16b523899a841be8b249c796892353f", "max": 787.0, "min": 0.0, "orientation": "horizontal", "style": "IPY_MODEL_61b2e74823f34a258e5de9ffe9aff044", "tabbable": null, "tooltip": null, "value": 787.0}}, "b3407bf5dd334d578c3686ea9511fcf5": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "ee5e3c3a4312478a8af8b9241de11f92": {"model_name": "HTMLStyleModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "0ab99f0ddd4d432e99252b66c2beca46": {"model_name": "HTMLModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_b3407bf5dd334d578c3686ea9511fcf5", "placeholder": "\u200b", "style": "IPY_MODEL_ee5e3c3a4312478a8af8b9241de11f92", "tabbable": null, "tooltip": null, "value": "100%"}}, "ba0b4c35892740e8b69a0f9c20686188": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "041b05d2926147e6af315322e27189c9": {"model_name": "HTMLStyleModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "400b7921b7664033b9faf9c0b2131cd8": {"model_name": "HTMLModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_ba0b4c35892740e8b69a0f9c20686188", "placeholder": "\u200b", "style": "IPY_MODEL_041b05d2926147e6af315322e27189c9", "tabbable": null, "tooltip": null, "value": "\u2007787/787\u2007[00:00&lt;00:00,\u20071889.27it/s]"}}, "36430b8fdf6547cdaa6065430cad0b63": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "1368b3557375445798c13396f1b444dc": {"model_name": "HBoxModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_0ab99f0ddd4d432e99252b66c2beca46", "IPY_MODEL_67695b6b80a34d38b47e39997869c8ad", "IPY_MODEL_400b7921b7664033b9faf9c0b2131cd8"], "layout": "IPY_MODEL_36430b8fdf6547cdaa6065430cad0b63", "tabbable": null, "tooltip": null}}, "4cc27e23622b46ce96a8b4eaa818dd6d": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "4c94f76cccbe40db972b89697a47a870": {"model_name": "ProgressStyleModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ProgressStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "bar_color": null, "description_width": ""}}, "bd6e26ee086e4127bedf464041df73bd": {"model_name": "FloatProgressModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "FloatProgressModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "ProgressView", "bar_style": "success", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_4cc27e23622b46ce96a8b4eaa818dd6d", "max": 787.0, "min": 0.0, "orientation": "horizontal", "style": "IPY_MODEL_4c94f76cccbe40db972b89697a47a870", "tabbable": null, "tooltip": null, "value": 787.0}}, "745b80b9fb914db587aae1b6ed7e4be7": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "cf50d6b4560a4cc6969e910783087d1f": {"model_name": "HTMLStyleModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "f582f80df3f844aeacdf9be512acf0b6": {"model_name": "HTMLModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_745b80b9fb914db587aae1b6ed7e4be7", "placeholder": "\u200b", "style": "IPY_MODEL_cf50d6b4560a4cc6969e910783087d1f", "tabbable": null, "tooltip": null, "value": "100%"}}, "d087617249444573a06921a41089fe28": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "a74cb68ca9184f868bf198dc7c31b32a": {"model_name": "HTMLStyleModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "6ee3ef453e0b4831a6650c12e56aeed4": {"model_name": "HTMLModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_d087617249444573a06921a41089fe28", "placeholder": "\u200b", "style": "IPY_MODEL_a74cb68ca9184f868bf198dc7c31b32a", "tabbable": null, "tooltip": null, "value": "\u2007787/787\u2007[00:00&lt;00:00,\u20071985.38it/s]"}}, "c90e613e9fa249f0b23b99bd73c02d00": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "6dba661b092d4d68b233d35ee058a6f7": {"model_name": "HBoxModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_f582f80df3f844aeacdf9be512acf0b6", "IPY_MODEL_bd6e26ee086e4127bedf464041df73bd", "IPY_MODEL_6ee3ef453e0b4831a6650c12e56aeed4"], "layout": "IPY_MODEL_c90e613e9fa249f0b23b99bd73c02d00", "tabbable": null, "tooltip": null}}}, "version_major": 2, "version_minor": 0}</script>
+        <script type="application/vnd.jupyter.widget-state+json">{"state": {"50aa775488ba469d960644a31891dde7": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "61422d06453c487baa0b85c6b1b2c642": {"model_name": "ProgressStyleModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ProgressStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "bar_color": null, "description_width": ""}}, "03b5ce7fba6b4cf6add8b73d2954647c": {"model_name": "FloatProgressModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "FloatProgressModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "ProgressView", "bar_style": "success", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_50aa775488ba469d960644a31891dde7", "max": 789.0, "min": 0.0, "orientation": "horizontal", "style": "IPY_MODEL_61422d06453c487baa0b85c6b1b2c642", "tabbable": null, "tooltip": null, "value": 789.0}}, "8e6ba41b5c7d4c9095f05b54f4c2945e": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "6ed8f077aa194007b494ff1c872a835b": {"model_name": "HTMLStyleModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "9fe61f70a4eb4458b94319ee8e9d3397": {"model_name": "HTMLModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_8e6ba41b5c7d4c9095f05b54f4c2945e", "placeholder": "\u200b", "style": "IPY_MODEL_6ed8f077aa194007b494ff1c872a835b", "tabbable": null, "tooltip": null, "value": "100%"}}, "62f5ec4345444d4f87dccd442b85e922": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "98ecea7065ac4e7e963be830b1bfd9dc": {"model_name": "HTMLStyleModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "57492cc11cdb4cac837af946b640a6eb": {"model_name": "HTMLModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_62f5ec4345444d4f87dccd442b85e922", "placeholder": "\u200b", "style": "IPY_MODEL_98ecea7065ac4e7e963be830b1bfd9dc", "tabbable": null, "tooltip": null, "value": "\u2007789/789\u2007[00:00&lt;00:00,\u20072645.38it/s]"}}, "2455fbf5150743049167c339dbb5d924": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "f5fe10bebefa476e93ef29dc1d346fbe": {"model_name": "HBoxModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_9fe61f70a4eb4458b94319ee8e9d3397", "IPY_MODEL_03b5ce7fba6b4cf6add8b73d2954647c", "IPY_MODEL_57492cc11cdb4cac837af946b640a6eb"], "layout": "IPY_MODEL_2455fbf5150743049167c339dbb5d924", "tabbable": null, "tooltip": null}}, "94205a1c24bf45bfabf6fb2bcbec1cd9": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "e9a56c3c8926465dbe7e48020ad0873f": {"model_name": "ProgressStyleModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ProgressStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "bar_color": null, "description_width": ""}}, "9ab244593d164093b586dab9a720145a": {"model_name": "FloatProgressModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "FloatProgressModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "ProgressView", "bar_style": "success", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_94205a1c24bf45bfabf6fb2bcbec1cd9", "max": 789.0, "min": 0.0, "orientation": "horizontal", "style": "IPY_MODEL_e9a56c3c8926465dbe7e48020ad0873f", "tabbable": null, "tooltip": null, "value": 789.0}}, "e6cf6b3b3bfc486fbb72f523a035fa75": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "837c3d936f0e4ca1bd85cf2ae24cb44b": {"model_name": "HTMLStyleModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "28faff6bb8f0447fb30a3294cf3c3f5b": {"model_name": "HTMLModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_e6cf6b3b3bfc486fbb72f523a035fa75", "placeholder": "\u200b", "style": "IPY_MODEL_837c3d936f0e4ca1bd85cf2ae24cb44b", "tabbable": null, "tooltip": null, "value": "100%"}}, "d724db407eb54ce4928482c2ad1fb190": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "c180db22e52749c3b3f95491d447c9f1": {"model_name": "HTMLStyleModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "c6ccc5be71af4000929da04e794f1ce5": {"model_name": "HTMLModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_d724db407eb54ce4928482c2ad1fb190", "placeholder": "\u200b", "style": "IPY_MODEL_c180db22e52749c3b3f95491d447c9f1", "tabbable": null, "tooltip": null, "value": "\u2007789/789\u2007[00:00&lt;00:00,\u20072426.13it/s]"}}, "8f46328a2d994a0bb7766da6cb47eb70": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "cea9bf70e1514783b220526f61a570b2": {"model_name": "HBoxModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_28faff6bb8f0447fb30a3294cf3c3f5b", "IPY_MODEL_9ab244593d164093b586dab9a720145a", "IPY_MODEL_c6ccc5be71af4000929da04e794f1ce5"], "layout": "IPY_MODEL_8f46328a2d994a0bb7766da6cb47eb70", "tabbable": null, "tooltip": null}}}, "version_major": 2, "version_minor": 0}</script>
         <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
         <script crossorigin="anonymous" data-jupyter-widgets-cdn="https://cdn.jsdelivr.net/npm/" src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@1.0.6/dist/embed-amd.js"></script>
     

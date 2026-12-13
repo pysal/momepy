@@ -42,7 +42,7 @@
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
-        <link rel="stylesheet" type="text/css" href="../../_static/sphinx_immaterial_theme.74c816e3f9967dd6e.min.css?v=6cfe2491" />
+        <link rel="stylesheet" type="text/css" href="../../_static/sphinx_immaterial_theme.6efbe22605a23fcd6.min.css?v=b2ceb110" />
         <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
         <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
         <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d127c87d" />
@@ -1136,7 +1136,7 @@
 
 
   
-    <a href="https://github.com/pysal/momepy/blob/main/docs/user_guide/graph/coins.ipynb" title="Edit this page" class="md-content__button md-icon">
+    <a href="https://github.com/pysal/momepy/blob/main/docs/source/user_guide/graph/coins.ipynb" title="Edit this page" class="md-content__button md-icon">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 9h5.5L13 3.5zM6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.11.89-2 2-2m.12 13.5 3.74 3.74 1.42-1.41-2.33-2.33 2.33-2.33-1.42-1.41zm11.16 0-3.74-3.74-1.42 1.41 2.33 2.33-2.33 2.33 1.42 1.41z"/></svg>
     </a>
@@ -1156,7 +1156,7 @@
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">streets</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">&quot;bubenec&quot;</span><span class="p">),</span> <span class="n">layer</span><span class="o">=</span><span class="s2">&quot;streets&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">streets</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">momepy</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="s2">"bubenec"</span><span class="p">),</span> <span class="n">layer</span><span class="o">=</span><span class="s2">"streets"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
@@ -1168,7 +1168,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/a727317e03291796feb72c0d953087eca217960552b6168df8624149d0671788.png" src="../../_images/a727317e03291796feb72c0d953087eca217960552b6168df8624149d0671788.png" />
+<img alt="../../_images/e36f263749a1cdafd58ee2d8078b1a223e6aec59cb5f2b00bea08c30982ff349.png" src="../../_images/e36f263749a1cdafd58ee2d8078b1a223e6aec59cb5f2b00bea08c30982ff349.png" />
 </div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">momepy.COINS</span></code> allows you to create a <code class="docutils literal notranslate"><span class="pre">GeoDataFrame</span></code> of the final merged strokes or return a <code class="docutils literal notranslate"><span class="pre">Series</span></code> with a stroke attribute which can be attached to the original geometry.</p>
@@ -1274,17 +1274,17 @@
 <p>We can plot the data using an unique color per stroke geometry.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">stroke_gdf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;tab10&quot;</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">stroke_gdf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">cmap</span><span class="o">=</span><span class="s2">"tab10"</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/f245b7d437728d502204b3a2bdeac57c9bcd74dd5e971d1ff11219df73d41a15.png" src="../../_images/f245b7d437728d502204b3a2bdeac57c9bcd74dd5e971d1ff11219df73d41a15.png" />
+<img alt="../../_images/ac909ea69ec9573b234756914cb646a8ad7e3e15ee0d25fa75d035851fb98cbe.png" src="../../_images/ac909ea69ec9573b234756914cb646a8ad7e3e15ee0d25fa75d035851fb98cbe.png" />
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">streets</span><span class="p">[</span><span class="s2">&quot;continuity_stroke&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">continuity</span><span class="o">.</span><span class="n">stroke_attribute</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">streets</span><span class="p">[</span><span class="s2">"continuity_stroke"</span><span class="p">]</span> <span class="o">=</span> <span class="n">continuity</span><span class="o">.</span><span class="n">stroke_attribute</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
@@ -1351,13 +1351,13 @@
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">streets</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="s2">&quot;continuity_stroke&quot;</span><span class="p">,</span> <span class="n">categorical</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+    <span class="s2">"continuity_stroke"</span><span class="p">,</span> <span class="n">categorical</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
 <span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/e67b25d256a2ce4f584dce1129606fdcd43686a59d91d1c015d336d29a502d3b.png" src="../../_images/e67b25d256a2ce4f584dce1129606fdcd43686a59d91d1c015d336d29a502d3b.png" />
+<img alt="../../_images/38357182432520ce00a4be6627f8bff63baec6c72c44a09b29fa405bf0b38e7f.png" src="../../_images/38357182432520ce00a4be6627f8bff63baec6c72c44a09b29fa405bf0b38e7f.png" />
 </div>
 </div>
 <h2 id="using-openstreetmap-data">Using OpenStreetMap data<a class="headerlink" href="#using-openstreetmap-data" title="Link to this heading">¶</a></h2>
@@ -1371,7 +1371,7 @@
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">streets_graph</span> <span class="o">=</span> <span class="n">ox</span><span class="o">.</span><span class="n">graph_from_place</span><span class="p">(</span>
-    <span class="s2">&quot;Vicenza, Vicenza, Italy&quot;</span><span class="p">,</span> <span class="n">network_type</span><span class="o">=</span><span class="s2">&quot;drive&quot;</span>
+    <span class="s2">"Vicenza, Vicenza, Italy"</span><span class="p">,</span> <span class="n">network_type</span><span class="o">=</span><span class="s2">"drive"</span>
 <span class="p">)</span>
 <span class="n">streets_graph</span> <span class="o">=</span> <span class="n">ox</span><span class="o">.</span><span class="n">projection</span><span class="o">.</span><span class="n">project_graph</span><span class="p">(</span><span class="n">streets_graph</span><span class="p">)</span>
 
@@ -1393,7 +1393,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/f517b5961fd679b91d2d92fb449f64220d3b1e1eb8132814533fd0d00aa24fb2.png" src="../../_images/f517b5961fd679b91d2d92fb449f64220d3b1e1eb8132814533fd0d00aa24fb2.png" />
+<img alt="../../_images/04346d6f00199d33593aba220db342e4212a54ba628d2c127c1a2f0a10cf0a5a.png" src="../../_images/04346d6f00199d33593aba220db342e4212a54ba628d2c127c1a2f0a10cf0a5a.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -1416,15 +1416,15 @@
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">stroke_gdf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
     <span class="n">stroke_gdf</span><span class="o">.</span><span class="n">length</span><span class="p">,</span>
     <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">),</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis_r&quot;</span><span class="p">,</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis_r"</span><span class="p">,</span>
     <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">scheme</span><span class="o">=</span><span class="s2">&quot;headtailbreaks&quot;</span><span class="p">,</span>
+    <span class="n">scheme</span><span class="o">=</span><span class="s2">"headtailbreaks"</span><span class="p">,</span>
 <span class="p">)</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
 </code></pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/8fe9b0a36ced0191e2d23183cc7b672e0d3094ef419dd5efef27de6f05d7d2b9.png" src="../../_images/8fe9b0a36ced0191e2d23183cc7b672e0d3094ef419dd5efef27de6f05d7d2b9.png" />
+<img alt="../../_images/4381fb91d377ce0ad02c26d1426e2bfa69e1accbe9fda63fe5e4da2ff17987bc.png" src="../../_images/4381fb91d377ce0ad02c26d1426e2bfa69e1accbe9fda63fe5e4da2ff17987bc.png" />
 </div>
 </div>
 <p>For details, see the original paper:</p>
@@ -1475,7 +1475,7 @@
   
     Created using
     <a href="https://www.sphinx-doc.org/" target="_blank" rel="noopener">Sphinx</a>
-    8.2.3.
+    9.2.0.
      and
     <a href="https://github.com/jbms/sphinx-immaterial/" target="_blank" rel="noopener">Sphinx-Immaterial</a>
   
@@ -1495,7 +1495,7 @@
     <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.top", "search.share", "search.suggest", "toc.follow", "toc.sticky", "content.code.copy", "content.action.edit"], "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike", "staticVersions": null, "versionPath": "https://docs.momepy.org/versions.json"}}</script>
     
       
-        <script src="../../_static/sphinx_immaterial_theme.32136f45f91ae6956.min.js?v=a7a9472a"></script>
+        <script src="../../_static/sphinx_immaterial_theme.ce3f826234c1e494c.min.js?v=6917d573"></script>
         <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
         <script src="../../_static/copybutton.js?v=f281be69"></script>
     
