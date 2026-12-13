@@ -10,7 +10,7 @@ dependencies:
   - libpysal=4.13
   - mapclassify
   - networkx=3.5
-  - numba=0.61
+  - numba=0.62
   - numpy=2.3
   - osmnx
   - packaging

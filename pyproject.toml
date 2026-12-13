@@ -53,7 +53,7 @@ plus = [
     "esda",
     "inequality",
     "mapclassify",
-    "numba>=0.61",
+    "numba>=0.62",
     "osmnx",
     "rioxarray",
     "neatnet",
