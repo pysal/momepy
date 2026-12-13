@@ -3,24 +3,24 @@ name: test
 channels:
   - conda-forge
 dependencies:
-  - python=3.12
+  - python=3.13
   - esda
-  - geopandas
+  - geopandas=1.1
   - inequality
-  - libpysal
+  - libpysal=4.13
   - mapclassify
-  - networkx
-  - numba
-  - numpy
+  - networkx=3.5
+  - numba=0.61
+  - numpy=2.3
   - osmnx
   - packaging
-  - pandas
+  - pandas=2.3
   - rioxarray
-  - shapely
-  - tqdm
+  - shapely=2.1
+  - tqdm=4.68
   - xvec
   # testing
-  - neatnet
   - codecov
   - pytest
   - pytest-cov
+  - neatnet

@@ -1,0 +1,21 @@
+---
+name: test
+channels:
+  - conda-forge
+dependencies:
+  - python=3.15
+  - esda
+  - geopandas
+  - inequality
+  - libpysal
+  - mapclassify
+  - networkx
+  - packaging
+  - pandas
+  - shapely
+  - tqdm
+  # testing
+  - neatnet
+  - codecov
+  - pytest
+  - pytest-cov

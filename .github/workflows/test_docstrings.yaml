@@ -32,7 +32,7 @@ jobs:
       - name: setup micromamba
         uses: mamba-org/setup-micromamba@v3
         with:
-          environment-file: ci/envs/314-latest.yaml
+          environment-file: ci/envs/315-latest.yaml
 
       - name: Install momepy
         run: pip install .
