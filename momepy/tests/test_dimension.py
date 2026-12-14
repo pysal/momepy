@@ -170,6 +170,12 @@ class TestDimensions:
             "hw_ratio"
         ].equals(pd.Series([np.nan, 0.35]))
 
+    def test_street_profile_geographic_crs(self):
+        with pytest.warns(UserWarning, match="geographic CRS"):
+            mm.street_profile(
+                self.df_streets.to_crs(4326), self.df_buildings.to_crs(4326)
+            )
+
     def test_weighted_char(self):
         weighted = mm.weighted_character(
             self.df_buildings.height, self.df_buildings.area, self.graph
