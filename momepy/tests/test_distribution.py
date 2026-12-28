@@ -1,4 +1,6 @@
 import geopandas as gpd
+import numpy as np
+import pytest
 from libpysal.graph import Graph
 from pandas.testing import assert_series_equal
 
@@ -96,6 +98,27 @@ class TestDistribution:
             self.df_buildings, self.graph, self.neighborhood_graph
         )
         assert_result(r, expected, self.df_buildings)
+
+        # self-weights do not change the result
+        r_self = mm.mean_interbuilding_distance(
+            self.df_buildings,
+            self.graph.assign_self_weight(),
+            self.neighborhood_graph.assign_self_weight(),
+        )
+        assert_series_equal(r, r_self)
+
+    def test_mean_interbuilding_distance_isolates(self):
+        geometry = gpd.GeoSeries.from_xy([0, 2, 100], [0, 0, 0]).buffer(0.5)
+        adjacency = Graph.build_distance_band(geometry.centroid, 5)
+        neighborhood = Graph.build_knn(geometry.centroid, k=2)
+        assert adjacency.isolates.tolist() == [2]
+
+        r = mm.mean_interbuilding_distance(geometry, adjacency, neighborhood)
+        assert r.tolist() == pytest.approx([1, 1, 1])
+
+        # no distance to measure within the neighborhood
+        r = mm.mean_interbuilding_distance(geometry, adjacency, adjacency)
+        assert r.tolist() == pytest.approx([1, 1, np.nan], nan_ok=True)
 
     def test_building_adjacency(self):
         expected = {
