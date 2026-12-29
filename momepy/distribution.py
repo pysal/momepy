@@ -367,14 +367,22 @@ def mean_interbuilding_distance(
     distance_matrix = (
         distance.astype("Sparse[float]").sparse.to_coo(sort_labels=True)[0].tocsr()
     )
+    # Self edges represent no pair of buildings, including for isolates.
+    edges = distance_matrix.tocoo()
+    distinct = edges.row != edges.col
+    distance_matrix = sparse.csr_matrix(
+        (edges.data[distinct], (edges.row[distinct], edges.col[distinct])),
+        shape=distance_matrix.shape,
+    )
     neighborhood_matrix = sparse.coo_matrix(neighborhood_graph.sparse).tocsr()
 
-    mean_distances = np.zeros(distance_matrix.shape[0], dtype=float)
+    mean_distances = np.full(distance_matrix.shape[0], np.nan)
 
     for i in range(distance_matrix.shape[0]):
-        neighborhood_indices = np.append(neighborhood_matrix[i].indices, i)
+        neighborhood_indices = np.union1d(neighborhood_matrix[i].indices, [i])
         sub_matrix = distance_matrix[neighborhood_indices][:, neighborhood_indices]
-        mean_distances[i] = sub_matrix.sum() / sub_matrix.nnz
+        if sub_matrix.nnz:
+            mean_distances[i] = sub_matrix.sum() / sub_matrix.nnz
 
     return Series(
         mean_distances, index=geometry.index, name="mean_interbuilding_distance"

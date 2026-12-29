@@ -1,6 +1,8 @@
 import geopandas as gpd
+import pandas as pd
 from libpysal.graph import Graph
 from pandas.testing import assert_series_equal
+from shapely import box
 
 import momepy as mm
 
@@ -155,3 +157,45 @@ class TestDistribution:
         }
         assert_result(align, align_expected, df_buildings, abs=1e-2)
         assert_series_equal(align, align2, check_names=False)
+
+
+def test_mean_interbuilding_distance_with_self_weights_and_isolates():
+    buildings = gpd.GeoSeries([box(x, 0, x + 1, 1) for x in (0, 2, 5, 9)])
+    adjacency = Graph.from_arrays([0, 1, 1, 2, 2, 3], [1, 0, 2, 1, 3, 2], [1] * 6)
+    neighborhood = adjacency.higher_order(2, lower_order=True)
+    expected = pd.Series([1.5, 2.0, 2.0, 2.5], name="mean_interbuilding_distance")
+    assert_series_equal(
+        mm.mean_interbuilding_distance(buildings, adjacency, neighborhood), expected
+    )
+    assert_series_equal(
+        mm.mean_interbuilding_distance(
+            buildings, adjacency, neighborhood.assign_self_weight()
+        ),
+        expected,
+    )
+
+    isolate = Graph.from_arrays([0, 1, 1, 2, 3], [1, 0, 2, 1, 3], [1, 1, 1, 1, 0])
+    expected = pd.Series([1.5, 1.5, 1.5, 2.0], name="mean_interbuilding_distance")
+    assert_series_equal(
+        mm.mean_interbuilding_distance(buildings, isolate, neighborhood), expected
+    )
+
+
+def test_mean_interbuilding_distance_counts_touching_buildings():
+    buildings = gpd.GeoSeries([box(x, 0, x + 1, 1) for x in (0, 1, 4)])
+    adjacency = Graph.from_arrays([0, 1, 1, 2], [1, 0, 2, 1], [1] * 4)
+    neighborhood = adjacency.higher_order(2, lower_order=True)
+    expected = pd.Series([1.0, 1.0, 1.0], name="mean_interbuilding_distance")
+    assert_series_equal(
+        mm.mean_interbuilding_distance(buildings, adjacency, neighborhood), expected
+    )
+
+
+def test_mean_interbuilding_distance_without_adjacent_buildings():
+    buildings = gpd.GeoSeries([box(x, 0, x + 1, 1) for x in (0, 2, 5)])
+    adjacency = Graph.from_arrays([0, 1, 2], [0, 1, 2], [0, 0, 0])
+    neighborhood = Graph.from_arrays([0, 1, 1, 2], [1, 0, 2, 1], [1] * 4)
+    expected = pd.Series([float("nan")] * 3, name="mean_interbuilding_distance")
+    assert_series_equal(
+        mm.mean_interbuilding_distance(buildings, adjacency, neighborhood), expected
+    )
